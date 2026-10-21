@@ -14,34 +14,44 @@ def local_file(path, root=ROOT):
     return resolved
 
 
-def check_task(task, root=ROOT):
+def task_source(task, root=ROOT):
+    sources = json.loads((root / 'data/raw/sources.json').read_text())
+    matches = [source for source in sources if source['id'] == task['source_id']]
+    if len(matches) != 1:
+        raise ValueError('Unknown or duplicate task source')
+    return matches[0]
+
+
+def check_task(task, root=ROOT, input_mode=None):
     if not re.fullmatch(r'g20\d{2}-e[12]-v[1-4]-q[1-3]', task['id']):
         raise ValueError('Invalid task ID')
-    statement = local_file(task['statement_path'], root).read_text(encoding='utf-8')
-    if not statement.strip():
-        raise ValueError('Empty statement')
+    source = task_source(task, root)
+    local_file(source['path'], root)
+    if not isinstance(task['page'], int) or not 1 <= task['page'] <= source['pages']:
+        raise ValueError('Invalid source page')
+    if task['group'] not in range(1, 5) or task['question'] not in range(1, 4):
+        raise ValueError('Invalid exercise locator')
+    expected_id = f"{task['source_id']}-v{task['group']}-q{task['question']}"
+    if task['id'] != expected_id or task['page'] != (task['group'] - 1) // 2 + 1:
+        raise ValueError('Inconsistent exercise locator')
+    mode = input_mode or task['input_mode']
+    if mode not in ('pdf', 'text'):
+        raise ValueError('Unknown input mode')
+    if mode == 'text':
+        if not task.get('transcription_path'):
+            raise ValueError('Text input requires a transcription path')
+        statement = local_file(task['transcription_path'], root).read_text(encoding='utf-8')
+        if not statement.strip():
+            raise ValueError('Empty transcription')
+        if not task['review'].get('transcription_verified') or statement.startswith('<!-- UNREVIEWED'):
+            raise ValueError('Text input requires a verified complete transcription, including visual data')
     if task['status'] not in ('draft', 'ready'):
         raise ValueError('Unknown task status')
-    for attachment in task['attachments']:
-        local_file(attachment, root)
     if task['status'] == 'ready':
         review = task['review']
         if not all(review.get(k) for k in
-                   ('statement_verified', 'reference_verified', 'reviewer', 'reviewed_on')):
-            raise ValueError('Ready task requires completed statement/reference review')
-        if task['representation'] not in ('text', 'normalized_graph', 'image'):
-            raise ValueError('Ready task requires reviewed representation')
-        if task['representation'] == 'image' and not task['attachments']:
-            raise ValueError('Image task requires attachments')
-        contract = task['contract']
-        if not isinstance(contract.get('input'), dict):
-            raise ValueError('Ready task requires a concrete JSON object input')
-        if not isinstance(contract.get('output'), dict) or not contract['output']:
-            raise ValueError('Ready task requires output keys and semantics')
-        if not contract.get('constraints') or not contract.get('method'):
-            raise ValueError('Ready task requires constraints and method')
-        if statement.startswith('<!-- UNREVIEWED'):
-            raise ValueError('Remove draft marker after reviewing statement')
+                   ('locator_verified', 'reference_verified', 'reviewer', 'reviewed_on')):
+            raise ValueError('Ready task requires locator and reference review')
 
 
 def validate(root=ROOT):

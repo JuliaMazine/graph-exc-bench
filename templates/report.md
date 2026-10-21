@@ -6,11 +6,11 @@ Models, tracks, hypotheses, task selection, pilot separation, budgets, modalitie
 
 ## Dataset
 
-Provenance, task inventory, representation review, reference validation, family overlap, and rights.
+Provenance, task inventory, PDF processing and locator review, reference validation, family overlap, and rights.
 
 ## Results
 
-Fill only with collected results. Report scheduled counts, strict success, paired differences with uncertainty, explanation scores, compliance, code execution outcomes, and cost/latency with denominators.
+Scheduled counts, strict success, paired differences with uncertainty, explanation scores, compliance, code execution outcomes, and cost/latency with denominators.
 
 ## Error analysis and XAI observations
 

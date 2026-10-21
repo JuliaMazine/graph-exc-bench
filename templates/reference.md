@@ -1,8 +1,8 @@
 # Private reference: <task ID>
 
-Keep completed references outside agent-visible files (ignored `references/` is only a storage convention).
+Storage: private reference collection, separate from agent inputs.
 
-- Source page and reviewed statement digest:
+- Source PDF digest and verified page/group/question locator:
 - Interpretation and graph representation:
 - Subquestions and fixed partial-credit denominator:
 - Expected results and all acceptable alternatives:
@@ -10,5 +10,5 @@ Keep completed references outside agent-visible files (ignored `references/` is 
 - Optimality / impossibility / completeness proof:
 - Prescribed algorithm and required trace:
 - Independent computational cross-check and environment:
-- Code input/output and checker criteria:
+- Expected code output and checker criteria:
 - Reviewer, independent reviewer, date, disagreements resolved:

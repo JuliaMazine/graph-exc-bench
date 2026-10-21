@@ -1,61 +1,46 @@
 # Graph Exercise Benchmark
 
-A research workspace for an explainable AI (XAI) course comparing agents on two tracks:
+Graph theory benchmark for an XAI course, comparing two solution conditions:
 
-1. **Code:** write an executable Python solution to a graph theory exercise.
-2. **No code:** solve the same exercise using mathematical arguments and explicit witnesses.
+- **Code:** executable Python solutions with mathematical justification.
+- **No code:** mathematical solutions with explicit constructions and proofs.
 
-The source collection contains **48 exercises** from four Russian exam PDFs (2024–2025, two exams per year). No experiments have been run and no reference answers are claimed. Extracted statements are **unreviewed drafts**, particularly tables, matrices, symbols, and diagrams.
+The dataset comprises 48 exercises from four Russian exam papers (2024–2025). Agents receive the original PDF and a page/group/question locator. Extraction is optional. Experiments have not yet been conducted.
 
-## Repository map
+## Structure
 
-| Path | Purpose |
+| Path | Contents |
 | --- | --- |
-| `data/raw/` | Original PDFs, unchanged; checksums in `sources.json` |
-| `data/extracted/` | Reproducible text extraction; diagrams are absent |
-| `data/tasks/` | Task records and draft Russian statements with stable IDs |
-| `prompts/` | Shared system instruction and track-specific prompts |
-| `configs/experiment.example.json` | Experiment design to freeze before collection |
-| `docs/` | Protocol, dataset preparation, evaluation, and reporting guide |
-| `templates/` | Run metadata, score sheet, reference and report templates |
-| `scripts/` | Dataset checks, PDF extraction, and prompt preparation |
-| `results/` | Documentation only; actual runs are ignored by Git |
-| `tests/` | Checks for prompt isolation, readiness gates, and source integrity |
+| `data/raw/` | Source PDFs and provenance/checksum manifest |
+| `data/extracted/` | Optional raw and encoding-repaired text |
+| `data/tasks/` | PDF exercise locators, review status, and optional transcriptions |
+| `prompts/` | Shared system prompt and condition-specific instructions |
+| `configs/` | Experiment configuration template |
+| `docs/` | Dataset specification, protocol, evaluation, and analysis |
+| `templates/` | Run metadata, score sheet, reference, and report templates |
+| `scripts/` | Extraction, validation, and prompt rendering |
+| `tests/` | Source integrity and prompt preparation checks |
+| `results/` | Local experiment artifacts; ignored by Git |
 
-## Start here
+## Tooling
 
-Python 3.10+ is sufficient for repository tooling; extraction additionally requires Poppler's `pdftotext`.
+Requires Python 3.10+; PDF extraction additionally requires Poppler.
 
 ```bash
 python3 scripts/validate.py
 python3 -m unittest discover -s tests -v
-```
-
-Read [dataset preparation](docs/dataset.md), then [the protocol](docs/protocol.md) and [the rubric](docs/evaluation.md). Review a task against its PDF, prepare an independent reference outside agent-visible files, and fill its contract before changing its status to `ready`. A ready task needs a verified statement, representation, and evaluation contract.
-
-```bash
-# Inspect a draft prompt; preview mode is deliberately marked and cannot be used for collection.
 python3 scripts/render_prompt.py g2024-e1-v1-q1 --track no_code --preview --output /tmp/graph-prompt.json
-
-# After review, generate a collectable request (fails for draft tasks).
-python3 scripts/render_prompt.py g2024-e1-v1-q1 --track code --output /tmp/graph-request.json
 ```
 
-The output is a provider-neutral JSON object with `messages`, task/track IDs, and attachment paths. It does not call a model or execute submitted code. Providers do not automatically attach paths: supply the listed files using the provider's image/file interface and retain the actual request. Both tracks must receive the same reviewed input.
+Prompt rendering produces messages, an exercise locator, and the source PDF path with its checksum. Attach that PDF through the provider’s file interface. Collection requires a checked locator and reference rubric (`status: ready`); omit `--preview` for the final request. Verified text input is available as a separate condition with `--input-mode text`.
 
-## Before collecting results
+Code submissions are self-contained scripts with embedded instance data and readable stdout. Model execution, task-specific grading, and code sandboxing are not implemented.
 
-- Finalize graph diagrams/edge lists, task-specific input/output contracts, references, and checkers.
-- Freeze model versions, language, budget, tools, repeats, task split, and prompt revision in a copy of the example config.
-- Keep references and evaluation infrastructure outside the agent's workspace. Give each agent only its rendered request and approved attachments.
-- Run a separate pilot and freeze the main protocol before collecting benchmark data.
+## Methodology
 
-See [reproducibility and reporting](docs/reproducibility.md) for run records and analysis. This repository prepares experiments; it does not contain a model runner, an automatic mathematical grader, or a secure code sandbox.
+- [Dataset and task review](docs/dataset.md)
+- [Experimental protocol](docs/protocol.md)
+- [Evaluation rubric](docs/evaluation.md)
+- [Reproducibility and analysis](docs/reproducibility.md)
 
-## Git connection
-
-The local branch is `main`, with `origin` set to `https://github.com/JuliaMazine/graph-exc-bench.git`. Authentication is needed to inspect or push the hosted repository. See [terminal instructions](docs/git-setup.md), including how to preserve an existing hosted README/history.
-
-## Attribution and rights
-
-Source authorship and redistribution permission have not yet been established; record them in `data/raw/sources.json` before public release. No license is asserted over the supplied PDFs. Choose a license for original repository code and documentation before publishing; none is implied here.
+Source attribution and redistribution permissions are recorded in `data/raw/sources.json` and remain unresolved. A repository license has not yet been selected.

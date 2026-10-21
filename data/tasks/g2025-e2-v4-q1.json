@@ -8,20 +8,14 @@
   "topic_draft": "minimum_maximal_matching",
   "requires_diagram": false,
   "status": "draft",
-  "statement_path": "data/tasks/g2025-e2-v4-q1.ru.md",
-  "representation": "unreviewed",
-  "attachments": [],
-  "contract": {
-    "input": null,
-    "output": null,
-    "constraints": null,
-    "method": null
-  },
   "review": {
-    "statement_verified": false,
+    "locator_verified": false,
     "reference_verified": false,
+    "transcription_verified": false,
     "reviewer": null,
     "reviewed_on": null,
-    "notes": "Verify extraction, mathematical symbols, tables/matrices, and all visual data. Draft topic labels are not shown to agents."
-  }
+    "notes": null
+  },
+  "input_mode": "pdf",
+  "transcription_path": "data/tasks/g2025-e2-v4-q1.ru.md"
 }

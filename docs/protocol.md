@@ -1,38 +1,36 @@
-# Experiment protocol (proposal to freeze before use)
+# Experimental protocol
 
-## Questions and experimental unit
+## Design
 
-Compare how reliably each agent solves the same graph exercises by writing code versus giving a mathematical solution. The experimental unit is a task × model/version × track × repetition. All subquestions remain inside that task. Report mathematical correctness and explanation quality separately, plus track compliance and operational failures.
-
-The principal comparison changes both the output method and its instructions. It is a comparison of two task-solving conditions; do not attribute any difference solely to internal reasoning ability.
-
-## Primary conditions
+The primary input condition is the original PDF; reading and graph interpretation are part of measured performance. The experimental unit is task × model/version × condition × repetition. Subquestions remain within their source task. The comparison measures performance under two solution conditions, with correctness, explanation quality, compliance, and operational failures reported separately.
 
 | Property | Code | No code |
 | --- | --- | --- |
-| Input | Same verified Russian statement and attachments | Same verified Russian statement and attachments |
-| Output | Runnable Python program, its answer, and brief justification | Answer, explicit witnesses, and mathematical justification |
-| Agent tools | Disabled in the proposed baseline | Disabled |
-| Evaluator tools | Execute submitted program after response, in isolation | Check certificates/calculations independently |
-| Feedback | None during the measured run | None during the measured run |
+| Input | Original PDF and exercise locator | Identical PDF and locator |
+| Output | Python program, claimed answer, and justification | Answer, witnesses, and justification |
+| Agent tools | Disabled | Disabled |
+| Evaluation | Program execution and mathematical assessment | Mathematical assessment |
+| Feedback | None | None |
 
-The baseline measures code generation without interactive execution. The agent's claimed answer and the evaluator's actual program output are recorded separately. A code program must accept one JSON object on stdin and emit one JSON object on stdout under the task-specific contract. Any source algorithm requirement still applies. Hard-coding the answer alone does not fulfill the algorithm requirement; explain this in scoring.
+The code condition measures generation without interactive execution. Programs embed the instance data interpreted from the PDF, require no stdin, and print labeled answers, constructions, and requested traces. Claimed answers and observed program outputs are recorded separately. Required algorithms and traces apply in both conditions.
 
-If you want interactive coding agents, add a separately named `code_tools` condition with explicit shell/Python access, step budget, and repair policy. Do not pool it with the primary baseline. Use an environment that actually disables tools for the no-code track; prompts alone do not enforce this. Browsing, external retrieval, reference solutions, and cross-run memory are disabled in the baseline.
+Interactive coding, if studied, is a separate `code_tools` condition with a specified tool set, step budget, and repair policy. The baseline allows the platform’s document-reading interface for the supplied PDF, while excluding browsing, retrieval, execution, reference access, and cross-run memory.
 
-## Freeze and run sequence
+## Collection
 
-1. Prepare and independently verify tasks/references using `dataset.md`. Select a pilot set disjoint by group/family from the main set.
-2. Copy `configs/experiment.example.json`; resolve every placeholder. Specify exact model IDs/snapshots, provider, decoding and reasoning settings, input modality, language, output and wall-clock budgets, code runtime, packages, and planned repeats. Record unsupported settings explicitly rather than inventing them.
-3. Pilot to debug representations, contracts, and checkers. Pilot outcomes are not main outcomes. Freeze the final task IDs, prompt/config hashes, repository commit, and scoring rules before main collection.
-4. Run a fresh session per task/track/repetition. Randomize order with a recorded seed, interleave tracks, and record the realized order. Do not supply previous answers, feedback, gold answers, task topic tags, or other tasks.
-5. Preserve exact requests, responses, permitted tool calls, timing, usage, errors, and finish reason. Retain malformed, truncated, refused, timed-out, or incorrect runs; do not silently resample. Retry transient provider failures under the fixed rule and retain every attempt under the same scheduled unit.
-6. Evaluate submitted code in a separate sandbox and grade both tracks with the same mathematical criteria. Keep model identity hidden from graders when feasible. Two independent graders should resolve disagreements with a recorded adjudication.
+1. Verify PDF exercise locators and independent reference rubrics; select pilot and main sets disjoint by source document and shared family.
+2. Complete `configs/experiment.example.json` with model snapshots, provider settings, modality, language, budgets, runtime, and repetitions.
+3. Pilot PDF readability, exercise selection, output conventions, and grading. Freeze task IDs, prompts, configuration, scoring rules, and repository revision before main collection.
+4. Use fresh sessions, seeded randomized order, and interleaved conditions. Retain the realized order.
+5. Record exact requests, responses, tool calls, timing, usage, finish reasons, and all attempts. Retry only eligible provider failures under the fixed policy.
+6. Execute code in isolation and assess both conditions against the same mathematical criteria. Use blinded independent grading where feasible and record adjudication.
 
-Default proposal: five scheduled repetitions per unit, 8,192 output tokens and 180 seconds for response generation, no repairs or answer-selection, and at most two retries for transport/provider failures only. These are starting design choices, not measured properties or guaranteed provider capabilities. Record reasoning-token accounting and truncation behavior; equal output limits need not imply equal compute. Seeded API calls need not be deterministic.
-
-Do not run experiments until the config is frozen and every selected task is ready. Prompt previews are preparation artifacts and never benchmark runs.
+Proposed defaults: five repetitions, 8,192 output tokens, 180 seconds per generation, no solution repairs or answer selection, and at most two retries for transport/provider failures. Final settings remain to be selected. Record reasoning-token accounting and truncation behavior; output limits do not establish compute equivalence.
 
 ## XAI scope
 
-Evaluate the observable explanation: graph modeling, sound argument, checkable witness, and explicit optimality/completeness certificate. Ask for concise mathematical justification rather than private chain-of-thought. Fluent explanations are not evidence that they caused the model's answer. Claims of faithfulness require a separate controlled study (e.g. predefined graph perturbations and predicted certificate changes), reported separately from the primary benchmark.
+Explanation assessment covers graph modeling, argument validity, witnesses, and optimality/completeness certificates. It measures observable explanation quality. Causal faithfulness would require a separate intervention-based study, such as predefined graph perturbations with predicted certificate changes.
+
+## Document processing
+
+Use models with PDF support and record the provider’s file interface, preprocessing/rendering method, file IDs, and page resolution where applicable. A path in a rendered request is an attachment manifest, not an uploaded file. Native PDF processing and externally rendered pages are distinct delivery methods and must be reported. Verified text input, if studied, is a separate condition.

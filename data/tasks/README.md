@@ -1,6 +1,6 @@
 # Task inventory
 
-All records are draft extractions. See [preparation instructions](../../docs/dataset.md).
+Task records identify exercises in the original PDFs. Locator and reference review are pending; transcriptions are optional. See [dataset specification](../../docs/dataset.md).
 
 | ID | Page | Draft topic | Diagram required |
 | --- | --- | --- | --- |

@@ -8,20 +8,14 @@
   "topic_draft": "minimum_spanning_tree",
   "requires_diagram": true,
   "status": "draft",
-  "statement_path": "data/tasks/g2024-e1-v3-q2.ru.md",
-  "representation": "unreviewed",
-  "attachments": [],
-  "contract": {
-    "input": null,
-    "output": null,
-    "constraints": null,
-    "method": null
-  },
   "review": {
-    "statement_verified": false,
+    "locator_verified": false,
     "reference_verified": false,
+    "transcription_verified": false,
     "reviewer": null,
     "reviewed_on": null,
-    "notes": "Verify extraction, mathematical symbols, tables/matrices, and all visual data. Draft topic labels are not shown to agents."
-  }
+    "notes": null
+  },
+  "input_mode": "pdf",
+  "transcription_path": "data/tasks/g2024-e1-v3-q2.ru.md"
 }

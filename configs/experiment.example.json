@@ -1,5 +1,5 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "experiment_id": "REPLACE_BEFORE_COLLECTION",
   "status": "draft",
   "research_question": "Compare mathematical success and observable explanation quality across code and no-code tracks.",
@@ -22,10 +22,10 @@
   "agent_tools": [],
   "internet_access": false,
   "language": "ru",
-  "modality": "REVIEW_AND_CHOOSE",
+  "modality": "pdf",
   "pilot_task_ids": [],
   "main_task_ids": [],
-  "split_unit": "exercise_group_or_shared_graph_family",
+  "split_unit": "source_document_and_shared_graph_family",
   "repetitions": 5,
   "order_seed": 20261021,
   "realized_order_file": null,
@@ -77,5 +77,13 @@
   },
   "graders": [],
   "frozen_at": null,
-  "notes": "Resolve placeholders and review all selected tasks before collection. Tool-enabled coding requires a separate condition."
+  "notes": "Verify selected PDF locators and reference rubrics before main collection. Transcription is optional; record it as a separate input condition.",
+  "pdf_delivery": {
+    "scope": "full_source_pdf",
+    "target": "one exercise identified by page, group, and question",
+    "provider_processing": null,
+    "file_api_or_rendering_version": null,
+    "record_page_resolution_if_rendered": true
+  },
+  "code_output": "Self-contained Python script with embedded instance data; no stdin; readable results on stdout."
 }
