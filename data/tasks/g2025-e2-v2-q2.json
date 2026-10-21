@@ -1,0 +1,27 @@
+{
+  "id": "g2025-e2-v2-q2",
+  "source_id": "g2025-e2",
+  "page": 1,
+  "group": 2,
+  "question": 2,
+  "language": "ru",
+  "topic_draft": "vertex_coloring",
+  "requires_diagram": true,
+  "status": "draft",
+  "statement_path": "data/tasks/g2025-e2-v2-q2.ru.md",
+  "representation": "unreviewed",
+  "attachments": [],
+  "contract": {
+    "input": null,
+    "output": null,
+    "constraints": null,
+    "method": null
+  },
+  "review": {
+    "statement_verified": false,
+    "reference_verified": false,
+    "reviewer": null,
+    "reviewed_on": null,
+    "notes": "Verify extraction, mathematical symbols, tables/matrices, and all visual data. Draft topic labels are not shown to agents."
+  }
+}

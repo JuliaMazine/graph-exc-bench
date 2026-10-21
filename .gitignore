@@ -1,0 +1,22 @@
+# Credentials and machine configuration
+.env
+.env.*
+!.env.example
+.aws/
+.codex/
+.agents/
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.DS_Store
+.idea/
+.vscode/
+
+# Agent outputs, private gold answers, and local experiment configs
+results/*
+!results/README.md
+references/
+private/
+configs/local*.json
+*.log

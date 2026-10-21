@@ -1,0 +1,46 @@
+[
+  {
+    "id": "g2024-e1",
+    "path": "data/raw/2024г-2.Графы 1.КР.pdf",
+    "original_filename": "2024г-2.Графы 1.КР.pdf",
+    "sha256": "ad8dc6ab35bbfd1a432fef247c4c6a52886883c15322a8b3e18eba633a4e1583",
+    "pages": 2,
+    "language": "ru",
+    "author": null,
+    "origin_url": null,
+    "redistribution_permission": "unconfirmed"
+  },
+  {
+    "id": "g2024-e2",
+    "path": "data/raw/2024г-2.Графы 2.КР.pdf",
+    "original_filename": "2024г-2.Графы 2.КР.pdf",
+    "sha256": "19efb2c3601fc2bbd8135abd8d067f3c633ed17ae8b7d9935c714e536baa5727",
+    "pages": 2,
+    "language": "ru",
+    "author": null,
+    "origin_url": null,
+    "redistribution_permission": "unconfirmed"
+  },
+  {
+    "id": "g2025-e1",
+    "path": "data/raw/2025г-2.Графы 1.КР.pdf",
+    "original_filename": "2025г-2.Графы 1.КР.pdf",
+    "sha256": "32c616f2e09eefed5321d73536bea0096b8697e211b3a7eeb201941270d76465",
+    "pages": 2,
+    "language": "ru",
+    "author": null,
+    "origin_url": null,
+    "redistribution_permission": "unconfirmed"
+  },
+  {
+    "id": "g2025-e2",
+    "path": "data/raw/2025г-2.Графы 2.КР.pdf",
+    "original_filename": "2025г-2.Графы 2.КР.pdf",
+    "sha256": "510729c6e1766a0eb5a31bf997baeeed9c364b220b9d574e5fa4d9890cd16860",
+    "pages": 2,
+    "language": "ru",
+    "author": null,
+    "origin_url": null,
+    "redistribution_permission": "unconfirmed"
+  }
+]

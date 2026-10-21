@@ -1,0 +1,27 @@
+{
+  "id": "g2024-e2-v1-q3",
+  "source_id": "g2024-e2",
+  "page": 1,
+  "group": 1,
+  "question": 3,
+  "language": "ru",
+  "topic_draft": "edge_coloring_schedule",
+  "requires_diagram": false,
+  "status": "draft",
+  "statement_path": "data/tasks/g2024-e2-v1-q3.ru.md",
+  "representation": "unreviewed",
+  "attachments": [],
+  "contract": {
+    "input": null,
+    "output": null,
+    "constraints": null,
+    "method": null
+  },
+  "review": {
+    "statement_verified": false,
+    "reference_verified": false,
+    "reviewer": null,
+    "reviewed_on": null,
+    "notes": "Verify extraction, mathematical symbols, tables/matrices, and all visual data. Draft topic labels are not shown to agents."
+  }
+}

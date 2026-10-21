@@ -1,0 +1,81 @@
+{
+  "schema_version": 1,
+  "experiment_id": "REPLACE_BEFORE_COLLECTION",
+  "status": "draft",
+  "research_question": "Compare mathematical success and observable explanation quality across code and no-code tracks.",
+  "dataset_commit": null,
+  "prompt_commit": null,
+  "models": [
+    {
+      "provider": null,
+      "model_snapshot": null,
+      "temperature": null,
+      "top_p": null,
+      "seed_support": null,
+      "reasoning_setting": null
+    }
+  ],
+  "tracks": [
+    "code",
+    "no_code"
+  ],
+  "agent_tools": [],
+  "internet_access": false,
+  "language": "ru",
+  "modality": "REVIEW_AND_CHOOSE",
+  "pilot_task_ids": [],
+  "main_task_ids": [],
+  "split_unit": "exercise_group_or_shared_graph_family",
+  "repetitions": 5,
+  "order_seed": 20261021,
+  "realized_order_file": null,
+  "fresh_session_per_unit": true,
+  "generation_limits": {
+    "max_output_tokens": 8192,
+    "timeout_seconds": 180,
+    "reasoning_token_accounting": null
+  },
+  "retry_policy": {
+    "max_retries": 2,
+    "only": [
+      "transport_error",
+      "provider_unavailable"
+    ],
+    "retain_all_attempts": true,
+    "solution_repair_attempts": 0
+  },
+  "code_environment": {
+    "python_version": null,
+    "packages": "standard_library_only",
+    "sandbox_implementation": null,
+    "network": false,
+    "timeout_seconds": 10,
+    "memory_mib": 512,
+    "max_output_bytes": 1048576,
+    "process_limit": null
+  },
+  "primary_outcome": "strict_success_per_scheduled_unit",
+  "secondary_outcomes": [
+    "math_correct",
+    "subquestion_fraction",
+    "explanation_score",
+    "track_compliant",
+    "execution_status",
+    "latency",
+    "token_usage"
+  ],
+  "analysis": {
+    "paired_on": [
+      "model",
+      "task_id",
+      "repetition"
+    ],
+    "aggregation": "average repetitions within task, then tasks",
+    "uncertainty": "paired cluster bootstrap by task or shared family",
+    "bootstrap_resamples": 10000,
+    "bootstrap_seed": 20261021
+  },
+  "graders": [],
+  "frozen_at": null,
+  "notes": "Resolve placeholders and review all selected tasks before collection. Tool-enabled coding requires a separate condition."
+}
