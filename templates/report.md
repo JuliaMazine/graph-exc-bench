@@ -14,7 +14,7 @@ Scheduled/collected/reviewed/pending/unresolved counts, review coverage, success
 
 ## Error analysis and XAI observations
 
-Checkable examples of modeling, algorithm, proof, representation, or execution errors. Distinguish explanation quality from causal faithfulness.
+Checkable examples of modeling, algorithm, proof, representation, or execution errors, with observable explanation quality assessed separately from causal faithfulness.
 
 ## Limitations and deviations
 

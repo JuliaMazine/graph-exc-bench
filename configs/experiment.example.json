@@ -77,7 +77,7 @@
   },
   "graders": [],
   "frozen_at": null,
-  "notes": "Start with a manageable task batch. Verify selected PDF locators before collection; reference solutions are not required. Retain agent responses before manual assessment. Transcription is an optional separate input condition.",
+  "notes": "Selected PDF locators are verified before collection. Agent responses are retained before post-hoc manual assessment; task-specific reference checks are developed during review where necessary. Transcription is an optional separate input condition.",
   "pdf_delivery": {
     "scope": "full_source_pdf",
     "target": "one exercise identified by page, group, and question",

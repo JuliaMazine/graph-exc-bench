@@ -1,6 +1,6 @@
 # Optional post-hoc reference: <task ID>
 
-Storage: private reference collection, separate from agent inputs. Not required before collection.
+Task-specific reference notes developed during post-hoc assessment. Stored in the private reference collection, separately from agent inputs.
 
 - Source PDF digest and verified page/group/question locator:
 - Created/updated on, responses already seen, and revision history:

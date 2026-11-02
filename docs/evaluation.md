@@ -1,18 +1,18 @@
 # Evaluation
 
-Evaluation happens after agents submit their solutions. The researcher checks each response against the original exercise; a prewritten reference solution is not required. Use the general criteria below and record task-specific evidence in `templates/assessment.json`. Accept mathematically equivalent witnesses rather than requiring a particular labeling or construction.
+Evaluation follows solution collection. Each response is assessed against the original exercise using the general criteria below, with task-specific evidence recorded in `templates/assessment.json`. Mathematically equivalent witnesses are accepted regardless of labeling or construction. Reference derivations are developed during review where necessary.
 
 ## Manual review workflow
 
-1. Retain the original response and identify every requested subquestion in the PDF. Establish the task's partial-credit denominator from the exercise, using the same denominator for all responses to it.
-2. Check the agent's interpretation of the graph, final answers, constructions, prescribed algorithm traces, and proofs. A plausible explanation or agreement between agents is not evidence of correctness by itself.
-3. Verify concrete witnesses directly. For optimum, impossibility, or enumeration claims, check the bound, certificate, or completeness argument; derive or compute an independent result where necessary. A full alternative solution is only needed when the claim cannot otherwise be checked.
-4. For code, retain the submitted source and actual execution output separately from the claimed answer. Mark execution `not_run` until isolated execution is available. Successful execution alone does not verify the mathematics.
-5. Record verdict, supporting checks, errors, reviewer, date, and unresolved questions. Use `pending` before review and `unresolved` when available evidence cannot settle a required claim. Do not force an uncertain answer into correct/incorrect.
+1. All requested subquestions are identified in the PDF. A partial-credit denominator is established from the exercise and applied consistently to every response to that task.
+2. Assessment covers the interpretation of the graph, final answers, constructions, prescribed algorithm traces, and proofs. Plausibility and agreement between agents are insufficient to establish correctness.
+3. Concrete witnesses are verified directly. Optimality, impossibility, and enumeration claims are assessed through bounds, certificates, and completeness arguments, supplemented by independent derivations or computation where necessary.
+4. For code responses, submitted source, claimed answers, and observed execution output are retained separately. Execution remains `not_run` until isolated execution is available. Successful execution alone does not establish mathematical correctness.
+5. Each assessment records a verdict, supporting checks, errors, reviewer, date, and unresolved questions. Review status is `pending` before assessment and `unresolved` when available evidence cannot settle a required claim.
 
-The verdict is `correct`, `partially_correct`, `incorrect`, or `unresolved`; it stays null before review. `math_correct` is true only when all required claims are established, false when a required part is demonstrably wrong or missing, and null when pending or unresolved. Missing required proofs or subquestions are failures even if a final number happens to be right. Keep evidence and review status separate from verdicts.
+The verdict is `correct`, `partially_correct`, `incorrect`, or `unresolved`; it remains null before review. `math_correct` is true when all required claims are established, false when a required part is demonstrably wrong or missing, and null when pending or unresolved. Missing required proofs or subquestions constitute failures even when the final numerical answer is correct. Evidence, review status, and verdicts are recorded separately.
 
-When review reveals a source ambiguity or a mistaken grading rule, retain the change and reassess all affected responses consistently. Optional reference notes may be built during review using `templates/reference.md`; they are evaluator artifacts and never fed back to the solving agent.
+Source ambiguities and grading-rule revisions are documented, with all affected responses reassessed consistently. Optional reference notes use `templates/reference.md`; they remain separate from agent inputs and are not supplied as feedback.
 
 ## Outcomes
 
@@ -44,16 +44,16 @@ Subquestion accuracy uses a denominator fixed per task. Mathematical correctness
 | Coloring | Properness, minimum-color bound, balance, deletion/criticality properties |
 | Scheduling | Coverage, participant conflicts, duration, capacity, requested lexicographic optimum |
 
-Post-hoc reference notes, when needed, combine a reviewed mathematical derivation with an independent exact computational check where practical. Record whether the check was developed after seeing the response.
+Post-hoc reference notes, when needed, combine a reviewed mathematical derivation with an independent exact computational check where practical. The review record indicates whether each check was developed after the response had been seen.
 
 ## Execution and failure accounting
 
-Programs are fixed-instance solutions with no stdin requirement. Assess labeled stdout against the exercise and recorded post-hoc checks, accepting equivalent mathematical constructions. If structured machine grading is later introduced, its output format is a separate protocol revision.
+Programs are fixed-instance solutions with no stdin requirement. Labeled stdout is assessed against the exercise and recorded post-hoc checks, accepting equivalent mathematical constructions. If structured machine grading is later introduced, its output format is a separate protocol revision.
 
-Code evaluation uses a dedicated sandbox with fixed interpreter/packages, disabled network, isolated inputs, and time, memory, output, and process limits. Record stdin, stdout, stderr, exit status, and runtime. Sandbox implementation remains outstanding.
+Code evaluation uses a dedicated sandbox with fixed interpreter/packages, disabled network, isolated inputs, and time, memory, output, and process limits. Execution records include stdin, stdout, stderr, exit status, and runtime. Sandbox implementation remains outstanding.
 
 Execution statuses: `not_applicable`, `not_run`, `passed`, `wrong_output`, `invalid_output`, `runtime_error`, `timeout`, `resource_limit`. `passed` requires independently verified output as well as successful execution.
 
-`templates/scores.csv` covers all scheduled units. Record `review_status` and `verdict`; leave unknown score cells empty. Collection failures have zero scheduled success. Collected incomplete answers receive zero success once review confirms missing required content. Pending or unresolved correctness and unexecuted code leave success unknown unless a confirmed mathematical or compliance failure already establishes failure. Unusable mathematical/explanation assessments may be `not_assessable`. Provider failures and program failures remain distinct categories.
+`templates/scores.csv` covers all scheduled units. Each row includes `review_status` and `verdict`, with unknown score cells left empty. Collection failures have zero scheduled success. Collected incomplete answers receive zero success once review confirms missing required content. Pending or unresolved correctness and unexecuted code leave success unknown unless a confirmed mathematical or compliance failure already establishes failure. Unusable mathematical/explanation assessments may be `not_assessable`. Provider failures and program failures remain distinct categories.
 
-Report counts for scheduled, collected, reviewed, pending, and unresolved units. Report verified successes / all scheduled units as a lower bound while outcomes remain unknown, and give successes / units with determined success separately with its denominator. A final strict success rate requires every scheduled unit's success outcome to be determined. Do not compare tracks using only whichever answers were easiest to review; show coverage by track and task. Report collection-conditional results separately.
+Reporting includes counts of scheduled, collected, reviewed, pending, and unresolved units. Verified successes / all scheduled units provides a lower bound while outcomes remain unknown; successes / units with determined success is reported separately with its denominator. A final strict success rate requires every scheduled unit's success outcome to be determined. Comparisons include review coverage by track and task to expose potential selection effects from incomplete review. Collection-conditional results are reported separately.
