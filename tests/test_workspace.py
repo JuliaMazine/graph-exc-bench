@@ -17,7 +17,7 @@ class WorkspaceTests(unittest.TestCase):
     def ready_task(self):
         task = copy.deepcopy(self.task)
         task['status'] = 'ready'
-        task['review'].update(locator_verified=True, reference_verified=True,
+        task['review'].update(locator_verified=True, reference_verified=False,
                               reviewer='test fixture', reviewed_on='2026-10-21')
         return task
 
@@ -32,7 +32,7 @@ class WorkspaceTests(unittest.TestCase):
     def test_review_flag_alone_does_not_enable_collection(self):
         task = copy.deepcopy(self.task)
         task['status'] = 'ready'
-        with self.assertRaisesRegex(ValueError, 'locator and reference review'):
+        with self.assertRaisesRegex(ValueError, 'locator review'):
             check_task(task)
 
     def test_preview_excludes_curator_metadata_and_transcription(self):
@@ -59,9 +59,10 @@ class WorkspaceTests(unittest.TestCase):
             self.assertNotIn('UNREVIEWED', request['messages'][1]['content'])
         self.assertEqual(code['request_sha256'], render(self.task, 'code', preview=True)['request_sha256'])
 
-    def test_pdf_collection_needs_no_transcription_or_contract(self):
+    def test_pdf_collection_needs_no_reference_transcription_or_contract(self):
         task = self.ready_task()
         task.pop('transcription_path')
+        task['review'].pop('reference_verified')
         for track in ('code', 'no_code'):
             request = render(task, track)
             self.assertFalse(request['preview'])

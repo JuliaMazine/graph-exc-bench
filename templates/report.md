@@ -6,11 +6,11 @@ Models, tracks, hypotheses, task selection, pilot separation, budgets, modalitie
 
 ## Dataset
 
-Provenance, task inventory, PDF processing and locator review, reference validation, family overlap, and rights.
+Provenance, task inventory, PDF processing and locator review, post-hoc review procedure, optional reference checks, family overlap, and rights.
 
 ## Results
 
-Scheduled counts, strict success, paired differences with uncertainty, explanation scores, compliance, code execution outcomes, and cost/latency with denominators.
+Scheduled/collected/reviewed/pending/unresolved counts, review coverage, success denominators and any lower bounds, strict success when fully determined, paired differences with uncertainty, explanation scores, compliance, code execution outcomes, and cost/latency with denominators.
 
 ## Error analysis and XAI observations
 
@@ -18,7 +18,7 @@ Checkable examples of modeling, algorithm, proof, representation, or execution e
 
 ## Limitations and deviations
 
-Contamination, sample size/dependence, Russian language, tool/compute differences, missingness, grader agreement, and changes from the frozen plan.
+Contamination, sample size/dependence, Russian language, tool/compute differences, missingness, anchoring from seeing agent answers, single-reviewer limitations, grader agreement if measured, and changes from the frozen plan.
 
 ## Reproduction
 

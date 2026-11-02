@@ -2,7 +2,7 @@
 
 ## Design
 
-The primary input condition is the original PDF; reading and graph interpretation are part of measured performance. The experimental unit is task × model/version × condition × repetition. Subquestions remain within their source task. The comparison measures performance under two solution conditions, with correctness, explanation quality, compliance, and operational failures reported separately.
+The primary input condition is the original PDF; reading and graph interpretation are part of measured performance. The experimental unit is task × model/version × condition × repetition. Subquestions remain within their source task. This is an agent-first study with post-hoc manual assessment. The comparison measures performance under two solution conditions, with correctness, explanation quality, compliance, and operational failures reported separately. No reference solutions are required before collection.
 
 | Property | Code | No code |
 | --- | --- | --- |
@@ -18,14 +18,15 @@ Interactive coding, if studied, is a separate `code_tools` condition with a spec
 
 ## Collection
 
-1. Verify PDF exercise locators and independent reference rubrics; select pilot and main sets disjoint by source document and shared family.
+1. Select a manageable task batch and verify its PDF exercise locators without solving the exercises. If using pilot and main sets, keep them disjoint by source document and shared family.
 2. Complete `configs/experiment.example.json` with model snapshots, provider settings, modality, language, budgets, runtime, and repetitions.
-3. Pilot PDF readability, exercise selection, output conventions, and grading. Freeze task IDs, prompts, configuration, scoring rules, and repository revision before main collection.
+3. Pilot PDF readability, exercise selection, output conventions, and the general review rubric. Freeze selected task IDs, prompts, configuration, scoring rules, and repository revision before collection. Task-specific answers can be established afterward.
 4. Use fresh sessions, seeded randomized order, and interleaved conditions. Retain the realized order.
 5. Record exact requests, responses, tool calls, timing, usage, finish reasons, and all attempts. Retry only eligible provider failures under the fixed policy.
-6. Execute code in isolation and assess both conditions against the same mathematical criteria. Use blinded independent grading where feasible and record adjudication.
+6. After retaining responses, manually assess both conditions against the source exercise and the same general mathematical criteria. Use `templates/assessment.json` to retain evidence, uncertainties, and checks. Execute code in isolation when available; execution alone does not establish correctness.
+7. Develop task-specific checks or reference notes as needed during review. Date them and apply corrections consistently to every response for that task. Use independent checks for disputed claims; retain unresolved assessments when correctness cannot be established. A single researcher may review the study; report that limitation and any additional reviewer involvement.
 
-Proposed defaults: five repetitions, 8,192 output tokens, 180 seconds per generation, no solution repairs or answer selection, and at most two retries for transport/provider failures. Final settings remain to be selected. Record reasoning-token accounting and truncation behavior; output limits do not establish compute equivalence.
+Proposed starting point: one repetition per task/model/condition in a small batch; additional repetitions can be planned in a later frozen collection. Other defaults: 8,192 output tokens, 180 seconds per generation, no solution repairs or answer selection, and at most two retries for transport/provider failures. Final settings remain to be selected. Record reasoning-token accounting and truncation behavior; output limits do not establish compute equivalence.
 
 ## XAI scope
 

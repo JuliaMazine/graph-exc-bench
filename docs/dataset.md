@@ -10,7 +10,7 @@ Each request includes the complete source PDF and identifies one target by page,
 
 `data/raw/sources.json` records source paths, SHA-256 digests, page counts, and provenance. `data/tasks/*.json` records source IDs, locators, and review status; `index.json` lists task IDs.
 
-For main collection, review the selected task's locator and prepare an independently checked reference rubric covering its answers, constructions, algorithm requirements, and proofs. Record `locator_verified`, `reference_verified`, reviewer, and date, then set `status: ready`. This does not require transcribing the exercise. Draft requests can be rendered with `--preview` for preparation and pilot setup.
+For collection, check only that the selected task's locator identifies the intended exercise. Record `locator_verified`, reviewer, and date, then set `status: ready`. A reference solution and `reference_verified` are not required; that optional legacy field may remain false or be omitted. Readiness means ready to send to an agent, not already solved or graded. This does not require transcribing the exercise. Correctness review happens after responses have been retained. Draft requests can be rendered with `--preview` for preparation and pilot setup.
 
 The complete PDF exposes neighboring exercises as context. Keep this delivery scope constant across tracks and models, and group pilot/main splits by source document when using full PDFs. Additional shared graph/template families across documents should be grouped where necessary. Cropped-page or individual-exercise delivery would be a separate input condition.
 

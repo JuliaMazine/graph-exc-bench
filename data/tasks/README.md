@@ -1,6 +1,6 @@
 # Task inventory
 
-Task records identify exercises in the original PDFs. Locator and reference review are pending; transcriptions are optional. See [dataset specification](../../docs/dataset.md).
+Task records identify exercises in the original PDFs. Locator review is pending; reference solutions are optional and correctness review happens after agent collection. Transcriptions are optional. See [dataset specification](../../docs/dataset.md).
 
 | ID | Page | Draft topic | Diagram required |
 | --- | --- | --- | --- |

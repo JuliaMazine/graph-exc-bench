@@ -1,8 +1,8 @@
 {
-  "schema_version": 2,
+  "schema_version": 3,
   "experiment_id": "REPLACE_BEFORE_COLLECTION",
   "status": "draft",
-  "research_question": "Compare mathematical success and observable explanation quality across code and no-code tracks.",
+  "research_question": "How well do agents solve graph exercises in code and no-code tracks, and how checkable are their explanations under post-hoc manual review?",
   "dataset_commit": null,
   "prompt_commit": null,
   "models": [
@@ -26,7 +26,7 @@
   "pilot_task_ids": [],
   "main_task_ids": [],
   "split_unit": "source_document_and_shared_graph_family",
-  "repetitions": 5,
+  "repetitions": 1,
   "order_seed": 20261021,
   "realized_order_file": null,
   "fresh_session_per_unit": true,
@@ -77,7 +77,7 @@
   },
   "graders": [],
   "frozen_at": null,
-  "notes": "Verify selected PDF locators and reference rubrics before main collection. Transcription is optional; record it as a separate input condition.",
+  "notes": "Start with a manageable task batch. Verify selected PDF locators before collection; reference solutions are not required. Retain agent responses before manual assessment. Transcription is an optional separate input condition.",
   "pdf_delivery": {
     "scope": "full_source_pdf",
     "target": "one exercise identified by page, group, and question",
@@ -85,5 +85,16 @@
     "file_api_or_rendering_version": null,
     "record_page_resolution_if_rendered": true
   },
-  "code_output": "Self-contained Python script with embedded instance data; no stdin; readable results on stdout."
+  "code_output": "Self-contained Python script with embedded instance data; no stdin; readable results on stdout.",
+  "evaluation": {
+    "workflow": "agent_first_post_hoc_manual_review",
+    "reference_required_before_collection": false,
+    "assessment_template": "templates/assessment.json",
+    "review_statuses": [
+      "pending",
+      "reviewed",
+      "unresolved"
+    ],
+    "report_review_coverage": true
+  }
 }

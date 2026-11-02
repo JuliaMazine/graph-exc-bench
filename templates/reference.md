@@ -1,8 +1,9 @@
-# Private reference: <task ID>
+# Optional post-hoc reference: <task ID>
 
-Storage: private reference collection, separate from agent inputs.
+Storage: private reference collection, separate from agent inputs. Not required before collection.
 
 - Source PDF digest and verified page/group/question locator:
+- Created/updated on, responses already seen, and revision history:
 - Interpretation and graph representation:
 - Subquestions and fixed partial-credit denominator:
 - Expected results and all acceptable alternatives:

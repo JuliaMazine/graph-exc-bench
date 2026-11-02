@@ -1,0 +1,22 @@
+{
+  "task_id": null,
+  "run_id": null,
+  "review_status": "pending",
+  "verdict": null,
+  "reviewer": null,
+  "reviewed_on": null,
+  "source_locator_verified": null,
+  "subquestions": [],
+  "math_correct": null,
+  "explanation_score": null,
+  "track_compliant": null,
+  "execution_status": "not_run",
+  "success": null,
+  "checks": [],
+  "error_categories": [],
+  "unresolved_questions": [],
+  "reference_notes_path": null,
+  "reference_developed_after_response": null,
+  "revision_history": [],
+  "notes": null
+}

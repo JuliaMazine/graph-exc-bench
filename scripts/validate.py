@@ -50,8 +50,8 @@ def check_task(task, root=ROOT, input_mode=None):
     if task['status'] == 'ready':
         review = task['review']
         if not all(review.get(k) for k in
-                   ('locator_verified', 'reference_verified', 'reviewer', 'reviewed_on')):
-            raise ValueError('Ready task requires locator and reference review')
+                   ('locator_verified', 'reviewer', 'reviewed_on')):
+            raise ValueError('Ready task requires locator review (no reference solution required)')
 
 
 def validate(root=ROOT):
