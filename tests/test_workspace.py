@@ -13,6 +13,10 @@ from validate import ROOT, check_task, validate
 class WorkspaceTests(unittest.TestCase):
     def setUp(self):
         self.task = json.loads((ROOT / 'data/tasks/g2024-e1-v1-q1.json').read_text())
+        # Safety checks use an explicit draft fixture, independent of curation progress.
+        self.task['status'] = 'draft'
+        self.task['review'].update(locator_verified=False, transcription_verified=False,
+                                   reviewer=None, reviewed_on=None)
 
     def ready_task(self):
         task = copy.deepcopy(self.task)

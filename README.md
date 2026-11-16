@@ -24,6 +24,10 @@ The dataset comprises 48 exercises from four Russian exam papers (2024–2025). 
 
 ## Tooling
 
+A verified-text preparation pilot for **Codex Sol and local Qwen 14B** is available:
+[setup and collection instructions](docs/pilot.md). Six exercises have AI source-reviewed
+text; the remaining 42 tasks are draft. No experiment responses have been collected.
+
 Requires Python 3.10+; PDF extraction additionally requires Poppler.
 
 ```bash
@@ -34,7 +38,9 @@ python3 scripts/render_prompt.py g2024-e1-v1-q1 --track no_code --preview --outp
 
 Prompt rendering produces messages, an exercise locator, and the source PDF path with its checksum. The PDF is supplied through the provider’s file interface. Collection requires a verified exercise locator (`status: ready`); reference solutions are developed during assessment where necessary. The `--preview` flag marks preparation requests and is omitted for collection. Verified text input is available as a separate condition with `--input-mode text`.
 
-Code submissions are self-contained scripts with embedded instance data and readable stdout. Model execution, task-specific grading, and code sandboxing are not implemented.
+Code submissions are self-contained scripts with embedded instance data and readable stdout.
+The pilot collector supports Codex CLI and Ollama in verified-text mode. PDF model delivery,
+task-specific grading, and generated-code sandboxing are not implemented.
 
 ## Study workflow
 

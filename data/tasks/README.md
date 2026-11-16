@@ -1,6 +1,10 @@
 # Task inventory
 
-Task records identify exercises in the original PDFs. Locator review is pending; reference solutions are optional and correctness review happens after agent collection. Transcriptions are optional. See [dataset specification](../../docs/dataset.md).
+Task records identify exercises in the original PDFs. Six text-pilot tasks from `g2024-e1`
+have AI source-reviewed locators and complete transcriptions; 42 tasks remain draft.
+Review records identify the AI reviewer explicitly. Reference solutions are optional and
+correctness review happens after agent collection. Transcriptions are optional in PDF mode.
+See the [dataset specification](../../docs/dataset.md) and [pilot setup](../../docs/pilot.md).
 
 | ID | Page | Draft topic | Diagram required |
 | --- | --- | --- | --- |

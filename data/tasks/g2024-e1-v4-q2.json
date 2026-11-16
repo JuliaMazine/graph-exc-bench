@@ -7,14 +7,14 @@
   "language": "ru",
   "topic_draft": "spanning_tree_count",
   "requires_diagram": false,
-  "status": "draft",
+  "status": "ready",
   "review": {
-    "locator_verified": false,
+    "locator_verified": true,
     "reference_verified": false,
-    "transcription_verified": false,
-    "reviewer": null,
-    "reviewed_on": null,
-    "notes": null
+    "transcription_verified": true,
+    "reviewer": "Codex (AI source review)",
+    "reviewed_on": "2026-11-16",
+    "notes": "Locator and complete text checked against rendered source PDF pages. AI review; not independent human verification. Pilot verified-text subset; no reference solution reviewed."
   },
   "input_mode": "pdf",
   "transcription_path": "data/tasks/g2024-e1-v4-q2.ru.md"

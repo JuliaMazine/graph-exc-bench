@@ -1,0 +1,126 @@
+{
+  "schema_version": 3,
+  "experiment_id": "sol-qwen14b-text-pilot-v1",
+  "status": "pilot",
+  "research_question": "How well do agents solve graph exercises in code and no-code tracks, and how checkable are their explanations under post-hoc manual review?",
+  "dataset_commit": null,
+  "prompt_commit": null,
+  "models": [
+    {
+      "id": "sol",
+      "provider": "codex_cli",
+      "model_snapshot": "gpt-6.1-sol",
+      "reasoning_setting": "high",
+      "temperature": null,
+      "top_p": null,
+      "seed_support": false
+    },
+    {
+      "id": "qwen",
+      "provider": "ollama",
+      "model_snapshot": "qwen3:14b",
+      "expected_digest_prefix": "bdbd181c33f2",
+      "think": true,
+      "temperature": 0.6,
+      "top_p": 0.95,
+      "top_k": 20,
+      "num_ctx": 16384,
+      "seed": 20261116,
+      "seed_support": true
+    }
+  ],
+  "tracks": [
+    "code",
+    "no_code"
+  ],
+  "agent_tools": [],
+  "internet_access": false,
+  "language": "ru",
+  "modality": "text",
+  "pilot_task_ids": [
+    "g2024-e1-v1-q1",
+    "g2024-e1-v2-q1",
+    "g2024-e1-v3-q1",
+    "g2024-e1-v3-q3",
+    "g2024-e1-v4-q1",
+    "g2024-e1-v4-q2"
+  ],
+  "main_task_ids": [],
+  "split_unit": "source_document_and_shared_graph_family",
+  "repetitions": 1,
+  "order_seed": 20261021,
+  "realized_order_file": null,
+  "fresh_session_per_unit": true,
+  "generation_limits": {
+    "max_output_tokens": 8192,
+    "timeout_seconds": 1800,
+    "reasoning_token_accounting": "Ollama num_predict includes thinking and final answer. Codex CLI output cap is not enforceable; actual usage retained. Budgets are not compute-equivalent."
+  },
+  "retry_policy": {
+    "max_retries": 2,
+    "only": [
+      "transport_error",
+      "provider_unavailable"
+    ],
+    "retain_all_attempts": true,
+    "solution_repair_attempts": 0
+  },
+  "code_environment": {
+    "python_version": null,
+    "packages": "standard_library_only",
+    "sandbox_implementation": null,
+    "network": false,
+    "timeout_seconds": 10,
+    "memory_mib": 512,
+    "max_output_bytes": 1048576,
+    "process_limit": null
+  },
+  "primary_outcome": "strict_success_per_scheduled_unit",
+  "secondary_outcomes": [
+    "math_correct",
+    "subquestion_fraction",
+    "explanation_score",
+    "track_compliant",
+    "execution_status",
+    "latency",
+    "token_usage"
+  ],
+  "analysis": {
+    "paired_on": [
+      "model",
+      "task_id",
+      "repetition"
+    ],
+    "aggregation": "average repetitions within task, then tasks",
+    "uncertainty": "paired cluster bootstrap by task or shared family",
+    "bootstrap_resamples": 10000,
+    "bootstrap_seed": 20261021
+  },
+  "graders": [],
+  "frozen_at": null,
+  "notes": "Preparation pilot only: six source-checked text exercises from g2024-e1, no diagram interpretation benchmark. Remaining documents reserved for main collection pending family review. AI transcription review, not independent human verification. Codex CLI runtime messages may differ from Ollama; record this as a delivery limitation. No equal-compute claim. No generated code execution in collection.",
+  "pdf_delivery": {
+    "scope": "full_source_pdf",
+    "target": "one exercise identified by page, group, and question",
+    "provider_processing": null,
+    "file_api_or_rendering_version": null,
+    "record_page_resolution_if_rendered": true
+  },
+  "code_output": "Self-contained Python script with embedded instance data; no stdin; readable results on stdout.",
+  "evaluation": {
+    "workflow": "agent_first_post_hoc_manual_review",
+    "reference_required_before_collection": false,
+    "assessment_template": "templates/assessment.json",
+    "review_statuses": [
+      "pending",
+      "reviewed",
+      "unresolved"
+    ],
+    "report_review_coverage": true
+  },
+  "collection": {
+    "ollama_url": "http://127.0.0.1:11434",
+    "codex_binary": "codex",
+    "default_limit": 1
+  }
+}
