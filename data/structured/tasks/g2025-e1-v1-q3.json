@@ -1,0 +1,53 @@
+{
+  "schema_version": "1.0",
+  "id": "g2025-e1-v1-q3",
+  "language": "ru",
+  "source": {
+    "id": "g2025-e1",
+    "path": "data/raw/2025г-2.Графы 1.КР.pdf",
+    "sha256": "32c616f2e09eefed5321d73536bea0096b8697e211b3a7eeb201941270d76465",
+    "page": 1,
+    "group": 1,
+    "question": 3
+  },
+  "statement_ru": "Рассмотрим указанный фрагмент шахматной доски(клетки, отмеченные крестами, отсутствуют). Можно ли его обойти конем, посетив каждую клетку ровно один раз и закончив обход в той же клетке, с которой он был начат? Если нет, то существует ли обход, посещающий каждую клетку ровно один раз, но заканчивающийся не там, где он был начат? Ответ обосновать.",
+  "objects": [
+    {
+      "kind": "board",
+      "id": "board",
+      "rows": 4,
+      "columns": 5,
+      "index_base": 1,
+      "row_direction": "top_to_bottom",
+      "column_direction": "left_to_right",
+      "missing_cells": [
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          5
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          4,
+          5
+        ]
+      ],
+      "moves": "chess_knight",
+      "note_ru": "Все прочие клетки прямоугольника 4×5 присутствуют; кресты обозначают отсутствующие клетки."
+    }
+  ],
+  "review": {
+    "status": "ai_source_checked",
+    "reviewer": "Codex",
+    "reviewer_type": "AI",
+    "reviewed_on": "2026-11-18",
+    "independent_review": "pending",
+    "method": "Statement and visual data checked against rendered source PDF; curator labels added to unlabelled vertices and regions."
+  }
+}

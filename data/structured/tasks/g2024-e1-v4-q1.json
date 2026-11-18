@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "id": "g2024-e1-v4-q1",
+  "language": "ru",
+  "source": {
+    "id": "g2024-e1",
+    "path": "data/raw/2024г-2.Графы 1.КР.pdf",
+    "sha256": "ad8dc6ab35bbfd1a432fef247c4c6a52886883c15322a8b3e18eba633a4e1583",
+    "page": 2,
+    "group": 4,
+    "question": 1
+  },
+  "statement_ru": "Во время практики внутри группы студентов завязалось несколько знакомств, причем ровно один студент подружился с тремя другими, ровно один подружился с двумя другими, не более двух подружились с одним, а общее количество знакомств на единицу больше количества студентов. Верно ли, что в группе обязательно есть студенты, которые так ни с кем и не подружились?",
+  "objects": [],
+  "review": {
+    "status": "ai_source_checked",
+    "reviewer": "Codex",
+    "reviewer_type": "AI",
+    "reviewed_on": "2026-11-18",
+    "independent_review": "pending",
+    "method": "Statement and visual data checked against rendered source PDF; curator labels added to unlabelled vertices and regions."
+  }
+}

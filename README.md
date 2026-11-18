@@ -7,6 +7,12 @@ This project studies the correctness and explanation quality of agent-generated 
 
 The dataset comprises 48 exercises from four Russian exam papers (2024–2025). Agents receive the original PDF and a page/group/question locator. Extraction is optional. Experiments have not yet been conducted.
 
+A separate [machine-readable condition](data/structured/README.md) provides all 48
+tasks as JSON/JSONL and text, including graph edges, weights, matrices, tables,
+and board cells. It has 47 AI-source-checked inputs and one unresolved floor-plan
+candidate, with independent review pending. Render an image-free request with
+`--input-mode structured`; no GPU is needed for task preparation.
+
 ## Structure
 
 | Path | Contents |
@@ -14,6 +20,7 @@ The dataset comprises 48 exercises from four Russian exam papers (2024–2025). 
 | `data/raw/` | Source PDFs and provenance/checksum manifest |
 | `data/extracted/` | Optional raw and encoding-repaired text |
 | `data/tasks/` | PDF exercise locators, review status, and optional transcriptions |
+| `data/structured/` | Machine-readable instances, text exports, schema, and review provenance |
 | `prompts/` | Shared system prompt and condition-specific instructions |
 | `configs/` | Experiment configuration template |
 | `docs/` | Dataset specification, protocol, evaluation, and analysis |

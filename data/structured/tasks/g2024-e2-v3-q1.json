@@ -1,0 +1,156 @@
+{
+  "schema_version": "1.0",
+  "id": "g2024-e2-v3-q1",
+  "language": "ru",
+  "source": {
+    "id": "g2024-e2",
+    "path": "data/raw/2024г-2.Графы 2.КР.pdf",
+    "sha256": "19efb2c3601fc2bbd8135abd8d067f3c633ed17ae8b7d9935c714e536baa5727",
+    "page": 2,
+    "group": 3,
+    "question": 1
+  },
+  "statement_ru": "Верно ли, что применяя приближенный алгоритм Greedy Independent Set Coloring, можно раскрасить вершины указанного графа в 5 цветов?",
+  "objects": [
+    {
+      "kind": "graph",
+      "id": "graph",
+      "directed": false,
+      "multigraph": false,
+      "vertices": [
+        "TL",
+        "TC",
+        "TR",
+        "ML",
+        "MC",
+        "MR",
+        "BL",
+        "BC",
+        "BR"
+      ],
+      "edges": [
+        {
+          "id": "e1",
+          "u": "TL",
+          "v": "TC"
+        },
+        {
+          "id": "e2",
+          "u": "TC",
+          "v": "TR"
+        },
+        {
+          "id": "e3",
+          "u": "TL",
+          "v": "ML"
+        },
+        {
+          "id": "e4",
+          "u": "ML",
+          "v": "BL"
+        },
+        {
+          "id": "e5",
+          "u": "TR",
+          "v": "MR"
+        },
+        {
+          "id": "e6",
+          "u": "MR",
+          "v": "BR"
+        },
+        {
+          "id": "e7",
+          "u": "BL",
+          "v": "BC"
+        },
+        {
+          "id": "e8",
+          "u": "BC",
+          "v": "BR"
+        },
+        {
+          "id": "e9",
+          "u": "ML",
+          "v": "TC"
+        },
+        {
+          "id": "e10",
+          "u": "TC",
+          "v": "MR"
+        },
+        {
+          "id": "e11",
+          "u": "BL",
+          "v": "MC"
+        },
+        {
+          "id": "e12",
+          "u": "MC",
+          "v": "TR"
+        },
+        {
+          "id": "e13",
+          "u": "ML",
+          "v": "BC"
+        },
+        {
+          "id": "e14",
+          "u": "BC",
+          "v": "MR"
+        },
+        {
+          "id": "e15",
+          "u": "MC",
+          "v": "BC"
+        }
+      ],
+      "layout": {
+        "TL": [
+          0,
+          0
+        ],
+        "TC": [
+          1,
+          0
+        ],
+        "TR": [
+          2,
+          0
+        ],
+        "ML": [
+          0,
+          1
+        ],
+        "MC": [
+          1,
+          1
+        ],
+        "MR": [
+          2,
+          1
+        ],
+        "BL": [
+          0,
+          2
+        ],
+        "BC": [
+          1,
+          2
+        ],
+        "BR": [
+          2,
+          2
+        ]
+      }
+    }
+  ],
+  "review": {
+    "status": "ai_source_checked",
+    "reviewer": "Codex",
+    "reviewer_type": "AI",
+    "reviewed_on": "2026-11-18",
+    "independent_review": "pending",
+    "method": "Statement and visual data checked against rendered source PDF; curator labels added to unlabelled vertices and regions."
+  }
+}

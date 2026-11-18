@@ -1,0 +1,63 @@
+{
+  "schema_version": "1.0",
+  "id": "g2025-e2-v1-q2",
+  "language": "ru",
+  "source": {
+    "id": "g2025-e2",
+    "path": "data/raw/2025г-2.Графы 2.КР.pdf",
+    "sha256": "510729c6e1766a0eb5a31bf997baeeed9c364b220b9d574e5fa4d9890cd16860",
+    "page": 1,
+    "group": 1,
+    "question": 2
+  },
+  "statement_ru": "Применяя подходящий алгоритмический подход, раскрасить в минимальное число цветов ребра двудольного графа с указанной матрицей смежности A.",
+  "objects": [
+    {
+      "kind": "matrix",
+      "id": "matrix",
+      "rows": [
+        [
+          1,
+          0,
+          1,
+          1,
+          0,
+          1
+        ],
+        [
+          0,
+          1,
+          1,
+          0,
+          1,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          0,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          1,
+          0,
+          0
+        ]
+      ],
+      "semantics_ru": "Биадъюнктная матрица: строки — одна доля, столбцы — другая, единица означает ребро."
+    }
+  ],
+  "review": {
+    "status": "ai_source_checked",
+    "reviewer": "Codex",
+    "reviewer_type": "AI",
+    "reviewed_on": "2026-11-18",
+    "independent_review": "pending",
+    "method": "Statement and visual data checked against rendered source PDF; curator labels added to unlabelled vertices and regions."
+  }
+}

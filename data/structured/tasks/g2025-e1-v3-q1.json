@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "id": "g2025-e1-v3-q1",
+  "language": "ru",
+  "source": {
+    "id": "g2025-e1",
+    "path": "data/raw/2025г-2.Графы 1.КР.pdf",
+    "sha256": "32c616f2e09eefed5321d73536bea0096b8697e211b3a7eeb201941270d76465",
+    "page": 2,
+    "group": 3,
+    "question": 1
+  },
+  "statement_ru": "Изобразить все различные (не изоморфные) простые связные графы, в которых число ребер равно числу вершин, есть ровно три вершины степени 1 и степени всех остальных вершин различны. Ответ обосновать.",
+  "objects": [],
+  "review": {
+    "status": "ai_source_checked",
+    "reviewer": "Codex",
+    "reviewer_type": "AI",
+    "reviewed_on": "2026-11-18",
+    "independent_review": "pending",
+    "method": "Statement and visual data checked against rendered source PDF; curator labels added to unlabelled vertices and regions."
+  }
+}

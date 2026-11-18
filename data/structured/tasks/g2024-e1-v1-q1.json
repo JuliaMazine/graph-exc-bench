@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "id": "g2024-e1-v1-q1",
+  "language": "ru",
+  "source": {
+    "id": "g2024-e1",
+    "path": "data/raw/2024г-2.Графы 1.КР.pdf",
+    "sha256": "ad8dc6ab35bbfd1a432fef247c4c6a52886883c15322a8b3e18eba633a4e1583",
+    "page": 1,
+    "group": 1,
+    "question": 1
+  },
+  "statement_ru": "Изобразить все различные (не изоморфные) деревья, в которых десять вершин и степень каждой вершины нечетна.",
+  "objects": [],
+  "review": {
+    "status": "ai_source_checked",
+    "reviewer": "Codex",
+    "reviewer_type": "AI",
+    "reviewed_on": "2026-11-18",
+    "independent_review": "pending",
+    "method": "Statement and visual data checked against rendered source PDF; curator labels added to unlabelled vertices and regions."
+  }
+}

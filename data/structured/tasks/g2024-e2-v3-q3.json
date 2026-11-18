@@ -1,0 +1,61 @@
+{
+  "schema_version": "1.0",
+  "id": "g2024-e2-v3-q3",
+  "language": "ru",
+  "source": {
+    "id": "g2024-e2",
+    "path": "data/raw/2024г-2.Графы 2.КР.pdf",
+    "sha256": "19efb2c3601fc2bbd8135abd8d067f3c633ed17ae8b7d9935c714e536baa5727",
+    "page": 2,
+    "group": 3,
+    "question": 3
+  },
+  "statement_ru": "Найти минимальное количество временных периодов (p), необходимое для построения допустимого расписания, а также минимальное количество аудиторий (ρ) в расписании на p периодов для примера CTP. m = 4, n = 5. Построить кратчайшее расписание с ρ аудиториями.",
+  "objects": [
+    {
+      "kind": "matrix",
+      "id": "matrix",
+      "rows": [
+        [
+          2,
+          0,
+          2,
+          3,
+          0
+        ],
+        [
+          0,
+          1,
+          2,
+          2,
+          1
+        ],
+        [
+          2,
+          0,
+          0,
+          2,
+          3
+        ],
+        [
+          1,
+          4,
+          0,
+          2,
+          0
+        ]
+      ],
+      "semantics_ru": "Матрица r_ij из примера CTP, строки и столбцы в исходном порядке.",
+      "m": 4,
+      "n": 5
+    }
+  ],
+  "review": {
+    "status": "ai_source_checked",
+    "reviewer": "Codex",
+    "reviewer_type": "AI",
+    "reviewed_on": "2026-11-18",
+    "independent_review": "pending",
+    "method": "Statement and visual data checked against rendered source PDF; curator labels added to unlabelled vertices and regions."
+  }
+}

@@ -1,0 +1,191 @@
+{
+  "schema_version": "1.0",
+  "id": "g2025-e1-v2-q3",
+  "language": "ru",
+  "source": {
+    "id": "g2025-e1",
+    "path": "data/raw/2025г-2.Графы 1.КР.pdf",
+    "sha256": "32c616f2e09eefed5321d73536bea0096b8697e211b3a7eeb201941270d76465",
+    "page": 1,
+    "group": 2,
+    "question": 3
+  },
+  "statement_ru": "На рисунке приведен план здания. Охранник должен зайти в него снаружи, пройти через каждую дверь и запереть ее за собой. Удастся ли ему это сделать? Если нет, каково минимальное количество дверей, которые не удастся закрыть, и что это за двери? Как нужно обходить комнаты, чтобы достичь этой оценки?",
+  "objects": [
+    {
+      "kind": "graph",
+      "id": "graph",
+      "directed": false,
+      "multigraph": true,
+      "vertices": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F",
+        "G",
+        "H",
+        "I",
+        "J",
+        "K",
+        "L",
+        "M",
+        "N",
+        "outside"
+      ],
+      "edges": [
+        {
+          "id": "door1",
+          "u": "A",
+          "v": "B"
+        },
+        {
+          "id": "door2",
+          "u": "A",
+          "v": "F"
+        },
+        {
+          "id": "door3",
+          "u": "B",
+          "v": "G"
+        },
+        {
+          "id": "door4",
+          "u": "C",
+          "v": "D"
+        },
+        {
+          "id": "door5",
+          "u": "C",
+          "v": "D"
+        },
+        {
+          "id": "door6",
+          "u": "D",
+          "v": "E"
+        },
+        {
+          "id": "door7",
+          "u": "D",
+          "v": "E"
+        },
+        {
+          "id": "door8",
+          "u": "C",
+          "v": "H"
+        },
+        {
+          "id": "door9",
+          "u": "E",
+          "v": "I"
+        },
+        {
+          "id": "door10",
+          "u": "F",
+          "v": "G"
+        },
+        {
+          "id": "door11",
+          "u": "G",
+          "v": "H"
+        },
+        {
+          "id": "door12",
+          "u": "G",
+          "v": "J"
+        },
+        {
+          "id": "door13",
+          "u": "H",
+          "v": "J"
+        },
+        {
+          "id": "door14",
+          "u": "H",
+          "v": "K"
+        },
+        {
+          "id": "door15",
+          "u": "I",
+          "v": "L"
+        },
+        {
+          "id": "door16",
+          "u": "J",
+          "v": "K"
+        },
+        {
+          "id": "door17",
+          "u": "J",
+          "v": "K"
+        },
+        {
+          "id": "door18",
+          "u": "J",
+          "v": "M"
+        },
+        {
+          "id": "door19",
+          "u": "J",
+          "v": "M"
+        },
+        {
+          "id": "door20",
+          "u": "J",
+          "v": "M"
+        },
+        {
+          "id": "door21",
+          "u": "K",
+          "v": "L"
+        },
+        {
+          "id": "door22",
+          "u": "L",
+          "v": "N"
+        },
+        {
+          "id": "door23",
+          "u": "M",
+          "v": "outside"
+        },
+        {
+          "id": "door24",
+          "u": "M",
+          "v": "outside"
+        },
+        {
+          "id": "door25",
+          "u": "J",
+          "v": "outside"
+        },
+        {
+          "id": "door26",
+          "u": "K",
+          "v": "outside"
+        },
+        {
+          "id": "door27",
+          "u": "L",
+          "v": "outside"
+        }
+      ],
+      "vertex_meanings_ru": {
+        "outside": "улица"
+      },
+      "edge_semantics_ru": "Каждое ребро — отдельная дверь (разрыв стены); параллельные рёбра обозначают разные двери между теми же комнатами."
+    }
+  ],
+  "review": {
+    "status": "needs_review",
+    "reviewer": "Codex",
+    "reviewer_type": "AI",
+    "reviewed_on": "2026-11-18",
+    "independent_review": "pending",
+    "method": "Statement and visual data checked against rendered source PDF; curator labels added to unlabelled vertices and regions.",
+    "issues": [
+      "Candidate door graph only. Independently check the tiny door gaps around rooms H/J/K/M, repeated C–D/D–E doors, and the bottom exterior boundary against the source before collection. Normal structured prompt rendering rejects this record."
+    ]
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "id": "g2024-e1-v2-q1",
+  "language": "ru",
+  "source": {
+    "id": "g2024-e1",
+    "path": "data/raw/2024г-2.Графы 1.КР.pdf",
+    "sha256": "ad8dc6ab35bbfd1a432fef247c4c6a52886883c15322a8b3e18eba633a4e1583",
+    "page": 1,
+    "group": 2,
+    "question": 1
+  },
+  "statement_ru": "В работе конференции «Математические методы в лингвистике» приняли участие студенты ММФ и ГИ, всего 12 человек, причем количество математиков не превышало количество гуманитариев. В ходе конференции завязалось некоторое количество межфакультетских знакомств, причем у двух человек появилось по 6 знакомых, у пяти – по 5 знакомых, у одного – 3 и у четырех – по одному знакомому. Сколько было математиков, а сколько гуманитариев?",
+  "objects": [],
+  "review": {
+    "status": "ai_source_checked",
+    "reviewer": "Codex",
+    "reviewer_type": "AI",
+    "reviewed_on": "2026-11-18",
+    "independent_review": "pending",
+    "method": "Statement and visual data checked against rendered source PDF; curator labels added to unlabelled vertices and regions."
+  }
+}
