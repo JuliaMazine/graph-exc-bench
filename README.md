@@ -5,13 +5,9 @@ This project studies the correctness and explanation quality of agent-generated 
 - **Code:** executable Python solutions with mathematical justification.
 - **No code:** mathematical solutions with explicit constructions and proofs.
 
-The dataset comprises 48 exercises from four Russian exam papers (2024–2025). Agents receive the original PDF and a page/group/question locator. Extraction is optional. Experiments have not yet been conducted.
+The dataset comprises 48 exercises from four Russian exam papers (2024–2025). The revised methodology uses [structured text inputs](data/structured/README.md): Russian statements with explicit graph edges, weights, matrices, tables, and board cells. Sol and Qwen receive the same instance data without PDF/image attachments, so vision is not required. The study measures problem solving over the supplied representations.
 
-A separate [machine-readable condition](data/structured/README.md) provides all 48
-tasks as JSON/JSONL and text, including graph edges, weights, matrices, tables,
-and board cells. It has 47 AI-source-checked inputs and one unresolved floor-plan
-candidate, with independent review pending. Render an image-free request with
-`--input-mode structured`; no GPU is needed for task preparation.
+There are 47 AI-source-checked inputs and one unresolved floor-plan candidate excluded from collection; independent review is pending. Earlier PDF and verified-text pilot results remain separate from this condition. This branch contains task preparation and methodology; the pilot collection/calibration runner remains on the pilot branch.
 
 ## Structure
 
@@ -35,17 +31,18 @@ Requires Python 3.10+; PDF extraction additionally requires Poppler.
 
 ```bash
 python3 scripts/validate.py
+python3 scripts/structured_tasks.py validate
 python3 -m unittest discover -s tests -v
-python3 scripts/render_prompt.py g2024-e1-v1-q1 --track no_code --preview --output /tmp/graph-prompt.json
+python3 scripts/render_prompt.py g2024-e1-v1-q1 --track no_code --input-mode structured --output /tmp/graph-prompt.json
 ```
 
-Prompt rendering produces messages, an exercise locator, and the source PDF path with its checksum. The PDF is supplied through the provider’s file interface. Collection requires a verified exercise locator (`status: ready`); reference solutions are developed during assessment where necessary. The `--preview` flag marks preparation requests and is omitted for collection. Verified text input is available as a separate condition with `--input-mode text`.
+Structured prompt rendering produces system/track instructions, the selected statement and instance objects, a common interpretation legend, and a source locator, with an empty attachment list. Readiness is checked from the structured record; unresolved candidates are blocked. Reference solutions are developed separately during assessment. The older `pdf` and prose `text` modes remain available as separately reported conditions.
 
 Code submissions are self-contained scripts with embedded instance data and readable stdout. Model execution, task-specific grading, and code sandboxing are not implemented.
 
 ## Study workflow
 
-1. **Task preparation.** A subset of the 48 exercises is selected, and its PDF page/group/question locators are verified. Verification is recorded in `review.locator_verified`, `review.reviewer`, and `review.reviewed_on`; verified tasks receive `status: ready`.
+1. **Task preparation.** Select from the 47 eligible structured tasks, audit source locators and graph/template families, and separate calibration from main evaluation. Freeze task JSON files and hashes, shared interpretation legend, prompts, configuration, and repository revision. Exclude `g2025-e1-v2-q3` until its transcription is resolved and reviewed.
 2. **Solution collection.** Models, conditions, and generation budgets are specified in the experiment configuration. Each response is collected in a fresh session and retained in its original form.
 3. **Post-hoc assessment.** Responses are evaluated against the source exercises using `templates/assessment.json`. Assessment covers answers, constructions, proofs, and program output, with independent derivations or computational checks where necessary.
 4. **Analysis.** Assessments distinguish correct, partially correct, incorrect, and unresolved responses. Review coverage is reported alongside success rates.

@@ -24,7 +24,7 @@ The statement remains Russian. Each record is self-contained; no image attachmen
 - **Board:** rectangular dimensions and 1-based `missing_cells`, with row/column directions stated. The knight board has four missing cells in a 4×5 rectangle.
 - **Domino set:** complete value range, doubles, unordered tile pairs, and a clearly marked illustrative chain.
 
-Room plans use room vertices plus an `outside` vertex and explicit door/wall-cost edges. Park plans preserve **physical fence junctions and segments**, with layout; the agent must still construct its own model of movement between regions. Polygon bends are retained. Curator room labels and graph transcription can make some modeling steps easier than reading the original diagram; this is a distinct input condition.
+Room plans use room vertices plus an `outside` vertex and explicit door/wall-cost edges. Park plans preserve **physical fence junctions and segments**, with layout; the agent must still construct its own model of movement between regions. Polygon bends are retained. Curator room labels and graph transcription can make some modeling steps easier than reading the original diagram; this is the revised primary input condition and is reported separately from visual-input experiments.
 
 ## Commands
 
@@ -67,4 +67,4 @@ It enumerates candidate straight segments between curated vertex locations, reje
 
 `review.reviewer_type: AI` records the actual reviewer. `ai_source_checked` means a first AI transcription pass against the source, not human validation. The building door plan has `needs_review`, with specific unresolved gaps listed in `review.issues`. Its edge list is only a candidate and must not be used for collection until those gaps are resolved and the record is reviewed.
 
-Use this condition consistently for Sol and Qwen. Keep results separate from full-PDF experiments and older verified-text pilot runs; do not treat a change in representation as a model-only change. This branch starts from `main` and does not include the pilot collection/calibration runner.
+The revised [experimental protocol](../../docs/protocol.md) uses this as the primary input condition for Sol and Qwen. Keep results separate from full-PDF experiments and older verified-text pilot runs; do not treat a change in representation as a model-only change. This branch starts from `main` and does not include the pilot collection/calibration runner.

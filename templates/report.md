@@ -6,7 +6,7 @@ Models, tracks, hypotheses, task selection, pilot separation, budgets, modalitie
 
 ## Dataset
 
-Provenance, task inventory, PDF processing and locator review, post-hoc review procedure, optional reference checks, family overlap, and rights.
+Source provenance and locators, frozen structured record/manifest hashes, representation choices and common legend, transcription reviewer identity/type, independent-review coverage, the 47-task eligible pool and excluded floor-plan candidate, selected pilot/calibration/main IDs, family overlap, post-hoc correctness review, and rights. Explicitly state that no PDF/images are delivered and vision is not evaluated.
 
 ## Results
 
