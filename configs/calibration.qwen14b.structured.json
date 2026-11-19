@@ -1,6 +1,6 @@
 {
   "schema_version": 4,
-  "experiment_id": "qwen14b-structured-calibration-v1",
+  "experiment_id": "qwen14b-structured-calibration-v2",
   "status": "pilot",
   "research_question": "Compare fixed thinking/direct Qwen configurations using identical structured-text development instances, measuring final-answer availability, correctness, latency, and GPU placement.",
   "dataset_commit": null,
@@ -106,7 +106,7 @@
   },
   "graders": [],
   "frozen_at": null,
-  "notes": "Separate calibration on the same six development exercises. Each condition is scheduled for every task, track, and repetition. No adaptive fallbacks, answer selection, prior answers, or correctness feedback. Only local Ollama is called. Models in this file identify two settings of the same pinned checkpoint, not different weights. This is a new structured-input condition, not a continuation of old prose-text results. Use the same six development tasks and retain both repetitions; the no-diagram tasks remain specified by prose and the domino illustration is encoded explicitly. All inputs use the new structured renderer and common legend, with zero attachments. Future diagram-heavy evaluation uses separate held-out task selection and frozen settings.",
+  "notes": "Separate calibration on the same six development exercises. Each condition is scheduled for every task, track, and repetition. No adaptive fallbacks, answer selection, prior answers, or correctness feedback. Only local Ollama is called. Models in this file identify two settings of the same pinned checkpoint, not different weights. This is a new structured-input condition, not a continuation of old prose-text results. Use the same six development tasks and retain both repetitions; the no-diagram tasks remain specified by prose and the domino illustration is encoded explicitly. All inputs use the new structured renderer and common legend, with zero attachments. Future diagram-heavy evaluation uses separate held-out task selection and frozen settings. Version 2 changes only GPU readiness policy: allow measured desktop graphics activity up to 50% aggregate utilization, while blocking any foreign compute PID and retaining the 15000 MiB free-VRAM requirement. Record graphics load as a runtime confound. No generation was performed under prepared version 1.",
   "code_output": "Self-contained Python script with embedded instance data; no stdin; readable results on stdout.",
   "evaluation": {
     "workflow": "agent_first_post_hoc_manual_review",
@@ -132,9 +132,10 @@
     "gpu_guard": {
       "gpu_index": 0,
       "minimum_free_mib": 15000,
-      "maximum_utilization_percent": 5,
+      "maximum_utilization_percent": 50,
       "idle_seconds": 30,
-      "poll_seconds": 15
+      "poll_seconds": 15,
+      "block_foreign_compute_processes": true
     }
   },
   "experiment_kind": "configuration_calibration",

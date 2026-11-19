@@ -67,7 +67,7 @@ class CalibrationTests(unittest.TestCase):
 
     def test_preflight_confirms_context_without_generating_answer(self):
         running = {'models': [{'name': 'qwen3:14b', 'context_length': 32768, 'size': 1, 'size_vram': 1}]}
-        with patch('calibrate_qwen.gpu_snapshot', return_value={'free_mib': 16000, 'utilization_percent': 0}), patch('calibrate_qwen.model_info', return_value={}), patch('calibrate_qwen.http', side_effect=[
+        with patch('calibrate_qwen.gpu_snapshot', return_value={'free_mib': 16000, 'utilization_percent': 0, 'compute_apps': []}), patch('calibrate_qwen.model_info', return_value={}), patch('calibrate_qwen.http', side_effect=[
                 json.dumps({'done': True, 'done_reason': 'load', 'response': ''}).encode(),
                 json.dumps(running).encode()]) as http:
             result = preflight(self.config)
@@ -97,7 +97,7 @@ class CalibrationTests(unittest.TestCase):
         self.assertFalse(any('fallback' in name for name in calls))
 
     def test_busy_gpu_blocks_model_load(self):
-        with patch('calibrate_qwen.gpu_snapshot', return_value={'free_mib': 8000, 'utilization_percent': 96}), patch(
+        with patch('calibrate_qwen.gpu_snapshot', return_value={'free_mib': 8000, 'utilization_percent': 96, 'compute_apps': []}), patch(
                 'calibrate_qwen.http', side_effect=AssertionError('Model API must not be called')):
             with self.assertRaisesRegex(ValueError, 'GPU not ready'):
                 preflight(self.config)
@@ -106,8 +106,8 @@ class CalibrationTests(unittest.TestCase):
         import time
         config = json.loads(json.dumps(self.config))
         config['collection']['gpu_guard']['idle_seconds'] = 0
-        snapshots = [{'free_mib': 8000, 'utilization_percent': 96},
-                     {'free_mib': 16000, 'utilization_percent': 0}]
+        snapshots = [{'free_mib': 8000, 'utilization_percent': 96, 'compute_apps': []},
+                     {'free_mib': 16000, 'utilization_percent': 0, 'compute_apps': []}]
         with patch('calibrate_qwen.gpu_snapshot', side_effect=snapshots), patch(
                 'calibrate_qwen.http', side_effect=AssertionError('No model load during GPU wait')), patch(
                 'calibrate_qwen.report'), patch('calibrate_qwen.time.sleep'), patch('builtins.print'):
@@ -166,6 +166,21 @@ class CalibrationTests(unittest.TestCase):
                 'sys.stderr'), self.assertRaises(SystemExit) as stopped:
             experiment.main()
         self.assertEqual(stopped.exception.code, 1)
+
+
+    def test_desktop_activity_allowed_but_foreign_compute_always_blocked(self):
+        from calibrate_qwen import gpu_available
+        desktop = {'free_mib': 15500, 'utilization_percent': 38, 'compute_apps': []}
+        self.assertTrue(gpu_available(self.config, desktop))
+        foreign = dict(desktop, utilization_percent=1, compute_apps=[{'pid': 42}])
+        self.assertFalse(gpu_available(self.config, foreign))
+        own = dict(desktop, free_mib=2000, compute_apps=[{'pid': 42}])
+        self.assertTrue(gpu_available(self.config, own, credit=13500, allowed_compute_pids={42}))
+        self.assertFalse(gpu_available(self.config, own, credit=13500))
+        self.assertFalse(gpu_available(self.config, dict(desktop, utilization_percent=80)))
+        self.assertFalse(gpu_available(self.config, dict(desktop, free_mib=14000)))
+        with self.assertRaisesRegex(ValueError, 'compute-process ownership'):
+            gpu_available(self.config, {'free_mib': 16000, 'utilization_percent': 0})
 
 
 if __name__ == '__main__':

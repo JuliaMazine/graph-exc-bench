@@ -30,7 +30,7 @@ The same temperature is intentional; this is not a claim that it is optimal for 
 
 ## Input condition and version boundary
 
-Experiment ID: `qwen14b-structured-calibration-v1`. All twelve task/track requests are
+Experiment ID: `qwen14b-structured-calibration-v2`. All twelve task/track requests are
 rendered with `--input-mode structured` from canonical records in `data/structured/tasks/`.
 Every request has zero attachments. The frozen manifest pins each selected JSON record,
 structured dataset manifest, schema, renderer/helper, prompts, runner, and resolved schedule.
@@ -55,11 +55,11 @@ text, checks the installed model digest, and records actual placement from Ollam
 The preflight is retained separately from scheduled responses.
 
 GPU availability is checked before any model-loading request. On GPU 0, at least **15,000 MiB
-free** and utilization at most **5%** must hold for **30 seconds** before loading the larger
+free**, no active foreign compute processes, and aggregate utilization at most **50%** must hold for **30 seconds** before loading the larger
 context. The worker waits in the background while another job uses the GPU; it never stops
 that job. The loaded larger-context model must be fully in VRAM before collection begins.
 Before later units, availability is checked again, crediting VRAM occupied by the same cached
-Qwen model and requiring utilization at most 5%. Readiness checks are logged to
+Qwen model and requiring utilization at most 50% and allowing only the Ollama compute PIDs observed after this worker loaded Qwen. Any other compute PID blocks the next request. Readiness checks are logged to
 `gpu-readiness.jsonl`. Inability to query the GPU never permits a CPU fallback.
 
 ```bash
@@ -67,7 +67,7 @@ python3 scripts/calibrate_qwen.py preflight --output /tmp/qwen-calibration-prefl
 python3 scripts/calibrate_qwen.py prepare
 python3 scripts/calibrate_qwen.py launch
 python3 scripts/calibrate_qwen.py status
-tail -F results/qwen14b-structured-calibration-v1/sessions/*/collection.log
+tail -F results/qwen14b-structured-calibration-v2/sessions/*/collection.log
 ```
 
 Preparation makes no generation requests. Existing bundles, responses, and attempts are never
@@ -86,7 +86,7 @@ are preserved and skipped. Never run a second foreground collector alongside thi
 
 ## Artifacts and measurement
 
-`results/qwen14b-structured-calibration-v1/` contains frozen config, input requests, realized order,
+`results/qwen14b-structured-calibration-v2/` contains frozen config, input requests, realized order,
 manifest, per-run metadata and original responses, pending assessments, session logs, and
 `telemetry/<run_id>.jsonl`. GPU placement/context snapshots are sampled every ten seconds and
 at the end of each unit. Context switching can reload the model and alter latency; raw Ollama
@@ -107,3 +107,21 @@ denominators separately. A main experiment requires a frozen setting after calib
 
 API references: [Ollama generation](https://docs.ollama.com/api/generate) and
 [running-model metadata](https://docs.ollama.com/api/ps).
+
+## Version 2 GPU readiness amendment
+
+Prepared version 1 collected no responses. Its frozen inputs and a source snapshot remain
+under `results/qwen14b-structured-calibration-v1/`; this run uses a new version 2 directory.
+The original 5% aggregate-utilization cap incorrectly treated normal desktop rendering as
+an occupied compute device. At amendment time, the GPU had no compute processes, over
+15,000 MiB free VRAM, and approximately 34–38% activity from Xorg, GNOME, and VS Code.
+
+Version 2 permits desktop graphics up to 50% aggregate GPU utilization. A failed compute
+process query or any foreign compute PID blocks collection, even below that cap. The
+worker records the PIDs of Ollama after its own load-only preflight; only those PIDs can
+be credited as its cached model on later checks. Keep other Ollama inference jobs off
+this server during the experiment: process identity cannot distinguish concurrent requests
+inside the same server. GPU/VRAM checks remain before loading and each response.
+Desktop activity is a latency confound and is reported through readiness/placement records;
+this is not an otherwise-idle-device throughput benchmark. Input data, model settings,
+seeds, response count, and the full-GPU-placement requirement are unchanged.

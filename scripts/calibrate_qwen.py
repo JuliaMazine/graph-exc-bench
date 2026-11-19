@@ -84,8 +84,7 @@ def prepare_calibration(config_path, directory):
 
 def preflight(config):
     gpu = gpu_snapshot(config)
-    guard = config['collection']['gpu_guard']
-    if gpu['free_mib'] < guard['minimum_free_mib'] or gpu['utilization_percent'] > guard['maximum_utilization_percent']:
+    if not gpu_available(config, gpu):
         raise ValueError(f'GPU not ready: {gpu}')
     info = model_info(config)
     model = next(m for m in config['models'] if m['id'] == 'thinking')
@@ -100,7 +99,7 @@ def preflight(config):
         raise ValueError('Could not confirm the requested 32768 context')
     if not found.get('size') or found.get('size_vram') != found['size']:
         raise ValueError('Larger context is not fully on GPU; no calibration responses will be collected')
-    info.update(checked_at=now(), gpu_before_load=gpu, load_request=load,
+    info.update(checked_at=now(), gpu_before_load=gpu, gpu_after_load=gpu_snapshot(config), load_request=load,
                 load_response=response, loaded_model=found)
     return info
 
@@ -112,11 +111,32 @@ def gpu_snapshot(config):
             '--format=csv,noheader,nounits']
     proc = subprocess.run(args, check=True, capture_output=True, text=True, timeout=10)
     name, total, used, free, utilization = next(csv.reader(proc.stdout.splitlines()))
+    processes = subprocess.run(['nvidia-smi', f'--id={index}',
+                                '--query-compute-apps=pid,process_name,used_gpu_memory',
+                                '--format=csv,noheader,nounits'], check=True, capture_output=True,
+                               text=True, timeout=10)
+    apps = []
+    for row in csv.reader(processes.stdout.splitlines()):
+        if not row:
+            continue
+        pid, executable, memory = (value.strip() for value in row)
+        apps.append({'pid': int(pid), 'process_name': executable,
+                     'used_mib': int(memory) if memory.isdigit() else None})
     return {'name': name.strip(), 'total_mib': int(total), 'used_mib': int(used),
-            'free_mib': int(free), 'utilization_percent': int(utilization)}
+            'free_mib': int(free), 'utilization_percent': int(utilization), 'compute_apps': apps}
 
 
-def wait_for_gpu(config, directory, deadline, credit_own_model=False):
+def gpu_available(config, snapshot, credit=0, allowed_compute_pids=()):
+    guard = config['collection']['gpu_guard']
+    # A missing/failed compute-process query must never count as an idle device.
+    if 'compute_apps' not in snapshot:
+        raise ValueError('Cannot establish GPU compute-process ownership')
+    foreign = [app for app in snapshot['compute_apps'] if app['pid'] not in allowed_compute_pids]
+    return (not foreign and snapshot['free_mib'] + credit >= guard['minimum_free_mib'] and
+            snapshot['utilization_percent'] <= guard['maximum_utilization_percent'])
+
+
+def wait_for_gpu(config, directory, deadline, credit_own_model=False, allowed_compute_pids=()):
     guard = config['collection']['gpu_guard']
     ready_since = None
     with (directory / 'gpu-readiness.jsonl').open('a') as stream:
@@ -129,9 +149,9 @@ def wait_for_gpu(config, directory, deadline, credit_own_model=False):
                     running = json.loads(http(config['collection']['ollama_url'], '/api/ps', timeout=5))
                     expected = config['models'][0]['model_snapshot']
                     credit = sum(m.get('size_vram', 0) for m in running['models'] if m['name'] == expected) // (1024 * 1024)
-                record.update(snapshot, cached_model_credit_mib=credit)
-                available = (snapshot['free_mib'] + credit >= guard['minimum_free_mib'] and
-                             snapshot['utilization_percent'] <= guard['maximum_utilization_percent'])
+                record.update(snapshot, cached_model_credit_mib=credit,
+                              allowed_compute_pids=sorted(allowed_compute_pids))
+                available = gpu_available(config, snapshot, credit, allowed_compute_pids)
             except Exception as error:
                 record['error'] = str(error)
                 available = False
@@ -253,7 +273,10 @@ def run(directory, session):
             if not wait_for_gpu(config, directory, deadline):
                 state = 'time_limit'
                 return
-            save(session / 'preflight.json', preflight(config))
+            checked = preflight(config)
+            save(session / 'preflight.json', checked)
+            own_pids = {app['pid'] for app in checked.get('gpu_after_load', {}).get('compute_apps', [])
+                        if Path(app['process_name']).name == 'ollama'}
             for unit in units:
                 if (directory / 'runs' / unit['run_id']).exists():
                     continue
@@ -262,7 +285,8 @@ def run(directory, session):
                 if deadline - time.monotonic() < reserve:
                     state = 'time_limit'
                     break
-                if not wait_for_gpu(config, directory, deadline - reserve, credit_own_model=True):
+                if not wait_for_gpu(config, directory, deadline - reserve, credit_own_model=True,
+                                    allowed_compute_pids=own_pids):
                     state = 'time_limit'
                     break
                 verify_frozen(directory)
@@ -327,7 +351,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('command', choices=['prepare', 'preflight', 'launch', 'run', 'status'])
     parser.add_argument('--config', type=Path, default=DEFAULT_CONFIG)
-    parser.add_argument('--directory', type=Path, default=ROOT / 'results/qwen14b-structured-calibration-v1')
+    parser.add_argument('--directory', type=Path, default=ROOT / 'results/qwen14b-structured-calibration-v2')
     parser.add_argument('--session', type=Path)
     parser.add_argument('--output', type=Path)
     args = parser.parse_args()
