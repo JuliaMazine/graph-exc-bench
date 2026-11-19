@@ -7,7 +7,7 @@ This project studies the correctness and explanation quality of agent-generated 
 
 The dataset comprises 48 exercises from four Russian exam papers (2024–2025). The revised methodology uses [structured text inputs](data/structured/README.md): Russian statements with explicit graph edges, weights, matrices, tables, and board cells. Sol and Qwen receive the same instance data without PDF/image attachments, so vision is not required. The study measures problem solving over the supplied representations.
 
-There are 47 AI-source-checked inputs and one unresolved floor-plan candidate excluded from collection; independent review is pending. Earlier PDF and verified-text pilot results remain separate from this condition. This branch contains task preparation and methodology; the pilot collection/calibration runner remains on the pilot branch.
+There are 47 AI-source-checked inputs and one unresolved floor-plan candidate excluded from collection; independent review is pending. Earlier PDF and verified-text pilot results remain separate from this condition. This branch also includes the next structured-input Qwen calibration runner; earlier pilot artifacts remain in the separate pilot checkout. See [calibration setup](docs/calibration.md).
 
 ## Structure
 
@@ -38,7 +38,7 @@ python3 scripts/render_prompt.py g2024-e1-v1-q1 --track no_code --input-mode str
 
 Structured prompt rendering produces system/track instructions, the selected statement and instance objects, a common interpretation legend, and a source locator, with an empty attachment list. Readiness is checked from the structured record; unresolved candidates are blocked. Reference solutions are developed separately during assessment. The older `pdf` and prose `text` modes remain available as separately reported conditions.
 
-Code submissions are self-contained scripts with embedded instance data and readable stdout. Model execution, task-specific grading, and code sandboxing are not implemented.
+Code submissions are self-contained scripts with embedded instance data and readable stdout. A fixed settings calibration runner collects local Qwen responses. Submitted programs can be assessed with the isolated Python execution tooling; sandbox setup/probes and post-hoc review remain separate from collection.
 
 ## Study workflow
 
