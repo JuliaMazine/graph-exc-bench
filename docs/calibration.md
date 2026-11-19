@@ -59,7 +59,7 @@ free**, no active foreign compute processes, and aggregate utilization at most *
 context. The worker waits in the background while another job uses the GPU; it never stops
 that job. The loaded larger-context model must be fully in VRAM before collection begins.
 Before later units, availability is checked again, crediting VRAM occupied by the same cached
-Qwen model and requiring utilization at most 50% and allowing only the Ollama compute PIDs observed after this worker loaded Qwen. Any other compute PID blocks the next request. Readiness checks are logged to
+Qwen model and requiring utilization at most 50% and allowing only runners descended from the Ollama server observed after this worker loaded Qwen (server PID and start time are checked). Any other compute PID blocks the next request. Readiness checks are logged to
 `gpu-readiness.jsonl`. Inability to query the GPU never permits a CPU fallback.
 
 ```bash
@@ -118,10 +118,22 @@ an occupied compute device. At amendment time, the GPU had no compute processes,
 
 Version 2 permits desktop graphics up to 50% aggregate GPU utilization. A failed compute
 process query or any foreign compute PID blocks collection, even below that cap. The
-worker records the PIDs of Ollama after its own load-only preflight; only those PIDs can
-be credited as its cached model on later checks. Keep other Ollama inference jobs off
+worker records the stable Ollama server identity after its own load-only preflight. Only
+runners with that server parent and matching server start time can be credited as its
+cached model. Worker PIDs may change when the context changes. Keep other Ollama inference jobs off
 this server during the experiment: process identity cannot distinguish concurrent requests
 inside the same server. GPU/VRAM checks remain before loading and each response.
 Desktop activity is a latency confound and is reported through readiness/placement records;
 this is not an otherwise-idle-device throughput benchmark. Input data, model settings,
 seeds, response count, and the full-GPU-placement requirement are unchanged.
+
+### Operational amendment: context-switch ownership
+
+After the first v2 response was collected, the worker paused between units because
+Ollama replaced its GPU runner PID when changing context. The waiting worker was stopped
+without interrupting generation. Ownership now follows the verified parent `ollama serve`
+process and its start time, so new child runners are accepted and unrelated compute jobs
+remain blocked. The completed response is retained and is not regenerated. Original source
+files and manifest are retained under `amendments/0001-context-worker-ownership/`; the
+manifest records the amendment and replacement source hashes. Model/input/settings/order
+are unchanged. This runtime repair is reported as a protocol deviation.

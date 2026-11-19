@@ -87,7 +87,8 @@ class CalibrationTests(unittest.TestCase):
                     'finish_reason': 'length' if len(calls) == 1 else 'stop',
                     'output_tokens': 1, 'latency_seconds': 0.01}
 
-        with patch('calibrate_qwen.preflight', return_value={}), patch('calibrate_qwen.wait_for_gpu', return_value=True), patch(
+        with patch('calibrate_qwen.preflight', return_value={'gpu_after_load': {'compute_apps': [
+                {'server_identity': {'pid': 100, 'start_ticks': 200}}]}}), patch('calibrate_qwen.wait_for_gpu', return_value=True), patch(
                 'calibrate_qwen.telemetry', side_effect=lambda *args: contextlib.nullcontext()), patch(
                 'calibrate_qwen.collect_unit', side_effect=fake_collect), patch(
                 'calibrate_qwen.report', return_value={}), patch('builtins.print'):
@@ -181,6 +182,19 @@ class CalibrationTests(unittest.TestCase):
         self.assertFalse(gpu_available(self.config, dict(desktop, free_mib=14000)))
         with self.assertRaisesRegex(ValueError, 'compute-process ownership'):
             gpu_available(self.config, {'free_mib': 16000, 'utilization_percent': 0})
+
+
+    def test_context_reload_accepts_new_runner_only_under_same_server_identity(self):
+        from calibrate_qwen import gpu_available
+        server = {'pid': 100, 'start_ticks': 200}
+        reloaded = {'free_mib': 2000, 'utilization_percent': 20,
+                    'compute_apps': [{'pid': 999, 'server_identity': server}]}
+        self.assertTrue(gpu_available(self.config, reloaded, credit=13500, allowed_server=server))
+        self.assertFalse(gpu_available(self.config, reloaded, credit=13500))
+        reused_pid = {'pid': 100, 'start_ticks': 201}
+        self.assertFalse(gpu_available(self.config, reloaded, credit=13500, allowed_server=reused_pid))
+        unknown = dict(reloaded, compute_apps=[{'pid': 999, 'server_identity': None}])
+        self.assertFalse(gpu_available(self.config, unknown, credit=13500, allowed_server=server))
 
 
 if __name__ == '__main__':

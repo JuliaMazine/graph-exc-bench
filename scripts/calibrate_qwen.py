@@ -104,6 +104,25 @@ def preflight(config):
     return info
 
 
+
+def ollama_server_identity(pid):
+    """Identify a runner's stable server parent, including start time against PID reuse."""
+    try:
+        proc = Path('/proc') / str(pid)
+        argv = (proc / 'cmdline').read_bytes().decode().split('\0')
+        if len(argv) < 2 or Path(argv[0]).name != 'ollama' or argv[1] != 'runner':
+            return None
+        parent_pid = int((proc / 'stat').read_text().split(') ', 1)[1].split()[1])
+        parent = Path('/proc') / str(parent_pid)
+        parent_argv = (parent / 'cmdline').read_bytes().decode().split('\0')
+        if len(parent_argv) < 2 or Path(parent_argv[0]).name != 'ollama' or parent_argv[1] != 'serve':
+            return None
+        fields = (parent / 'stat').read_text().split(') ', 1)[1].split()
+        return {'pid': parent_pid, 'start_ticks': int(fields[19])}
+    except (OSError, UnicodeError, ValueError, IndexError):
+        return None
+
+
 def gpu_snapshot(config):
     index = config['collection']['gpu_guard']['gpu_index']
     args = ['nvidia-smi', f'--id={index}',
@@ -121,22 +140,26 @@ def gpu_snapshot(config):
             continue
         pid, executable, memory = (value.strip() for value in row)
         apps.append({'pid': int(pid), 'process_name': executable,
-                     'used_mib': int(memory) if memory.isdigit() else None})
+                     'used_mib': int(memory) if memory.isdigit() else None,
+                     'server_identity': ollama_server_identity(int(pid))})
     return {'name': name.strip(), 'total_mib': int(total), 'used_mib': int(used),
             'free_mib': int(free), 'utilization_percent': int(utilization), 'compute_apps': apps}
 
 
-def gpu_available(config, snapshot, credit=0, allowed_compute_pids=()):
+def gpu_available(config, snapshot, credit=0, allowed_compute_pids=(), allowed_server=None):
     guard = config['collection']['gpu_guard']
     # A missing/failed compute-process query must never count as an idle device.
     if 'compute_apps' not in snapshot:
         raise ValueError('Cannot establish GPU compute-process ownership')
-    foreign = [app for app in snapshot['compute_apps'] if app['pid'] not in allowed_compute_pids]
+    foreign = [app for app in snapshot['compute_apps']
+               if app['pid'] not in allowed_compute_pids and
+               not (allowed_server and app.get('server_identity') == allowed_server)]
     return (not foreign and snapshot['free_mib'] + credit >= guard['minimum_free_mib'] and
             snapshot['utilization_percent'] <= guard['maximum_utilization_percent'])
 
 
-def wait_for_gpu(config, directory, deadline, credit_own_model=False, allowed_compute_pids=()):
+def wait_for_gpu(config, directory, deadline, credit_own_model=False, allowed_compute_pids=(),
+                 allowed_server=None):
     guard = config['collection']['gpu_guard']
     ready_since = None
     with (directory / 'gpu-readiness.jsonl').open('a') as stream:
@@ -150,8 +173,8 @@ def wait_for_gpu(config, directory, deadline, credit_own_model=False, allowed_co
                     expected = config['models'][0]['model_snapshot']
                     credit = sum(m.get('size_vram', 0) for m in running['models'] if m['name'] == expected) // (1024 * 1024)
                 record.update(snapshot, cached_model_credit_mib=credit,
-                              allowed_compute_pids=sorted(allowed_compute_pids))
-                available = gpu_available(config, snapshot, credit, allowed_compute_pids)
+                              allowed_compute_pids=sorted(allowed_compute_pids), allowed_server=allowed_server)
+                available = gpu_available(config, snapshot, credit, allowed_compute_pids, allowed_server)
             except Exception as error:
                 record['error'] = str(error)
                 available = False
@@ -275,8 +298,11 @@ def run(directory, session):
                 return
             checked = preflight(config)
             save(session / 'preflight.json', checked)
-            own_pids = {app['pid'] for app in checked.get('gpu_after_load', {}).get('compute_apps', [])
-                        if Path(app['process_name']).name == 'ollama'}
+            servers = [app.get('server_identity') for app in
+                       checked.get('gpu_after_load', {}).get('compute_apps', [])]
+            if len(servers) != 1 or not servers[0]:
+                raise ValueError('Cannot establish exclusive Ollama server ownership after preflight')
+            own_server = servers[0]
             for unit in units:
                 if (directory / 'runs' / unit['run_id']).exists():
                     continue
@@ -286,7 +312,7 @@ def run(directory, session):
                     state = 'time_limit'
                     break
                 if not wait_for_gpu(config, directory, deadline - reserve, credit_own_model=True,
-                                    allowed_compute_pids=own_pids):
+                                    allowed_server=own_server):
                     state = 'time_limit'
                     break
                 verify_frozen(directory)
