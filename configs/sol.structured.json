@@ -1,0 +1,114 @@
+{
+  "schema_version": 4,
+  "experiment_id": "sol-structured-pilot-v1",
+  "status": "pilot",
+  "research_question": "Sol follow-up on identical structured development inputs used in Qwen calibration.",
+  "dataset_commit": null,
+  "prompt_commit": null,
+  "models": [
+    {
+      "id": "sol",
+      "provider": "codex_cli",
+      "model_snapshot": "gpt-6.1-sol",
+      "reasoning_setting": "high",
+      "seed_support": false
+    }
+  ],
+  "tracks": [
+    "code",
+    "no_code"
+  ],
+  "agent_tools": [],
+  "internet_access": false,
+  "language": "ru",
+  "modality": "text",
+  "pilot_task_ids": [
+    "g2024-e1-v1-q1",
+    "g2024-e1-v2-q1",
+    "g2024-e1-v3-q1",
+    "g2024-e1-v3-q3",
+    "g2024-e1-v4-q1",
+    "g2024-e1-v4-q2"
+  ],
+  "main_task_ids": [],
+  "split_unit": "source_document_and_shared_graph_family",
+  "repetitions": 2,
+  "order_seed": 20261118,
+  "realized_order_file": null,
+  "fresh_session_per_unit": true,
+  "generation_limits": {
+    "max_output_tokens": null,
+    "timeout_seconds": 1800
+  },
+  "retry_policy": {
+    "max_retries": 0,
+    "only": [],
+    "retain_all_attempts": true,
+    "solution_repair_attempts": 0
+  },
+  "code_environment": {
+    "python_version": "3.12.3",
+    "packages": "standard_library_only",
+    "sandbox_implementation": "scripts/assess_code.py",
+    "network": false,
+    "timeout_seconds": 15,
+    "memory_mib": 512,
+    "max_output_bytes": 1048576,
+    "process_limit": 32,
+    "cpu_seconds": 10
+  },
+  "primary_outcome": "strict_success",
+  "secondary_outcomes": [
+    "math_correct",
+    "strict_success",
+    "truncation",
+    "track_compliant",
+    "latency",
+    "token_usage",
+    "gpu_placement"
+  ],
+  "analysis": {
+    "paired_on": [
+      "task_id",
+      "track",
+      "repetition"
+    ],
+    "comparison": "Sol versus each Qwen setting; no paired generation seeds"
+  },
+  "graders": [],
+  "frozen_at": null,
+  "notes": "24 new Sol responses; compare against both completed Qwen settings. No feedback, answer selection, repair, or fallback. Development pilot, not held-out evidence. Non-interleaved collection; unequal compute and provider wrappers. Actual Sol snapshot is not attested by CLI.",
+  "code_output": "Self-contained Python script with embedded instance data; no stdin; readable results on stdout.",
+  "evaluation": {
+    "workflow": "agent_first_post_hoc_manual_review",
+    "reference_required_before_collection": false,
+    "assessment_template": "templates/assessment.json",
+    "review_statuses": [
+      "pending",
+      "reviewed",
+      "unresolved"
+    ],
+    "report_review_coverage": true
+  },
+  "collection": {
+    "codex_binary": "codex",
+    "runner": "scripts/collect_sol.py",
+    "max_session_hours": 12,
+    "reference_bundle": "results/qwen14b-structured-calibration-v2",
+    "order_policy": "First occurrence of each task/track/repetition in Qwen realized order; omit setting duplicates."
+  },
+  "experiment_kind": "structured_model_followup",
+  "input_mode": "structured",
+  "structured_delivery": {
+    "scope": "one_selected_exercise",
+    "manifest_path": "data/structured/manifest.json",
+    "task_directory": "data/structured/tasks",
+    "required_review_status": "ai_source_checked",
+    "excluded_task_ids": [
+      "g2025-e1-v2-q3"
+    ],
+    "attachments": [],
+    "include_shared_interpretation_legend": true,
+    "independent_transcription_review": "pending"
+  }
+}
