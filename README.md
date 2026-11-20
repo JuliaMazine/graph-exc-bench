@@ -40,6 +40,8 @@ Structured prompt rendering produces system/track instructions, the selected sta
 
 Code submissions are self-contained scripts with embedded instance data and readable stdout. A fixed settings calibration runner collects local Qwen responses. Submitted programs can be assessed with the isolated Python execution tooling; sandbox setup/probes and post-hoc review remain separate from collection.
 
+The completed structured-input calibration has an [initial AI assessment](docs/calibration-assessment.md): 3/48 strict successes, with independent human validation pending.
+
 ## Study workflow
 
 1. **Task preparation.** Select from the 47 eligible structured tasks, audit source locators and graph/template families, and separate calibration from main evaluation. Freeze task JSON files and hashes, shared interpretation legend, prompts, configuration, and repository revision. Exclude `g2025-e1-v2-q3` until its transcription is resolved and reviewed.
