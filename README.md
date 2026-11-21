@@ -40,7 +40,7 @@ Structured prompt rendering produces system/track instructions, the selected sta
 
 Code submissions are self-contained scripts with embedded instance data and readable stdout. A fixed settings calibration runner collects local Qwen responses. Submitted programs can be assessed with the isolated Python execution tooling; sandbox setup/probes and post-hoc review remain separate from collection.
 
-The completed structured-input calibration has an [initial AI assessment](docs/calibration-assessment.md): 3/48 strict successes, with independent human validation pending.
+The completed structured-input calibration has an [initial AI assessment](docs/calibration-assessment.md): 3/48 strict successes, with independent human validation pending. The matched [Sol follow-up and comparison](docs/structured-comparison.md) has 24/24 Sol strict successes versus Qwen direct 1/24 and thinking 2/24. All are unblinded AI review results on six development tasks, pending independent validation.
 
 ## Study workflow
 
