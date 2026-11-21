@@ -1,0 +1,173 @@
+{
+  "schema_version": 4,
+  "experiment_id": "qwen14b-prompt-ablation-v1",
+  "status": "pilot",
+  "research_question": "Explore whether English task delivery and a generic verification checklist improve the pinned Qwen14B thinking configuration on development tasks.",
+  "dataset_commit": null,
+  "prompt_commit": null,
+  "models": [
+    {
+      "id": "thinking",
+      "provider": "ollama",
+      "model_snapshot": "qwen3:14b",
+      "expected_digest_prefix": "bdbd181c33f2ed1b31c972991882db3cf4d192569092138a7d29e973cd9debe8",
+      "think": true,
+      "temperature": 0.6,
+      "top_p": 0.95,
+      "top_k": 20,
+      "num_ctx": 32768,
+      "seed": 20261118,
+      "seed_support": true,
+      "max_output_tokens": 24576,
+      "label": "Russian control"
+    },
+    {
+      "id": "english",
+      "provider": "ollama",
+      "model_snapshot": "qwen3:14b",
+      "expected_digest_prefix": "bdbd181c33f2ed1b31c972991882db3cf4d192569092138a7d29e973cd9debe8",
+      "think": true,
+      "temperature": 0.6,
+      "top_p": 0.95,
+      "top_k": 20,
+      "num_ctx": 32768,
+      "seed": 20261118,
+      "seed_support": true,
+      "max_output_tokens": 24576,
+      "label": "English translation"
+    },
+    {
+      "id": "english_check",
+      "provider": "ollama",
+      "model_snapshot": "qwen3:14b",
+      "expected_digest_prefix": "bdbd181c33f2ed1b31c972991882db3cf4d192569092138a7d29e973cd9debe8",
+      "think": true,
+      "temperature": 0.6,
+      "top_p": 0.95,
+      "top_k": 20,
+      "num_ctx": 32768,
+      "seed": 20261118,
+      "seed_support": true,
+      "max_output_tokens": 24576,
+      "label": "English plus generic verification checklist"
+    }
+  ],
+  "tracks": [
+    "code",
+    "no_code"
+  ],
+  "agent_tools": [],
+  "internet_access": false,
+  "language": "condition_specific_ru_or_en",
+  "modality": "text",
+  "pilot_task_ids": [
+    "g2024-e1-v1-q1",
+    "g2024-e1-v2-q1",
+    "g2024-e1-v3-q1",
+    "g2024-e1-v3-q3",
+    "g2024-e1-v4-q1",
+    "g2024-e1-v4-q2"
+  ],
+  "main_task_ids": [],
+  "split_unit": "source_document_and_shared_graph_family",
+  "repetitions": 2,
+  "order_seed": 20261121,
+  "realized_order_file": null,
+  "fresh_session_per_unit": true,
+  "generation_limits": {
+    "max_output_tokens": 24576,
+    "timeout_seconds": 1800,
+    "reasoning_token_accounting": "The runner resolves the condition-specific max_output_tokens frozen in each model entry. Ollama eval_count includes thinking plus final output. These configurations are not equal-compute."
+  },
+  "retry_policy": {
+    "max_retries": 0,
+    "only": [],
+    "retain_all_attempts": true,
+    "solution_repair_attempts": 0
+  },
+  "code_environment": {
+    "python_version": "3.12.3",
+    "packages": "standard_library_only",
+    "sandbox_implementation": "scripts/assess_code.py",
+    "network": false,
+    "timeout_seconds": 15,
+    "memory_mib": 512,
+    "max_output_bytes": 1048576,
+    "process_limit": 32,
+    "cpu_seconds": 10
+  },
+  "primary_outcome": "strict_success",
+  "secondary_outcomes": [
+    "math_correct",
+    "final_response_availability",
+    "language_compliance",
+    "track_compliance",
+    "latency",
+    "token_usage",
+    "gpu_placement"
+  ],
+  "analysis": {
+    "paired_on": [
+      "task_id",
+      "track",
+      "repetition"
+    ],
+    "comparison": "Contemporaneous English versus Russian, then English-check versus English; same weights, thinking, inference settings and repetition seeds. Historical results are context only.",
+    "aggregation": "Average repetitions/tracks within each task; six development task clusters.",
+    "scope": "Exploratory prompt tuning, not held-out evaluation."
+  },
+  "graders": [],
+  "frozen_at": null,
+  "notes": "72 fixed units: three prompt conditions, six development tasks, two tracks and two repetitions. Same Q4_K_M weights and thinking settings throughout; no tools, execution feedback, answer repair, reference answers or task-specific hints. Russian condition exactly matches prior frozen rendered requests. English replaces the task statement and shared legend by AI-checked translations and changes requested answer language. English-check adds a fixed generic verification reminder. Both repetitions use new prospective seeds across all three arms. Independent translation and grading validation pending. No claims of generalization or equalized cross-model compute. All attempts retained, failures never silently rerun.",
+  "code_output": "Self-contained Python script with embedded instance data; no stdin; readable results on stdout.",
+  "evaluation": {
+    "workflow": "agent_first_post_hoc_manual_review",
+    "reference_required_before_collection": false,
+    "assessment_template": "templates/assessment.json",
+    "review_statuses": [
+      "pending",
+      "reviewed",
+      "unresolved"
+    ],
+    "report_review_coverage": true
+  },
+  "collection": {
+    "ollama_url": "http://127.0.0.1:11434",
+    "codex_binary": "codex",
+    "default_limit": 72,
+    "runner": "scripts/improve_qwen.py",
+    "seed_policy": "repetition_seeds[repetition-1], paired across all prompt conditions",
+    "order_policy": "Randomized task/repetition blocks, then tracks and prompt conditions within each block.",
+    "fallbacks": false,
+    "gpu_telemetry_seconds": 10,
+    "max_session_hours": 12,
+    "gpu_guard": {
+      "gpu_index": 0,
+      "minimum_free_mib": 15000,
+      "maximum_utilization_percent": 50,
+      "idle_seconds": 30,
+      "poll_seconds": 15,
+      "block_foreign_compute_processes": true
+    },
+    "reference_bundle": "results/qwen14b-structured-calibration-v2",
+    "translation_file": "data/experimental/qwen-improvements.en.json"
+  },
+  "experiment_kind": "qwen_prompt_ablation",
+  "repetition_seeds": [
+    20261121,
+    20261122
+  ],
+  "input_mode": "structured",
+  "structured_delivery": {
+    "scope": "one_selected_exercise",
+    "manifest_path": "data/structured/manifest.json",
+    "task_directory": "data/structured/tasks",
+    "required_review_status": "ai_source_checked",
+    "excluded_task_ids": [
+      "g2025-e1-v2-q3"
+    ],
+    "attachments": [],
+    "include_shared_interpretation_legend": true,
+    "independent_transcription_review": "pending"
+  }
+}
