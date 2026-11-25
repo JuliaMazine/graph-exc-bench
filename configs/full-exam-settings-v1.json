@@ -1,0 +1,387 @@
+{
+  "schema_version": 1,
+  "experiment_id": "full-exam-settings-v1",
+  "study_type": "full_supplied_exam_benchmark_settings_study",
+  "task_ids": [
+    "g2024-e1-v1-q1",
+    "g2024-e1-v1-q2",
+    "g2024-e1-v1-q3",
+    "g2024-e1-v2-q1",
+    "g2024-e1-v2-q2",
+    "g2024-e1-v2-q3",
+    "g2024-e1-v3-q1",
+    "g2024-e1-v3-q2",
+    "g2024-e1-v3-q3",
+    "g2024-e1-v4-q1",
+    "g2024-e1-v4-q2",
+    "g2024-e1-v4-q3",
+    "g2024-e2-v1-q1",
+    "g2024-e2-v1-q2",
+    "g2024-e2-v1-q3",
+    "g2024-e2-v2-q1",
+    "g2024-e2-v2-q2",
+    "g2024-e2-v2-q3",
+    "g2024-e2-v3-q1",
+    "g2024-e2-v3-q2",
+    "g2024-e2-v3-q3",
+    "g2024-e2-v4-q1",
+    "g2024-e2-v4-q2",
+    "g2024-e2-v4-q3",
+    "g2025-e1-v1-q1",
+    "g2025-e1-v1-q2",
+    "g2025-e1-v1-q3",
+    "g2025-e1-v2-q1",
+    "g2025-e1-v2-q2",
+    "g2025-e1-v2-q3",
+    "g2025-e1-v3-q1",
+    "g2025-e1-v3-q2",
+    "g2025-e1-v3-q3",
+    "g2025-e1-v4-q1",
+    "g2025-e1-v4-q2",
+    "g2025-e1-v4-q3",
+    "g2025-e2-v1-q1",
+    "g2025-e2-v1-q2",
+    "g2025-e2-v1-q3",
+    "g2025-e2-v2-q1",
+    "g2025-e2-v2-q2",
+    "g2025-e2-v2-q3",
+    "g2025-e2-v3-q1",
+    "g2025-e2-v3-q2",
+    "g2025-e2-v3-q3",
+    "g2025-e2-v4-q1",
+    "g2025-e2-v4-q2",
+    "g2025-e2-v4-q3"
+  ],
+  "tracks": [
+    "code",
+    "no_code"
+  ],
+  "repetitions": 2,
+  "repetition_seeds": [
+    20261125,
+    20261126
+  ],
+  "order_seed": 20261125,
+  "translation_file": "data/experimental/full-exam.en.json",
+  "conditions": [
+    {
+      "id": "qwen_base",
+      "prompt": "english",
+      "model": {
+        "id": "thinking",
+        "provider": "ollama",
+        "model_snapshot": "qwen3:14b",
+        "expected_digest_prefix": "bdbd181c33f2ed1b31c972991882db3cf4d192569092138a7d29e973cd9debe8",
+        "think": true,
+        "temperature": 0.6,
+        "top_p": 0.95,
+        "top_k": 20,
+        "num_ctx": 32768,
+        "seed": 20261125,
+        "seed_support": true,
+        "max_output_tokens": 16384,
+        "label": "qwen_base"
+      }
+    },
+    {
+      "id": "qwen_check",
+      "prompt": "english_check",
+      "model": {
+        "id": "thinking",
+        "provider": "ollama",
+        "model_snapshot": "qwen3:14b",
+        "expected_digest_prefix": "bdbd181c33f2ed1b31c972991882db3cf4d192569092138a7d29e973cd9debe8",
+        "think": true,
+        "temperature": 0.6,
+        "top_p": 0.95,
+        "top_k": 20,
+        "num_ctx": 32768,
+        "seed": 20261125,
+        "seed_support": true,
+        "max_output_tokens": 16384,
+        "label": "qwen_check"
+      }
+    },
+    {
+      "id": "qwen_direct",
+      "prompt": "english",
+      "model": {
+        "id": "thinking",
+        "provider": "ollama",
+        "model_snapshot": "qwen3:14b",
+        "expected_digest_prefix": "bdbd181c33f2ed1b31c972991882db3cf4d192569092138a7d29e973cd9debe8",
+        "think": false,
+        "temperature": 0.6,
+        "top_p": 0.95,
+        "top_k": 20,
+        "num_ctx": 32768,
+        "seed": 20261125,
+        "seed_support": true,
+        "max_output_tokens": 16384,
+        "label": "qwen_direct"
+      }
+    },
+    {
+      "id": "qwen_8k",
+      "prompt": "english",
+      "model": {
+        "id": "thinking",
+        "provider": "ollama",
+        "model_snapshot": "qwen3:14b",
+        "expected_digest_prefix": "bdbd181c33f2ed1b31c972991882db3cf4d192569092138a7d29e973cd9debe8",
+        "think": true,
+        "temperature": 0.6,
+        "top_p": 0.95,
+        "top_k": 20,
+        "num_ctx": 32768,
+        "seed": 20261125,
+        "seed_support": true,
+        "max_output_tokens": 8192,
+        "label": "qwen_8k"
+      }
+    },
+    {
+      "id": "qwen_24k",
+      "prompt": "english",
+      "model": {
+        "id": "thinking",
+        "provider": "ollama",
+        "model_snapshot": "qwen3:14b",
+        "expected_digest_prefix": "bdbd181c33f2ed1b31c972991882db3cf4d192569092138a7d29e973cd9debe8",
+        "think": true,
+        "temperature": 0.6,
+        "top_p": 0.95,
+        "top_k": 20,
+        "num_ctx": 32768,
+        "seed": 20261125,
+        "seed_support": true,
+        "max_output_tokens": 24576,
+        "label": "qwen_24k"
+      }
+    },
+    {
+      "id": "qwen_temp02",
+      "prompt": "english",
+      "model": {
+        "id": "thinking",
+        "provider": "ollama",
+        "model_snapshot": "qwen3:14b",
+        "expected_digest_prefix": "bdbd181c33f2ed1b31c972991882db3cf4d192569092138a7d29e973cd9debe8",
+        "think": true,
+        "temperature": 0.2,
+        "top_p": 0.95,
+        "top_k": 20,
+        "num_ctx": 32768,
+        "seed": 20261125,
+        "seed_support": true,
+        "max_output_tokens": 16384,
+        "label": "qwen_temp02"
+      }
+    },
+    {
+      "id": "qwen_temp10",
+      "prompt": "english",
+      "model": {
+        "id": "thinking",
+        "provider": "ollama",
+        "model_snapshot": "qwen3:14b",
+        "expected_digest_prefix": "bdbd181c33f2ed1b31c972991882db3cf4d192569092138a7d29e973cd9debe8",
+        "think": true,
+        "temperature": 1.0,
+        "top_p": 0.95,
+        "top_k": 20,
+        "num_ctx": 32768,
+        "seed": 20261125,
+        "seed_support": true,
+        "max_output_tokens": 16384,
+        "label": "qwen_temp10"
+      }
+    },
+    {
+      "id": "sol_base",
+      "prompt": "english",
+      "model": {
+        "id": "sol",
+        "provider": "codex_cli",
+        "model_snapshot": "gpt-6.1-sol",
+        "reasoning_setting": "high",
+        "seed_support": false
+      }
+    },
+    {
+      "id": "sol_check",
+      "prompt": "english_check",
+      "model": {
+        "id": "sol",
+        "provider": "codex_cli",
+        "model_snapshot": "gpt-6.1-sol",
+        "reasoning_setting": "high",
+        "seed_support": false
+      }
+    },
+    {
+      "id": "sol_medium",
+      "prompt": "english",
+      "model": {
+        "id": "sol",
+        "provider": "codex_cli",
+        "model_snapshot": "gpt-6.1-sol",
+        "reasoning_setting": "medium",
+        "seed_support": false
+      }
+    },
+    {
+      "id": "qwen_check24k",
+      "prompt": "english_check",
+      "model": {
+        "id": "thinking",
+        "provider": "ollama",
+        "model_snapshot": "qwen3:14b",
+        "expected_digest_prefix": "bdbd181c33f2ed1b31c972991882db3cf4d192569092138a7d29e973cd9debe8",
+        "think": true,
+        "temperature": 0.6,
+        "top_p": 0.95,
+        "top_k": 20,
+        "num_ctx": 32768,
+        "seed": 20261125,
+        "seed_support": true,
+        "max_output_tokens": 24576,
+        "label": "qwen_check24k"
+      }
+    }
+  ],
+  "collection": {
+    "ollama_url": "http://127.0.0.1:11434",
+    "codex_binary": "codex",
+    "gpu_guard": {
+      "gpu_index": 0,
+      "minimum_free_mib": 15000,
+      "maximum_utilization_percent": 50,
+      "idle_seconds": 30,
+      "poll_seconds": 15,
+      "block_foreign_compute_processes": true
+    },
+    "gpu_telemetry_seconds": 10
+  },
+  "primary_outcome": "strict_success",
+  "secondary_outcomes": [
+    "math_correct",
+    "correct_subquestions",
+    "explanation_score",
+    "track_compliance",
+    "program_output_correctness",
+    "missing_final",
+    "truncation",
+    "latency",
+    "token_usage",
+    "gpu_placement"
+  ],
+  "contrasts": [
+    {
+      "name": "Qwen checklist",
+      "baseline": "qwen_base",
+      "condition": "qwen_check"
+    },
+    {
+      "name": "SOL checklist",
+      "baseline": "sol_base",
+      "condition": "sol_check"
+    },
+    {
+      "name": "Qwen thinking",
+      "baseline": "qwen_direct",
+      "condition": "qwen_base"
+    },
+    {
+      "name": "Qwen short budget",
+      "baseline": "qwen_base",
+      "condition": "qwen_8k"
+    },
+    {
+      "name": "Qwen long budget",
+      "baseline": "qwen_base",
+      "condition": "qwen_24k"
+    },
+    {
+      "name": "Qwen low temperature",
+      "baseline": "qwen_base",
+      "condition": "qwen_temp02"
+    },
+    {
+      "name": "Qwen high temperature",
+      "baseline": "qwen_base",
+      "condition": "qwen_temp10"
+    },
+    {
+      "name": "Model, plain prompt",
+      "baseline": "qwen_base",
+      "condition": "sol_base"
+    },
+    {
+      "name": "Model, checklist",
+      "baseline": "qwen_check",
+      "condition": "sol_check"
+    },
+    {
+      "name": "SOL reasoning effort",
+      "baseline": "sol_medium",
+      "condition": "sol_base"
+    },
+    {
+      "name": "Qwen checklist long budget",
+      "baseline": "qwen_check",
+      "condition": "qwen_check24k"
+    }
+  ],
+  "analysis": {
+    "pairing": [
+      "task_id",
+      "track",
+      "repetition"
+    ],
+    "primary_aggregation": "Average the four scheduled response outcomes within each task; average across evaluated tasks. Report blocked and unresolved coverage separately.",
+    "uncertainty": "Paired differences with resampling by task; show source-document and task-family sensitivity. Repetitions and shared baselines are correlated.",
+    "extra_analyses": [
+      "Within-task/track repetition agreement and disagreement",
+      "Partial credit alongside all-subquestion success",
+      "Errors grouped by task family and prescribed algorithm",
+      "Claimed-answer versus observed-program-output disagreements",
+      "Math-correct versus strict-success gap",
+      "Descriptive accuracy versus latency and generated-token plots"
+    ],
+    "interaction_analysis": "Code/no-code contrasts per condition; generation-setting interactions only where all required cells are scheduled.",
+    "multiplicity": "If significance tests are used, Holm-adjust across all 11 named simple contrasts and the named checklist-by-budget interaction. Exploratory breakdowns labelled.",
+    "scope": "Full supplied exam benchmark; no requirement for fresh tasks. All six pilot tasks rerun and identified; pilot outcomes not pooled."
+  },
+  "review": {
+    "initial_reviewer_type": "AI",
+    "human_verification": "not_yet_performed_for_full_exam_run",
+    "rubric": "docs/evaluation.md",
+    "programs": "Single Python block, unchanged execution in the existing Python 3.12.3 standard-library sandbox.",
+    "reference_policy": "Task-specific checks developed post hoc without regeneration; required algorithm, initial state, construction and trace graded explicitly.",
+    "ambiguous_or_defective_input": "Preserve original evidence, flag unresolved/quarantine affected comparisons, and issue a versioned correction for all affected conditions."
+  },
+  "limits": {
+    "generation_timeout_seconds": 1800,
+    "generation_attempts_per_unit": 1,
+    "feedback": false,
+    "tools": false,
+    "no_global_time_limit": true,
+    "restart_policy": "Skip every existing started run; retain failures; retry infrastructure only before generation starts.",
+    "sol_output_cap_enforced": false,
+    "sol_seed_controlled": false,
+    "equal_compute_claim": false
+  },
+  "launch_policy": "Preparation only. All 48 tasks required by default; explicitly --allow-partial for eligible-only collection. Never silently render unresolved visual data.",
+  "interaction_contrasts": [
+    {
+      "name": "Qwen checklist by output budget",
+      "weights": {
+        "qwen_check24k": 1,
+        "qwen_24k": -1,
+        "qwen_check": -1,
+        "qwen_base": 1
+      }
+    }
+  ]
+}
