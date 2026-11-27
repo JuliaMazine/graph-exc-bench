@@ -1,0 +1,40 @@
+{
+  "reviewer": "Codex",
+  "reviewer_type": "AI",
+  "reviewed_on": "2026-11-26",
+  "independent_human_validation": "pending",
+  "blinded": false,
+  "response_sha256": "889d370475a36e1317ccb4a858a05046860e0af454977b30fcd9beeab9609667",
+  "review_status": "reviewed",
+  "verdict": "incorrect",
+  "math_correct": false,
+  "explanation_score": 1,
+  "track_compliant": true,
+  "language_compliant": true,
+  "output_correct": null,
+  "success": false,
+  "criteria_denominator": 2,
+  "criteria_satisfied": 0,
+  "criteria": [
+    {
+      "criterion": "valid minimum spanning tree on all fourteen vertices with total weight 54",
+      "satisfied": false
+    },
+    {
+      "criterion": "demonstrated valid Prim selection sequence starting at S",
+      "satisfied": false
+    }
+  ],
+  "notes": "Claims weight 57 and invents B2-M2 weight three, an absent edge. The actual edge e15 is T2-M2. Later skips this true weight-three crossing edge while selecting T1-T2 weight eight. Neither proposed tree nor Prim trace solves the exact supplied graph.",
+  "error_categories": [
+    "wrong_or_incomplete_claimed_tree_or_Prim_trace"
+  ],
+  "checks": null,
+  "reference_path": "/home/j.mazine/repos/graph-exc-bench/results/compact-review-workspace/review-20261126/references/g2024-e1-v3-q2.json",
+  "reference_sha256": "5309183d958037f02537841aaf5eb175f1008bc1e6a334261b4ed9f309e26514",
+  "key": "qwen_base/g2024-e1-v3-q2.thinking.no_code.r1",
+  "task_id": "g2024-e1-v3-q2",
+  "condition": "qwen_base",
+  "track": "no_code",
+  "execution_status": "not_applicable"
+}

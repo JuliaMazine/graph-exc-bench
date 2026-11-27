@@ -1,0 +1,212 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="835.2pt" height="144pt" viewBox="0 0 835.2 144" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-11-27T20:26:53.079276</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 144 
+L 835.2 144 
+L 835.2 0 
+L 0 0 
+z
+" style="fill: #f5f1e9"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 158.688 83.52 
+L 818.496 83.52 
+L 818.496 2.88 
+L 158.688 2.88 
+z
+" style="fill: #f5f1e9"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 158.688 6.545455 
+L 547.085617 6.545455 
+L 547.085617 30.321376 
+L 158.688 30.321376 
+z
+" clip-path="url(#p8f29c694f9)" style="fill: #8d9f98"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 158.688 56.078624 
+L 818.496 56.078624 
+L 818.496 79.854545 
+L 158.688 79.854545 
+z
+" clip-path="url(#p8f29c694f9)" style="fill: #8d9f98"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 547.085617 6.545455 
+L 659.393362 6.545455 
+L 659.393362 30.321376 
+L 547.085617 30.321376 
+z
+" clip-path="url(#p8f29c694f9)" style="fill: #c09a82"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 818.496 56.078624 
+L 818.496 56.078624 
+L 818.496 79.854545 
+L 818.496 79.854545 
+z
+" clip-path="url(#p8f29c694f9)" style="fill: #c09a82"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 659.393362 6.545455 
+L 668.75234 6.545455 
+L 668.75234 30.321376 
+L 659.393362 30.321376 
+z
+" clip-path="url(#p8f29c694f9)" style="fill: #a4a0ad"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 818.496 56.078624 
+L 818.496 56.078624 
+L 818.496 79.854545 
+L 818.496 79.854545 
+z
+" clip-path="url(#p8f29c694f9)" style="fill: #a4a0ad"/>
+   </g>
+   <g id="patch_9">
+    <path d="M 668.75234 6.545455 
+L 818.496 6.545455 
+L 818.496 30.321376 
+L 668.75234 30.321376 
+z
+" clip-path="url(#p8f29c694f9)" style="fill: #d9c992"/>
+   </g>
+   <g id="patch_10">
+    <path d="M 818.496 56.078624 
+L 818.496 56.078624 
+L 818.496 79.854545 
+L 818.496 79.854545 
+z
+" clip-path="url(#p8f29c694f9)" style="fill: #d9c992"/>
+   </g>
+   <g id="matplotlib.axis_1">
+    <g id="xtick_1">
+     <g id="line2d_1"/>
+     <g id="text_1">
+      <text style="font-size: 12px; font-family: 'Liberation Sans'; text-anchor: middle; fill: #706e68" x="158.688" y="95.756328" transform="rotate(-0 158.688 95.756328)">0</text>
+     </g>
+    </g>
+    <g id="xtick_2">
+     <g id="line2d_2"/>
+     <g id="text_2">
+      <text style="font-size: 12px; font-family: 'Liberation Sans'; text-anchor: middle; fill: #706e68" x="378.624" y="95.756328" transform="rotate(-0 378.624 95.756328)">47</text>
+     </g>
+    </g>
+    <g id="xtick_3">
+     <g id="line2d_3"/>
+     <g id="text_3">
+      <text style="font-size: 12px; font-family: 'Liberation Sans'; text-anchor: middle; fill: #706e68" x="598.56" y="95.756328" transform="rotate(-0 598.56 95.756328)">94</text>
+     </g>
+    </g>
+    <g id="xtick_4">
+     <g id="line2d_4"/>
+     <g id="text_4">
+      <text style="font-size: 12px; font-family: 'Liberation Sans'; text-anchor: middle; fill: #706e68" x="818.496" y="95.756328" transform="rotate(-0 818.496 95.756328)">141</text>
+     </g>
+    </g>
+    <g id="text_5">
+     <text style="font-size: 12px; font-family: 'Liberation Sans'; text-anchor: middle; fill: #202020" x="488.592" y="111.018047" transform="rotate(-0 488.592 111.018047)">Scheduled code responses</text>
+    </g>
+   </g>
+   <g id="matplotlib.axis_2">
+    <g id="ytick_1">
+     <g id="line2d_5"/>
+     <g id="text_6">
+      <text style="font-size: 12px; font-family: 'Liberation Sans'; text-anchor: end; fill: #202020" x="155.188" y="22.801579" transform="rotate(-0 155.188 22.801579)">Qwen (3 settings)</text>
+     </g>
+    </g>
+    <g id="ytick_2">
+     <g id="line2d_6"/>
+     <g id="text_7">
+      <text style="font-size: 12px; font-family: 'Liberation Sans'; text-anchor: end; fill: #202020" x="155.188" y="72.334749" transform="rotate(-0 155.188 72.334749)">SOL (3 settings)</text>
+     </g>
+    </g>
+   </g>
+   <g id="text_8">
+    <text style="font-size: 13px; font-family: 'Liberation Sans'; text-anchor: middle; fill: #202020" x="352.886809" y="21.797673" transform="rotate(-0 352.886809 21.797673)">83</text>
+   </g>
+   <g id="text_9">
+    <text style="font-size: 13px; font-family: 'Liberation Sans'; text-anchor: middle; fill: #202020" x="488.592" y="71.330843" transform="rotate(-0 488.592 71.330843)">141</text>
+   </g>
+   <g id="text_10">
+    <text style="font-size: 13px; font-family: 'Liberation Sans'; text-anchor: middle; fill: #202020" x="603.239489" y="21.797673" transform="rotate(-0 603.239489 21.797673)">24</text>
+   </g>
+   <g id="text_11">
+    <text style="font-size: 13px; font-family: 'Liberation Sans'; text-anchor: middle; fill: #202020" x="743.62417" y="21.797673" transform="rotate(-0 743.62417 21.797673)">32</text>
+   </g>
+  </g>
+  <g id="legend_1">
+   <g id="patch_11">
+    <path d="M 242.162 131.731328 
+L 262.962 131.731328 
+L 262.962 124.451328 
+L 242.162 124.451328 
+z
+" style="fill: #8d9f98"/>
+   </g>
+   <g id="text_12">
+    <text style="font-size: 10.4px; font-family: 'Liberation Sans'; text-anchor: start; fill: #202020" x="271.282" y="131.731328" transform="rotate(-0 271.282 131.731328)">Completed</text>
+   </g>
+   <g id="patch_12">
+    <path d="M 331.9725 131.731328 
+L 352.7725 131.731328 
+L 352.7725 124.451328 
+L 331.9725 124.451328 
+z
+" style="fill: #c09a82"/>
+   </g>
+   <g id="text_13">
+    <text style="font-size: 10.4px; font-family: 'Liberation Sans'; text-anchor: start; fill: #202020" x="361.0925" y="131.731328" transform="rotate(-0 361.0925 131.731328)">Runtime error</text>
+   </g>
+   <g id="patch_13">
+    <path d="M 435.060875 131.731328 
+L 455.860875 131.731328 
+L 455.860875 124.451328 
+L 435.060875 124.451328 
+z
+" style="fill: #a4a0ad"/>
+   </g>
+   <g id="text_14">
+    <text style="font-size: 10.4px; font-family: 'Liberation Sans'; text-anchor: start; fill: #202020" x="464.180875" y="131.731328" transform="rotate(-0 464.180875 131.731328)">Resource limit (2)</text>
+   </g>
+   <g id="patch_14">
+    <path d="M 556.06 131.731328 
+L 576.86 131.731328 
+L 576.86 124.451328 
+L 556.06 124.451328 
+z
+" style="fill: #d9c992"/>
+   </g>
+   <g id="text_15">
+    <text style="font-size: 10.4px; font-family: 'Liberation Sans'; text-anchor: start; fill: #202020" x="585.18" y="131.731328" transform="rotate(-0 585.18 131.731328)">Not run: multiple blocks</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p8f29c694f9">
+   <rect x="158.688" y="2.88" width="659.808" height="80.64"/>
+  </clipPath>
+ </defs>
+</svg>

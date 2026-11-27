@@ -1,0 +1,13 @@
+{
+  "started_at": "2026-11-26T06:45:02.880324+00:00",
+  "reviewer": "Codex",
+  "reviewer_type": "AI",
+  "blinded": false,
+  "independent_human_validation": "pending",
+  "scope": "Initial collection/format/execution checks plus explicit per-response mathematical judgments. Completion of execution alone is not grading.",
+  "rubric": "docs/evaluation.md",
+  "mathematical_review": "Read full final answers and unchanged code/output against exact frozen instances; assess witnesses, completeness, bounds and prescribed algorithm traces.",
+  "human_review": "Separate later expert review with actual identity, date, corrections and coverage. Prior pilot acceptance does not cover this run.",
+  "failure_policy": "No generation or repair. Infrastructure execution errors retained; at most two re-executions of unchanged code only when infrastructure evidence is incomplete.",
+  "unknown_policy": "Pending/unresolved mathematics or unverified stdout remains null. No full-benchmark accuracy claim before every scheduled success outcome is determined."
+}

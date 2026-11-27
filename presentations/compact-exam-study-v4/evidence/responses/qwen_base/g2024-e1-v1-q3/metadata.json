@@ -1,0 +1,67 @@
+{
+  "schema_version": 3,
+  "experiment_id": "full-exam-compact-v1-qwen_base",
+  "run_id": "g2024-e1-v1-q3.thinking.no_code.r1",
+  "task_id": "g2024-e1-v1-q3",
+  "track": "no_code",
+  "repetition": 1,
+  "scheduled_order": 556,
+  "collection_status": "collected",
+  "attempt_ids": [
+    "01"
+  ],
+  "started_at_utc": "2026-11-25T22:58:01.703077+00:00",
+  "ended_at_utc": "2026-11-25T23:00:10.414392+00:00",
+  "repo_commit": "9233d737c7c0b7075518f47fbf979c0632695373",
+  "config_sha256": "0948d663a0c6233275a90054525e0d9d06d00d5d49eb42241dd15da72ee39ced",
+  "rendered_request_sha256": "16e6555ce05f682187f18935c9f29d371cec0136c9c45bcbb6a1cc12a81c7b5c",
+  "actual_request_sha256": "10aea0e863602231ccf889af5daaa27e81f923fcbde9e4349c5df892ade6f0a2",
+  "attachments": [],
+  "provider": "ollama",
+  "model_requested": "qwen3:14b",
+  "model_actual": "qwen3:14b",
+  "settings_requested": {
+    "id": "thinking",
+    "provider": "ollama",
+    "model_snapshot": "qwen3:14b",
+    "expected_digest_prefix": "bdbd181c33f2ed1b31c972991882db3cf4d192569092138a7d29e973cd9debe8",
+    "think": true,
+    "temperature": 0.6,
+    "top_p": 0.95,
+    "top_k": 20,
+    "num_ctx": 32768,
+    "seed": 20261127,
+    "seed_support": true,
+    "max_output_tokens": 16384,
+    "label": "qwen_base"
+  },
+  "settings_actual": {
+    "model_digest": "bdbd181c33f2ed1b31c972991882db3cf4d192569092138a7d29e973cd9debe8"
+  },
+  "tools_allowed": [],
+  "tool_calls_observed": [],
+  "finish_reason": "stop",
+  "input_tokens": 1580,
+  "output_tokens": 7115,
+  "reasoning_tokens": null,
+  "latency_seconds": 128.7100772850099,
+  "cost_amount": null,
+  "cost_currency": null,
+  "execution_status": "not_run",
+  "environment": {},
+  "protocol_deviations": [],
+  "input_mode": "structured",
+  "target_locator": {
+    "page": 1,
+    "group": 1,
+    "question": 3
+  },
+  "structured_input": {
+    "record_path": "data/structured/tasks/g2024-e1-v1-q3.json",
+    "record_sha256": "7d40fe932c4dca5bfbc65c82ae10c1bd57af3f7bc58fe9c5c7526a5a47c4a2e1",
+    "manifest_sha256": "58f314ef40a7e1136ae2432ae46a978e61dd2dc851521a84f3388132380a8774",
+    "source_pdf_sha256": "ad8dc6ab35bbfd1a432fef247c4c6a52886883c15322a8b3e18eba633a4e1583",
+    "review_status": "ai_source_checked",
+    "independent_review_status": "pending"
+  }
+}

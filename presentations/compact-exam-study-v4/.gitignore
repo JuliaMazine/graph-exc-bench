@@ -1,0 +1,3 @@
+output/preview/
+output/*.zip
+__pycache__/

@@ -1,0 +1,157 @@
+To construct the **minimum-weight spanning tree (MST)** using **Prim's algorithm** starting at vertex **S**, we proceed step-by-step, selecting the smallest edge that connects a vertex in the current tree to one not yet in the tree. Below are the **steps**, **edges added**, and **total weight** of the MST.
+
+---
+
+### **Step-by-Step Construction of MST Using Prim's Algorithm**
+
+**Initial Tree:** {S}  
+**Edges to Consider:**  
+- S–T1 (4), S–M1 (7), S–B1 (3)  
+**Selected Edge:** S–B1 (3)  
+**New Tree:** {S, B1}  
+**Weight So Far:** 3
+
+---
+
+**Tree:** {S, B1}  
+**Edges to Consider:**  
+- S–T1 (4), S–M1 (7), B1–B2 (4), B1–M1 (5)  
+**Selected Edge:** S–T1 (4)  
+**New Tree:** {S, B1, T1}  
+**Weight So Far:** 3 + 4 = 7
+
+---
+
+**Tree:** {S, B1, T1}  
+**Edges to Consider:**  
+- T1–M1 (2), S–M1 (7), B1–B2 (4), B1–M1 (5)  
+**Selected Edge:** T1–M1 (2)  
+**New Tree:** {S, B1, T1, M1}  
+**Weight So Far:** 7 + 2 = 9
+
+---
+
+**Tree:** {S, B1, T1, M1}  
+**Edges to Consider:**  
+- B1–B2 (4), T1–T2 (8), M1–M2 (5), S–M1 (7)  
+**Selected Edge:** B1–B2 (4)  
+**New Tree:** {S, B1, T1, M1, B2}  
+**Weight So Far:** 9 + 4 = 13
+
+---
+
+**Tree:** {S, B1, T1, M1, B2}  
+**Edges to Consider:**  
+- T1–T2 (8), M1–M2 (5), B2–B3 (6), B2–M2 (3)  
+**Selected Edge:** B2–M2 (3)  
+**New Tree:** {S, B1, T1, M1, B2, M2}  
+**Weight So Far:** 13 + 3 = 16
+
+---
+
+**Tree:** {S, B1, T1, M1, B2, M2}  
+**Edges to Consider:**  
+- B2–B3 (6), M2–M3 (9), M2–T3 (8), T1–T2 (8)  
+**Selected Edge:** B2–B3 (6)  
+**New Tree:** {S, B1, T1, M1, B2, M2, B3}  
+**Weight So Far:** 16 + 6 = 22
+
+---
+
+**Tree:** {S, B1, T1, M1, B2, M2, B3}  
+**Edges to Consider:**  
+- B3–M4 (5), M2–T3 (8), B3–B4 (7), T1–T2 (8)  
+**Selected Edge:** B3–M4 (5)  
+**New Tree:** {S, B1, T1, M1, B2, M2, B3, M4}  
+**Weight So Far:** 22 + 5 = 27
+
+---
+
+**Tree:** {S, B1, T1, M1, B2, M2, B3, M4}  
+**Edges to Consider:**  
+- M4–B4 (4), M4–Z (4), B3–B4 (7)  
+**Selected Edge:** M4–B4 (4)  
+**New Tree:** {S, B1, T1, M1, B2, M2, B3, M4, B4}  
+**Weight So Far:** 27 + 4 = 31
+
+---
+
+**Tree:** {S, B1, T1, M1, B2, M2, B3, M4, B4}  
+**Edges to Consider:**  
+- M4–Z (4), B4–Z (5)  
+**Selected Edge:** M4–Z (4)  
+**New Tree:** {S, B1, T1, M1, B2, M2, B3, M4, B4, Z}  
+**Weight So Far:** 31 + 4 = 35
+
+---
+
+**Tree:** {S, B1, T1, M1, B2, M2, B3, M4, B4, Z}  
+**Edges to Consider:**  
+- T1–T2 (8), M2–T3 (8)  
+**Selected Edge:** T1–T2 (8)  
+**New Tree:** {S, B1, T1, M1, B2, M2, B3, M4, B4, Z, T2}  
+**Weight So Far:** 35 + 8 = 43
+
+---
+
+**Tree:** {S, B1, T1, M1, B2, M2, B3, M4, B4, Z, T2}  
+**Edges to Consider:**  
+- T2–T3 (7), M2–T3 (8)  
+**Selected Edge:** T2–T3 (7)  
+**New Tree:** {S, B1, T1, M1, B2, M2, B3, M4, B4, Z, T2, T3}  
+**Weight So Far:** 43 + 7 = 50
+
+---
+
+**Tree:** {S, B1, T1, M1, B2, M2, B3, M4, B4, Z, T2, T3}  
+**Edges to Consider:**  
+- T3–T4 (3), M3–T4 (4)  
+**Selected Edge:** T3–T4 (3)  
+**New Tree:** {S, B1, T1, M1, B2, M2, B3, M4, B4, Z, T2, T3, T4}  
+**Weight So Far:** 50 + 3 = 53
+
+---
+
+**Tree:** {S, B1, T1, M1, B2, M2, B3, M4, B4, Z, T2, T3, T4}  
+**Edges to Consider:**  
+- T4–M3 (4)  
+**Selected Edge:** T4–M3 (4)  
+**New Tree:** {S, B1, T1, M1, B2, M2, B3, M4, B4, Z, T2, T3, T4, M3}  
+**Weight So Far:** 53 + 4 = **57**
+
+---
+
+### ✅ **Final MST Edges and Total Weight**
+
+**Edges in MST:**
+1. S–B1 (3)  
+2. S–T1 (4)  
+3. T1–M1 (2)  
+4. B1–B2 (4)  
+5. B2–M2 (3)  
+6. B2–B3 (6)  
+7. B3–M4 (5)  
+8. M4–B4 (4)  
+9. M4–Z (4)  
+10. T1–T2 (8)  
+11. T2–T3 (7)  
+12. T3–T4 (3)  
+13. T4–M3 (4)  
+
+**Total Weight:** **57**
+
+---
+
+### ✅ **Optimality Justification**
+
+- **Prim's algorithm** guarantees the **minimum total weight** of the spanning tree when edges are selected greedily by weight.
+- The selection of edges in the above steps ensures **no cycles** are formed and **all 14 vertices** are connected.
+- The total weight **57** is the **minimum possible** for this graph.
+
+---
+
+### ✅ **Final Answer**
+
+- **Minimum-Weight Spanning Tree Edges:**  
+  S–B1, S–T1, T1–M1, B1–B2, B2–M2, B2–B3, B3–M4, M4–B4, M4–Z, T1–T2, T2–T3, T3–T4, T4–M3  
+- **Total Weight of MST:** **57**

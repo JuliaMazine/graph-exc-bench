@@ -1,0 +1,137 @@
+{
+  "maximum_size": 10,
+  "initial_matching": [
+    "e11",
+    "e17",
+    "e24",
+    "e31",
+    "e32",
+    "e6"
+  ],
+  "augmenting_paths": [
+    [
+      "r0c0",
+      "r1c0",
+      "r0c1",
+      "r1c2"
+    ],
+    [
+      "r0c2",
+      "r1c1",
+      "r2c1",
+      "r3c2"
+    ],
+    [
+      "r3c0",
+      "r2c0",
+      "r3c1",
+      "r2c2"
+    ],
+    [
+      "r0c4",
+      "r1c3",
+      "r2c3",
+      "r3c4"
+    ]
+  ],
+  "matching_states": [
+    [
+      "e11",
+      "e17",
+      "e24",
+      "e31",
+      "e32",
+      "e6"
+    ],
+    [
+      "e11",
+      "e17",
+      "e24",
+      "e27",
+      "e31",
+      "e32",
+      "e4"
+    ],
+    [
+      "e11",
+      "e17",
+      "e24",
+      "e25",
+      "e27",
+      "e32",
+      "e39",
+      "e4"
+    ],
+    [
+      "e11",
+      "e16",
+      "e24",
+      "e25",
+      "e27",
+      "e32",
+      "e39",
+      "e4",
+      "e41"
+    ],
+    [
+      "e11",
+      "e12",
+      "e16",
+      "e23",
+      "e24",
+      "e25",
+      "e27",
+      "e39",
+      "e4",
+      "e41"
+    ]
+  ],
+  "upper_bound": "20 vertices imply at most 10 disjoint edges; verified sequence attains 10.",
+  "rejected_false_separator": {
+    "S": [
+      "r1c1",
+      "r1c3",
+      "r2c1",
+      "r2c3"
+    ],
+    "actual_components": [
+      [
+        "r0c0",
+        "r0c1",
+        "r0c3",
+        "r0c4",
+        "r1c0",
+        "r1c2",
+        "r1c4"
+      ],
+      [
+        "r0c2"
+      ],
+      [
+        "r2c0",
+        "r2c2",
+        "r2c4",
+        "r3c0",
+        "r3c1",
+        "r3c3",
+        "r3c4"
+      ],
+      [
+        "r3c2"
+      ]
+    ],
+    "actual_odd_count": 4,
+    "note": "Not four triangles and four isolated vertices; edges e27/e28 join the two top triangles and e41/e42 join bottom triangles."
+  },
+  "task_id": "g2024-e2-v4-q2",
+  "reviewer_type": "AI",
+  "human_validation": "pending",
+  "developed_after_reading_responses": true,
+  "criteria_denominator": 4,
+  "criteria": [
+    "starts from the supplied six-edge matching",
+    "valid augmenting-path sequence and flips reaching ten edges",
+    "explicit valid perfect matching of size ten",
+    "correct optimum ten with a sound upper-bound or absence-of-augmenting-path certificate"
+  ]
+}

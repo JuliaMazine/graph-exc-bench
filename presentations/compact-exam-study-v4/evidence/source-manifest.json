@@ -1,0 +1,512 @@
+[
+  {
+    "local": "statistics/analysis.json",
+    "original": "results/full-exam-compact-v1/review-20261126/analysis-20261127/analysis.json",
+    "sha256": "4ce91f4d95abe4edc73350bed47802f930eed0f547ae1a0133a44003ac20a10f",
+    "kind": "derived_statistics"
+  },
+  {
+    "local": "statistics/condition-summary.csv",
+    "original": "results/full-exam-compact-v1/review-20261126/analysis-20261127/condition-summary.csv",
+    "sha256": "d08a350d2d28e2e6a43acf7e293d8b17784c1539c3f03472da647e1443985d53",
+    "kind": "derived_statistics"
+  },
+  {
+    "local": "statistics/paired-contrasts.csv",
+    "original": "results/full-exam-compact-v1/review-20261126/analysis-20261127/paired-contrasts.csv",
+    "sha256": "c043adc338b399a5c048d241243289dcb45101cb4a4c91bbe2055abf32d7ca26",
+    "kind": "derived_statistics"
+  },
+  {
+    "local": "statistics/response-metrics.csv",
+    "original": "results/full-exam-compact-v1/review-20261126/analysis-20261127/response-metrics.csv",
+    "sha256": "f2466f55e3699ff0ff3686ecb845a06d6022a1f5059a9634cf0e99844a897ecc",
+    "kind": "derived_statistics"
+  },
+  {
+    "local": "statistics/by-family.csv",
+    "original": "results/full-exam-compact-v1/review-20261126/analysis-20261127/by-family.csv",
+    "sha256": "5bd2f083f26c57c63bb6f420beb4a62d266dee584b0130388b341592760b5251",
+    "kind": "derived_statistics"
+  },
+  {
+    "local": "statistics/by-source.csv",
+    "original": "results/full-exam-compact-v1/review-20261126/analysis-20261127/by-source.csv",
+    "sha256": "2331f132d8711be35755568ae761defec67d2963d58ddd94857c0886f9b49b59",
+    "kind": "derived_statistics"
+  },
+  {
+    "local": "statistics/per-task.csv",
+    "original": "results/full-exam-compact-v1/review-20261126/analysis-20261127/per-task.csv",
+    "sha256": "198a75d62f304a590988bc3da3dfb59a9f540ac9b43af13f3fd92d1ddfe3f002",
+    "kind": "derived_statistics"
+  },
+  {
+    "local": "protocol/config.json",
+    "original": "configs/compact-exam-settings-v1.json",
+    "sha256": "c87f6077dcf773df684d6bd287ec7ecf1e66af4a8ddd0b370affe6f1e559c479",
+    "kind": "frozen_design"
+  },
+  {
+    "local": "protocol/collection-manifest.json",
+    "original": "results/full-exam-compact-v1/manifest.json",
+    "sha256": "5c86fae6df5edec85db2bc450003d9ff8cab5c3446900f3f54f33f9e865f2a86",
+    "kind": "frozen_design"
+  },
+  {
+    "local": "protocol/code-track.md",
+    "original": "prompts/code.md",
+    "sha256": "2ae8c4143c4a185c551ea86acfdbc11f583103eed84a40ada09400e93a3cdcda",
+    "kind": "frozen_design"
+  },
+  {
+    "local": "protocol/evaluation.md",
+    "original": "docs/evaluation.md",
+    "sha256": "f57c7e9daa1f9344e4f2fb702c4b09c1c2da4ec8feebbc74bf976fac57e70f68",
+    "kind": "frozen_rubric"
+  },
+  {
+    "local": "protocol/compact-plan.md",
+    "original": "docs/compact-exam-study.md",
+    "sha256": "d09761d0c49fc82774817fa09583e21f8aed895f9f3a4230e043815d652289b8",
+    "kind": "precollection_plan"
+  },
+  {
+    "local": "protocol/review-protocol.json",
+    "original": "results/full-exam-compact-v1/review-20261126/review-protocol.json",
+    "sha256": "1e4838d0ad6a2911265d76dc0ff7dfa66bb7c43d2cb6fa4babdd4d7ce560b92d",
+    "kind": "original_review_record"
+  },
+  {
+    "local": "protocol/double-check.json",
+    "original": "results/full-exam-compact-v1/review-20261126/double-check/report.json",
+    "sha256": "8408a4b4d60e0a176ada2b9c114f3b71eddb92b5d0540a4cf8f4e99092a8b368",
+    "kind": "AI_computational_audit"
+  },
+  {
+    "local": "protocol/human-acceptance.json",
+    "original": "docs/results/compact-exam-v1/human-review-attestation.json",
+    "sha256": "49bfa0dcf1f94e79e9e1cc2898d5bfc2277a67dd9abb87b5a33f9e18b7a305ce",
+    "kind": "user_reported_subsequent_acceptance"
+  },
+  {
+    "local": "protocol/environment.json",
+    "original": "docs/results/compact-exam-v1/environment.json",
+    "sha256": "29f1ff4610363e74245e6e5a5eda1903969b3897d3f3dd6c19577d286f89ca15",
+    "kind": "retained_environment_export"
+  },
+  {
+    "local": "tasks/g2024-e1-v3-q2.json",
+    "original": "data/structured/tasks/g2024-e1-v3-q2.json",
+    "sha256": "c49bc7959532eaad33b36f140d184e975bf8497f11b6a964d85240374a502859",
+    "kind": "structured_instance"
+  },
+  {
+    "local": "references/g2024-e1-v3-q2.json",
+    "original": "results/full-exam-compact-v1/review-20261126/references/g2024-e1-v3-q2.json",
+    "sha256": "5309183d958037f02537841aaf5eb175f1008bc1e6a334261b4ed9f309e26514",
+    "kind": "post_hoc_AI_reference"
+  },
+  {
+    "local": "tasks/g2024-e1-v1-q3.json",
+    "original": "data/structured/tasks/g2024-e1-v1-q3.json",
+    "sha256": "7d40fe932c4dca5bfbc65c82ae10c1bd57af3f7bc58fe9c5c7526a5a47c4a2e1",
+    "kind": "structured_instance"
+  },
+  {
+    "local": "references/g2024-e1-v1-q3.json",
+    "original": "results/full-exam-compact-v1/review-20261126/references/g2024-e1-v1-q3.json",
+    "sha256": "c5f55fe79c1d5110837cb20f67af427ba4b7a77d133727683bd065bb60080428",
+    "kind": "post_hoc_AI_reference"
+  },
+  {
+    "local": "tasks/g2024-e2-v4-q2.json",
+    "original": "data/structured/tasks/g2024-e2-v4-q2.json",
+    "sha256": "2b62f09427f3639f77bfbcf4e7966d2322bd0ce1a3fad506b9bc9490277bf109",
+    "kind": "structured_instance"
+  },
+  {
+    "local": "references/g2024-e2-v4-q2.json",
+    "original": "results/full-exam-compact-v1/review-20261126/references/g2024-e2-v4-q2.json",
+    "sha256": "ebd578c32965133546be765fe53b88bc6d1f7f52838f90223cb11d3e4f6f8818",
+    "kind": "post_hoc_AI_reference"
+  },
+  {
+    "local": "tasks/g2024-e2-v3-q1.json",
+    "original": "data/structured/tasks/g2024-e2-v3-q1.json",
+    "sha256": "ffcd475c84e9556c8f5a273ef80cfc9252315f0394173ce91bf9883def310995",
+    "kind": "structured_instance"
+  },
+  {
+    "local": "references/g2024-e2-v3-q1.json",
+    "original": "results/full-exam-compact-v1/review-20261126/references/g2024-e2-v3-q1.json",
+    "sha256": "4917a172a967477e10267c92e2c09b0fced2fcd3f4573c01e4253104054b6c7e",
+    "kind": "post_hoc_AI_reference"
+  },
+  {
+    "local": "responses/qwen_base/g2024-e1-v3-q2/response.txt",
+    "original": "results/full-exam-compact-v1/conditions/qwen_base/runs/g2024-e1-v3-q2.thinking.no_code.r1/response.txt",
+    "sha256": "889d370475a36e1317ccb4a858a05046860e0af454977b30fcd9beeab9609667",
+    "kind": "retained_response_or_request"
+  },
+  {
+    "local": "responses/qwen_base/g2024-e1-v3-q2/rendered_request.json",
+    "original": "results/full-exam-compact-v1/conditions/qwen_base/runs/g2024-e1-v3-q2.thinking.no_code.r1/rendered_request.json",
+    "sha256": "267589d440bf4d8386b156d0c7d749fd8c0044dd89a5742110458bef75a6770a",
+    "kind": "retained_response_or_request"
+  },
+  {
+    "local": "responses/qwen_base/g2024-e1-v3-q2/request.json",
+    "original": "results/full-exam-compact-v1/conditions/qwen_base/runs/g2024-e1-v3-q2.thinking.no_code.r1/request.json",
+    "sha256": "156e57a11e04bcf7d914620bafb09fd797b853f27ff1bcd5eadab91840a4a303",
+    "kind": "retained_response_or_request"
+  },
+  {
+    "local": "responses/qwen_base/g2024-e1-v3-q2/metadata.json",
+    "original": "results/full-exam-compact-v1/conditions/qwen_base/runs/g2024-e1-v3-q2.thinking.no_code.r1/metadata.json",
+    "sha256": "9b336df12669d7375b33fe6c372c9fbb984ab0b59a67613fa68dd519f8000864",
+    "kind": "retained_response_or_request"
+  },
+  {
+    "local": "decisions/qwen_base-g2024-e1-v3-q2.json",
+    "original": "results/full-exam-compact-v1/review-20261126/decisions/21d862f0ef7aa6dc2dae.json",
+    "sha256": "640b32549ed9a8d3c8ed7a5c602a71d784e51100d84daf9eb54c13785f87e018",
+    "kind": "initial_AI_judgment"
+  },
+  {
+    "local": "responses/qwen_check/g2024-e1-v3-q2/response.txt",
+    "original": "results/full-exam-compact-v1/conditions/qwen_check/runs/g2024-e1-v3-q2.thinking.no_code.r1/response.txt",
+    "sha256": "d36883c2bc4e7b5a5fd05025b4301efd118f584140101456785409cf91057ab3",
+    "kind": "retained_response_or_request"
+  },
+  {
+    "local": "responses/qwen_check/g2024-e1-v3-q2/rendered_request.json",
+    "original": "results/full-exam-compact-v1/conditions/qwen_check/runs/g2024-e1-v3-q2.thinking.no_code.r1/rendered_request.json",
+    "sha256": "33a5acb968a233e5849670dc9cb6ee793b52f76c5a27349a6861f4d0ea023a4b",
+    "kind": "retained_response_or_request"
+  },
+  {
+    "local": "responses/qwen_check/g2024-e1-v3-q2/request.json",
+    "original": "results/full-exam-compact-v1/conditions/qwen_check/runs/g2024-e1-v3-q2.thinking.no_code.r1/request.json",
+    "sha256": "c85134f677b80f4e6248272b2608940f3a6e2a3ab3bdc33d93e8ab52b4134cd3",
+    "kind": "retained_response_or_request"
+  },
+  {
+    "local": "responses/qwen_check/g2024-e1-v3-q2/metadata.json",
+    "original": "results/full-exam-compact-v1/conditions/qwen_check/runs/g2024-e1-v3-q2.thinking.no_code.r1/metadata.json",
+    "sha256": "13a66439443db3298f22f62d042a1fe2a7f01433ad3e8d1a90b164048f9a35c1",
+    "kind": "retained_response_or_request"
+  },
+  {
+    "local": "decisions/qwen_check-g2024-e1-v3-q2.json",
+    "original": "results/full-exam-compact-v1/review-20261126/decisions/8864428e28e9df77affb.json",
+    "sha256": "e33cf2f1d6e6e4938e147780c80d5f07a8be49006d58d12a696fe0bb30e0e0bc",
+    "kind": "initial_AI_judgment"
+  },
+  {
+    "local": "responses/qwen_base/g2024-e1-v1-q3/response.txt",
+    "original": "results/full-exam-compact-v1/conditions/qwen_base/runs/g2024-e1-v1-q3.thinking.no_code.r1/response.txt",
+    "sha256": "3e681cbe279e25b3ad33aee66eff836dba89a442fc99049e2d50b222d216a544",
+    "kind": "retained_response_or_request"
+  },
+  {
+    "local": "responses/qwen_base/g2024-e1-v1-q3/rendered_request.json",
+    "original": "results/full-exam-compact-v1/conditions/qwen_base/runs/g2024-e1-v1-q3.thinking.no_code.r1/rendered_request.json",
+    "sha256": "c2b19c73236543eb90fb16708cbb9a8698dc2ba59f4f1da22c4e2a4d071fa90c",
+    "kind": "retained_response_or_request"
+  },
+  {
+    "local": "responses/qwen_base/g2024-e1-v1-q3/request.json",
+    "original": "results/full-exam-compact-v1/conditions/qwen_base/runs/g2024-e1-v1-q3.thinking.no_code.r1/request.json",
+    "sha256": "10aea0e863602231ccf889af5daaa27e81f923fcbde9e4349c5df892ade6f0a2",
+    "kind": "retained_response_or_request"
+  },
+  {
+    "local": "responses/qwen_base/g2024-e1-v1-q3/metadata.json",
+    "original": "results/full-exam-compact-v1/conditions/qwen_base/runs/g2024-e1-v1-q3.thinking.no_code.r1/metadata.json",
+    "sha256": "ad0880606583f46dd0421f213bfc531eaaf47918d9eda252658377f686d3013d",
+    "kind": "retained_response_or_request"
+  },
+  {
+    "local": "decisions/qwen_base-g2024-e1-v1-q3.json",
+    "original": "results/full-exam-compact-v1/review-20261126/decisions/1885a92b098a7491d682.json",
+    "sha256": "064f504848b0f087efce22ee4672cd1a8983dab74a29d783a7c558b048e515e8",
+    "kind": "initial_AI_judgment"
+  },
+  {
+    "local": "responses/qwen_check/g2024-e1-v1-q3/response.txt",
+    "original": "results/full-exam-compact-v1/conditions/qwen_check/runs/g2024-e1-v1-q3.thinking.no_code.r1/response.txt",
+    "sha256": "0ccefdf250848a9cec187ad250f5b46e4e2624e4a3bd01f91d0a11f8be683aa2",
+    "kind": "retained_response_or_request"
+  },
+  {
+    "local": "responses/qwen_check/g2024-e1-v1-q3/rendered_request.json",
+    "original": "results/full-exam-compact-v1/conditions/qwen_check/runs/g2024-e1-v1-q3.thinking.no_code.r1/rendered_request.json",
+    "sha256": "5efa65065cb4e80672a14fe6280cfc3939dbe396e04aa0555736cb1f7680d73a",
+    "kind": "retained_response_or_request"
+  },
+  {
+    "local": "responses/qwen_check/g2024-e1-v1-q3/request.json",
+    "original": "results/full-exam-compact-v1/conditions/qwen_check/runs/g2024-e1-v1-q3.thinking.no_code.r1/request.json",
+    "sha256": "79e31d1a7922f2eee2b688c9a5363a3ba82682a4bd3514fdadd4893ee6cd5b87",
+    "kind": "retained_response_or_request"
+  },
+  {
+    "local": "responses/qwen_check/g2024-e1-v1-q3/metadata.json",
+    "original": "results/full-exam-compact-v1/conditions/qwen_check/runs/g2024-e1-v1-q3.thinking.no_code.r1/metadata.json",
+    "sha256": "08d5809e9850b31d3e0fde9df524b9aec646098141326d07df0e3a77d790ef29",
+    "kind": "retained_response_or_request"
+  },
+  {
+    "local": "decisions/qwen_check-g2024-e1-v1-q3.json",
+    "original": "results/full-exam-compact-v1/review-20261126/decisions/6b602a9347a4cf1b5a02.json",
+    "sha256": "c0c956c38d298911a8778fef916517f4d0896304d160ffacbefce2cfb3348d67",
+    "kind": "initial_AI_judgment"
+  },
+  {
+    "local": "responses/sol_medium/g2024-e2-v4-q2/response.txt",
+    "original": "results/full-exam-compact-v1/conditions/sol_medium/runs/g2024-e2-v4-q2.sol.code.r1/response.txt",
+    "sha256": "47585446c52f594a3da8064ce4995fd5f60a65b7aa4938b1526bdee657558478",
+    "kind": "retained_response_or_request"
+  },
+  {
+    "local": "responses/sol_medium/g2024-e2-v4-q2/rendered_request.json",
+    "original": "results/full-exam-compact-v1/conditions/sol_medium/runs/g2024-e2-v4-q2.sol.code.r1/rendered_request.json",
+    "sha256": "6abc6b8ee6d0d378653741e011cda3ef7122df16b54bec71388ed65373285ee3",
+    "kind": "retained_response_or_request"
+  },
+  {
+    "local": "responses/sol_medium/g2024-e2-v4-q2/request.json",
+    "original": "results/full-exam-compact-v1/conditions/sol_medium/runs/g2024-e2-v4-q2.sol.code.r1/request.json",
+    "sha256": "dc85bb1776ce201b6a3fdd16de1e52e4f3695b9f4b876cd34ebb54aaf638efe1",
+    "kind": "retained_response_or_request"
+  },
+  {
+    "local": "responses/sol_medium/g2024-e2-v4-q2/metadata.json",
+    "original": "results/full-exam-compact-v1/conditions/sol_medium/runs/g2024-e2-v4-q2.sol.code.r1/metadata.json",
+    "sha256": "5a24cf2cf711c02318d0e4fb5d290d48983bd80f20954f6eee67f6d5225491d8",
+    "kind": "retained_response_or_request"
+  },
+  {
+    "local": "decisions/sol_medium-g2024-e2-v4-q2.json",
+    "original": "results/full-exam-compact-v1/review-20261126/decisions/fd900550bc90b0bc3408.json",
+    "sha256": "e51ae0d84ee01e74c13a13128c617650664c04362966d2c9342c7698a2d644eb",
+    "kind": "initial_AI_judgment"
+  },
+  {
+    "local": "responses/sol_medium/g2024-e2-v4-q2/execution/stdout.txt",
+    "original": "results/full-exam-compact-v1/conditions/sol_medium/runs/g2024-e2-v4-q2.sol.code.r1/execution/stdout.txt",
+    "sha256": "2b0115127ea2e36c19284445e0892a6e92add11b15b8053ab04a52711be91ab7",
+    "kind": "retained_execution"
+  },
+  {
+    "local": "responses/sol_medium/g2024-e2-v4-q2/execution/result.json",
+    "original": "results/full-exam-compact-v1/conditions/sol_medium/runs/g2024-e2-v4-q2.sol.code.r1/execution/result.json",
+    "sha256": "cde6fe0a4f773c8f768fba9d025c087d245f998c9527641a572c46bc39790553",
+    "kind": "retained_execution"
+  },
+  {
+    "local": null,
+    "original": "results/full-exam-compact-v1/conditions/qwen_direct/runs/g2024-e1-v4-q3.thinking.code.r1/extraction-error.json",
+    "sha256": "56ed85b219057ed88941bab4728e6343f83ad0ef3821946cd8b3b5823bab47c3",
+    "kind": "extraction_error_count_source"
+  },
+  {
+    "local": null,
+    "original": "results/full-exam-compact-v1/conditions/qwen_base/runs/g2024-e2-v3-q2.thinking.code.r1/extraction-error.json",
+    "sha256": "2595c48d6654244c64495fdde9b7e933db97e23d597388886da55b30467e020c",
+    "kind": "extraction_error_count_source"
+  },
+  {
+    "local": null,
+    "original": "results/full-exam-compact-v1/conditions/qwen_base/runs/g2025-e1-v2-q2.thinking.code.r1/extraction-error.json",
+    "sha256": "82957b0a8aad02c0bc0e5d0d411e45050c5931860025d29c3528a79679701bcb",
+    "kind": "extraction_error_count_source"
+  },
+  {
+    "local": null,
+    "original": "results/full-exam-compact-v1/conditions/qwen_base/runs/g2025-e1-v2-q1.thinking.code.r1/extraction-error.json",
+    "sha256": "719c1fb968ba68f65937f7212fe1be4260590272465bbbe545ca07cbf5c58901",
+    "kind": "extraction_error_count_source"
+  },
+  {
+    "local": null,
+    "original": "results/full-exam-compact-v1/conditions/qwen_base/runs/g2025-e2-v1-q3.thinking.code.r1/extraction-error.json",
+    "sha256": "ea70e14dff588bb3b8e3be9546d9cfc51c16556dbbc778806812229c52495f25",
+    "kind": "extraction_error_count_source"
+  },
+  {
+    "local": null,
+    "original": "results/full-exam-compact-v1/conditions/qwen_base/runs/g2024-e1-v2-q2.thinking.code.r1/extraction-error.json",
+    "sha256": "db67fefb99f2dcf4902bfe3ae8ee21d01f4cf879c49507fa78456ecdc174d160",
+    "kind": "extraction_error_count_source"
+  },
+  {
+    "local": null,
+    "original": "results/full-exam-compact-v1/conditions/qwen_base/runs/g2025-e1-v4-q1.thinking.code.r1/extraction-error.json",
+    "sha256": "fb56bc6c931892d07134dd62b348997736d1892f456bd19a3e9b70fe89a8b8fd",
+    "kind": "extraction_error_count_source"
+  },
+  {
+    "local": null,
+    "original": "results/full-exam-compact-v1/conditions/qwen_base/runs/g2024-e1-v1-q3.thinking.code.r1/extraction-error.json",
+    "sha256": "33b7ccaf848378186bb8b77de5499b2730698f8b5469954049c44ba655cc9030",
+    "kind": "extraction_error_count_source"
+  },
+  {
+    "local": null,
+    "original": "results/full-exam-compact-v1/conditions/qwen_base/runs/g2024-e1-v2-q3.thinking.code.r1/extraction-error.json",
+    "sha256": "9d3f30b8c6250941c68772e2e8398e668945dc106a36443afca6521cfea34f30",
+    "kind": "extraction_error_count_source"
+  },
+  {
+    "local": null,
+    "original": "results/full-exam-compact-v1/conditions/qwen_base/runs/g2025-e1-v1-q2.thinking.code.r1/extraction-error.json",
+    "sha256": "da9e5c6f43235e3a0b76f403bd8ce11698704e6da65329b55eed5bc94742dc6d",
+    "kind": "extraction_error_count_source"
+  },
+  {
+    "local": null,
+    "original": "results/full-exam-compact-v1/conditions/qwen_base/runs/g2024-e2-v4-q3.thinking.code.r1/extraction-error.json",
+    "sha256": "b1be7a2f3a50545543857a150787c782c61d17a19ed5b2807481688c8a454381",
+    "kind": "extraction_error_count_source"
+  },
+  {
+    "local": null,
+    "original": "results/full-exam-compact-v1/conditions/qwen_base/runs/g2024-e2-v2-q2.thinking.code.r1/extraction-error.json",
+    "sha256": "f95aba3f9ad718091f93f9d9f2d991fa245b42c89e0ad63f80db07fc9485962f",
+    "kind": "extraction_error_count_source"
+  },
+  {
+    "local": null,
+    "original": "results/full-exam-compact-v1/conditions/qwen_base/runs/g2025-e1-v4-q3.thinking.code.r1/extraction-error.json",
+    "sha256": "fa8088d874b909ba49343e379a46b0c5e4a30859ae690ff6d7b02757b617efae",
+    "kind": "extraction_error_count_source"
+  },
+  {
+    "local": null,
+    "original": "results/full-exam-compact-v1/conditions/qwen_base/runs/g2024-e2-v3-q3.thinking.code.r1/extraction-error.json",
+    "sha256": "fef9ea86b9e024542e887aa62f5814f1c8c7c1821efca6b6b0924b094a3c3911",
+    "kind": "extraction_error_count_source"
+  },
+  {
+    "local": null,
+    "original": "results/full-exam-compact-v1/conditions/qwen_base/runs/g2024-e1-v3-q1.thinking.code.r1/extraction-error.json",
+    "sha256": "f67ffe97d428e62c0c726441cfdfecdb5c8fd0ce7922abb4b24d7ace112686c5",
+    "kind": "extraction_error_count_source"
+  },
+  {
+    "local": null,
+    "original": "results/full-exam-compact-v1/conditions/qwen_base/runs/g2024-e2-v2-q3.thinking.code.r1/extraction-error.json",
+    "sha256": "457a3a9ae9046be2f127456202ff1fa7bf83b1757fc30230945829fcf2c6b8e1",
+    "kind": "extraction_error_count_source"
+  },
+  {
+    "local": null,
+    "original": "results/full-exam-compact-v1/conditions/qwen_base/runs/g2024-e2-v1-q2.thinking.code.r1/extraction-error.json",
+    "sha256": "caa0bffc4d69ca01efa7f1ebd620ccb41bb272af08849483a3e60c0b25c226ef",
+    "kind": "extraction_error_count_source"
+  },
+  {
+    "local": null,
+    "original": "results/full-exam-compact-v1/conditions/qwen_base/runs/g2025-e2-v1-q1.thinking.code.r1/extraction-error.json",
+    "sha256": "15e3afe1104edc23c5390e2b1a4021cc7b415b55560a6254c2a465f488bbf25f",
+    "kind": "extraction_error_count_source"
+  },
+  {
+    "local": null,
+    "original": "results/full-exam-compact-v1/conditions/qwen_base/runs/g2025-e1-v1-q3.thinking.code.r1/extraction-error.json",
+    "sha256": "18d63fdf6eb5471f73972922e5146f55638ae28719bd30c18e213c76fa3d8d40",
+    "kind": "extraction_error_count_source"
+  },
+  {
+    "local": null,
+    "original": "results/full-exam-compact-v1/conditions/qwen_base/runs/g2025-e2-v1-q2.thinking.code.r1/extraction-error.json",
+    "sha256": "5e937446502f434a4207fa6d6619db597500ac732c070d000b3b847e844dfdaf",
+    "kind": "extraction_error_count_source"
+  },
+  {
+    "local": null,
+    "original": "results/full-exam-compact-v1/conditions/qwen_base/runs/g2025-e2-v2-q2.thinking.code.r1/extraction-error.json",
+    "sha256": "ba38909cb8e58c3f2df97d0ee113b14c8e7aa7940f39206e9d6c82a368fe45c1",
+    "kind": "extraction_error_count_source"
+  },
+  {
+    "local": null,
+    "original": "results/full-exam-compact-v1/conditions/qwen_base/runs/g2024-e2-v1-q3.thinking.code.r1/extraction-error.json",
+    "sha256": "6a1cbffa62338c89c38c9ceb1a5c6b0fc282c567880fbc2111630c9aedb97e71",
+    "kind": "extraction_error_count_source"
+  },
+  {
+    "local": null,
+    "original": "results/full-exam-compact-v1/conditions/qwen_base/runs/g2025-e2-v4-q3.thinking.code.r1/extraction-error.json",
+    "sha256": "c85db540bea19d7db527b8c960f9944f5646f28b1d95fe7882ae929651e5bd0a",
+    "kind": "extraction_error_count_source"
+  },
+  {
+    "local": null,
+    "original": "results/full-exam-compact-v1/conditions/qwen_check/runs/g2025-e1-v3-q2.thinking.code.r1/extraction-error.json",
+    "sha256": "041d9e4ea4f1afba087b761228e206c0a383b99a6a0c9c08235647568c11c297",
+    "kind": "extraction_error_count_source"
+  },
+  {
+    "local": null,
+    "original": "results/full-exam-compact-v1/conditions/qwen_check/runs/g2025-e1-v2-q1.thinking.code.r1/extraction-error.json",
+    "sha256": "3157c35b84d4642aaaa0d0c41f78af1cf683cd5de0749cc22a7f830e0eddd2bc",
+    "kind": "extraction_error_count_source"
+  },
+  {
+    "local": null,
+    "original": "results/full-exam-compact-v1/conditions/qwen_check/runs/g2025-e2-v4-q1.thinking.code.r1/extraction-error.json",
+    "sha256": "8b6176965d74e45695dc977f6caa41c209729f38536bc035b8a38c22005c5eb2",
+    "kind": "extraction_error_count_source"
+  },
+  {
+    "local": null,
+    "original": "results/full-exam-compact-v1/conditions/qwen_check/runs/g2025-e2-v3-q2.thinking.code.r1/extraction-error.json",
+    "sha256": "839a0e0226ed0378f60f2370ce97d7b2e6d952889a2fb5b662cd6af9ef7f4f74",
+    "kind": "extraction_error_count_source"
+  },
+  {
+    "local": null,
+    "original": "results/full-exam-compact-v1/conditions/qwen_check/runs/g2024-e2-v4-q3.thinking.code.r1/extraction-error.json",
+    "sha256": "41f2f72aee861735abc2420f5cd2973f767a52a60e567a6516e132b6eaa3fa03",
+    "kind": "extraction_error_count_source"
+  },
+  {
+    "local": null,
+    "original": "results/full-exam-compact-v1/conditions/qwen_check/runs/g2024-e1-v3-q1.thinking.code.r1/extraction-error.json",
+    "sha256": "3d26b4c2c1485fe2af4f6aac429d31d10671290713c60418f991648800bddf12",
+    "kind": "extraction_error_count_source"
+  },
+  {
+    "local": null,
+    "original": "results/full-exam-compact-v1/conditions/qwen_check/runs/g2025-e2-v1-q1.thinking.code.r1/extraction-error.json",
+    "sha256": "298430575c992d6ca8712099c1765e26ecc0f5eb38325256ae23938771fb5a67",
+    "kind": "extraction_error_count_source"
+  },
+  {
+    "local": null,
+    "original": "results/full-exam-compact-v1/conditions/qwen_check/runs/g2025-e2-v2-q2.thinking.code.r1/extraction-error.json",
+    "sha256": "e2febb99a5707102d162c76ac18f5523e71efb4b81f7a75e9bc8cd1e8142fc03",
+    "kind": "extraction_error_count_source"
+  },
+  {
+    "local": null,
+    "original": "results/full-exam-compact-v1/conditions/qwen_check/runs/g2024-e2-v1-q3.thinking.code.r1/extraction-error.json",
+    "sha256": "2bd56bbbf65efd6394922ed7d9c927dba0314159d8ba9381e0672605863042d2",
+    "kind": "extraction_error_count_source"
+  },
+  {
+    "local": "collection/missing-final-metadata.json",
+    "original": "results/full-exam-compact-v1/conditions/qwen_base/runs/g2025-e2-v2-q3.thinking.no_code.r1/metadata.json",
+    "sha256": "53caca067ec6234771e7c419353f5a1c72b0caffba988f7254d15ceae5037122",
+    "kind": "retained_failed_unit"
+  },
+  {
+    "local": null,
+    "original": "results/full-exam-compact-v1/conditions/qwen_base/runs/g2025-e2-v2-q3.thinking.no_code.r1/attempts/01/response.json",
+    "sha256": "ee0aca8e5d37f2761c668f7c67a6262200e23c4212bc0cc0a12ab349c7e8b6f4",
+    "kind": "provider_completion_summary_source"
+  }
+]

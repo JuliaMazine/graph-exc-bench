@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "experiment_id": "full-exam-compact-v1",
+  "recorded_at_utc": "2026-11-27T08:49:02.526302+00:00",
+  "record_type": "user_reported_human_review",
+  "reported_by": "repository user in conversation",
+  "user_statement": "All answers and grading were reviewed by an independent reviewer; everything was OK.",
+  "reviewer_type": "human",
+  "independent_reviewer_reported": true,
+  "reported_scope": {
+    "all_collected_answers": true,
+    "all_grading_decisions": true,
+    "collected_answers_in_release": 563,
+    "scheduled_grading_decisions_in_release": 564
+  },
+  "reported_outcome": "No issues reported; existing grades accepted.",
+  "grade_changes_requested": 0,
+  "evidence_basis": "User confirmation of completed independent human review of all answers and grading.",
+  "original_grader": "Codex (AI), unblinded",
+  "initial_AI_analysis_preserved": true,
+  "independent_pre_adjudication_ratings_available": false,
+  "inter_rater_agreement": null,
+  "interpretation_resolution": "No specific course-rule determination supplied for the two conditional coloring tasks; existing flags and sensitivity remain.",
+  "source_translation_validation": "Not separately asserted by the supplied confirmation."
+}

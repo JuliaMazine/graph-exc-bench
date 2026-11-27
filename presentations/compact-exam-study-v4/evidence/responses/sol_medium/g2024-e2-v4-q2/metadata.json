@@ -1,0 +1,75 @@
+{
+  "schema_version": 3,
+  "experiment_id": "full-exam-compact-v1-sol_medium",
+  "run_id": "g2024-e2-v4-q2.sol.code.r1",
+  "task_id": "g2024-e2-v4-q2",
+  "track": "code",
+  "repetition": 1,
+  "scheduled_order": 272,
+  "collection_status": "collected",
+  "attempt_ids": [
+    "01"
+  ],
+  "started_at_utc": "2026-11-25T16:26:11.136072+00:00",
+  "ended_at_utc": "2026-11-25T16:27:21.033125+00:00",
+  "repo_commit": "9233d737c7c0b7075518f47fbf979c0632695373",
+  "config_sha256": "5a03a12e13ed423511e8c3c98c27f75f7cdf3120ba5f3e5fcf16958b9da9c950",
+  "rendered_request_sha256": "bb500816f329308efd4c90a99082de7863b6894bc59088eba63a0d3ed2b5d57a",
+  "actual_request_sha256": "dc85bb1776ce201b6a3fdd16de1e52e4f3695b9f4b876cd34ebb54aaf638efe1",
+  "attachments": [],
+  "provider": "codex_cli",
+  "model_requested": "gpt-6.1-sol",
+  "model_actual": null,
+  "settings_requested": {
+    "id": "sol",
+    "provider": "codex_cli",
+    "model_snapshot": "gpt-6.1-sol",
+    "reasoning_setting": "medium",
+    "seed_support": false
+  },
+  "settings_actual": {},
+  "tools_allowed": [],
+  "tool_calls_observed": [],
+  "finish_reason": "completed",
+  "input_tokens": 4993,
+  "output_tokens": 2999,
+  "reasoning_tokens": null,
+  "latency_seconds": 69.8968878639862,
+  "cost_amount": null,
+  "cost_currency": null,
+  "execution_status": "not_run",
+  "environment": {},
+  "protocol_deviations": [
+    "Codex CLI may add runtime context and change instruction roles; not a direct API request.",
+    "Codex CLI output-token limit is not enforced; compute budgets differ between providers.",
+    "Requested tool features disabled; absence of tool calls does not prove an empty tool catalog."
+  ],
+  "input_mode": "structured",
+  "target_locator": {
+    "page": 2,
+    "group": 4,
+    "question": 2
+  },
+  "structured_input": {
+    "record_path": "data/structured/tasks/g2024-e2-v4-q2.json",
+    "record_sha256": "2b62f09427f3639f77bfbcf4e7966d2322bd0ce1a3fad506b9bc9490277bf109",
+    "manifest_sha256": "58f314ef40a7e1136ae2432ae46a978e61dd2dc851521a84f3388132380a8774",
+    "source_pdf_sha256": "19efb2c3601fc2bbd8135abd8d067f3c633ed17ae8b7d9935c714e536baa5727",
+    "review_status": "ai_source_checked",
+    "independent_review_status": "pending"
+  },
+  "token_usage": {
+    "input_tokens": 4993,
+    "cached_input_tokens": 2560,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 2999,
+    "reasoning_output_tokens": 1034
+  },
+  "runtime_diagnostics": [
+    {
+      "id": "item_0",
+      "type": "error",
+      "message": "Code Mode is unavailable because code-mode host is disabled. Code mode will fail closed; enable `features.code_mode_host` and install `codex-code-mode-host`."
+    }
+  ]
+}

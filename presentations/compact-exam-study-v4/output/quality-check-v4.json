@@ -1,0 +1,12 @@
+{
+  "revision": 4,
+  "static_pages": 13,
+  "progressive_pages": 22,
+  "supplement_pages": 14,
+  "main_decks_contain_no_backup_slides": true,
+  "supplement_contains_all_14_backups": true,
+  "all_snapshot_inputs_hash_checked": true,
+  "PPTX_notes_complete": true,
+  "main_final_reveals_pixel_identical_above_footer": 13,
+  "statistics_or_grades_changed": false
+}

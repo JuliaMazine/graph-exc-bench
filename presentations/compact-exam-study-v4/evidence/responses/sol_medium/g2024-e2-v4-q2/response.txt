@@ -1,0 +1,207 @@
+```python
+from collections import deque
+
+VERTICES = [f"r{r}c{c}" for r in range(4) for c in range(5)]
+EDGE_DATA = [
+    ("e1", "r0c0", "r0c1"),
+    ("e4", "r1c0", "r0c0"),
+    ("e5", "r0c0", "r1c1"),
+    ("e6", "r0c1", "r1c0"),
+    ("e7", "r0c3", "r0c4"),
+    ("e8", "r0c4", "r1c4"),
+    ("e11", "r0c3", "r1c4"),
+    ("e12", "r0c4", "r1c3"),
+    ("e15", "r3c1", "r3c0"),
+    ("e16", "r3c0", "r2c0"),
+    ("e17", "r2c0", "r3c1"),
+    ("e18", "r2c1", "r3c0"),
+    ("e20", "r2c4", "r3c4"),
+    ("e21", "r3c4", "r3c3"),
+    ("e23", "r2c3", "r3c4"),
+    ("e24", "r2c4", "r3c3"),
+    ("e25", "r0c2", "r1c1"),
+    ("e26", "r0c2", "r1c3"),
+    ("e27", "r0c1", "r1c2"),
+    ("e28", "r1c2", "r0c3"),
+    ("e29", "r1c1", "r1c2"),
+    ("e30", "r1c2", "r1c3"),
+    ("e31", "r1c1", "r2c1"),
+    ("e32", "r1c3", "r2c3"),
+    ("e33", "r1c0", "r2c1"),
+    ("e34", "r1c1", "r2c0"),
+    ("e35", "r1c3", "r2c4"),
+    ("e36", "r1c4", "r2c3"),
+    ("e37", "r2c1", "r2c2"),
+    ("e38", "r2c2", "r2c3"),
+    ("e39", "r2c1", "r3c2"),
+    ("e40", "r3c2", "r2c3"),
+    ("e41", "r3c1", "r2c2"),
+    ("e42", "r2c2", "r3c3"),
+]
+INITIAL = [
+    ("r0c1", "r1c0"),
+    ("r0c3", "r1c4"),
+    ("r2c0", "r3c1"),
+    ("r2c4", "r3c3"),
+    ("r1c1", "r2c1"),
+    ("r1c3", "r2c3"),
+]
+
+index = {v: i for i, v in enumerate(VERTICES)}
+
+
+def edge(u, v):
+    return tuple(sorted((u, v)))
+
+
+adj = {v: [] for v in VERTICES}
+edge_id = {}
+for name, u, v in EDGE_DATA:
+    adj[u].append(v)
+    adj[v].append(u)
+    edge_id[edge(u, v)] = name
+for v in VERTICES:
+    adj[v].sort()
+
+matching = {edge(u, v) for u, v in INITIAL}
+
+
+def mates_of(M):
+    mate = {}
+    for u, v in M:
+        assert edge(u, v) in edge_id
+        assert u not in mate and v not in mate
+        mate[u], mate[v] = v, u
+    return mate
+
+
+def print_matching(label, M):
+    print(f"{label}: {len(M)} edges")
+    for u, v in sorted(M):
+        print(f"  {edge_id[edge(u, v)]}: {u} -- {v}")
+
+
+def augmenting_path(M):
+    """Exhaustive BFS over simple alternating paths; valid for general graphs."""
+    mate = mates_of(M)
+    for root in VERTICES:
+        if root in mate:
+            continue
+        mask = 1 << index[root]
+        queue = deque([(root, mask, (root,))])
+        seen = {(root, mask)}
+
+        # Each queued path has even length. Its next edge must be unmatched.
+        while queue:
+            u, used, path = queue.popleft()
+            for v in adj[u]:
+                if mate.get(u) == v or used & (1 << index[v]):
+                    continue
+
+                if v not in mate:
+                    return path + (v,)
+
+                # A matched vertex must be followed by its unique matching edge.
+                w = mate[v]
+                if used & (1 << index[w]):
+                    continue
+                new_used = used | (1 << index[v]) | (1 << index[w])
+                state = (w, new_used)
+                if state not in seen:
+                    seen.add(state)
+                    queue.append((w, new_used, path + (v, w)))
+    return None
+
+
+def components_without(S):
+    remaining = set(VERTICES) - S
+    result = []
+    while remaining:
+        start = min(remaining)
+        remaining.remove(start)
+        stack = [start]
+        component = []
+        while stack:
+            u = stack.pop()
+            component.append(u)
+            for v in adj[u]:
+                if v in remaining:
+                    remaining.remove(v)
+                    stack.append(v)
+        result.append(sorted(component))
+    return result
+
+
+def main():
+    global matching
+    mates_of(matching)
+    print_matching("Initial matching", matching)
+
+    # A verifiable upper-bound certificate, not an assumed optimum.
+    S = {"r1c1", "r1c3", "r2c1", "r2c3"}
+    components = components_without(S)
+    odd_count = sum(len(C) % 2 for C in components)
+    deficiency_bound = max(0, odd_count - len(S))
+    upper_bound = (len(VERTICES) - deficiency_bound) // 2
+
+    step = 0
+    while len(matching) < upper_bound:
+        path = augmenting_path(matching)
+        if path is None:
+            break
+
+        path_edges = [edge(u, v) for u, v in zip(path, path[1:])]
+        mate = mates_of(matching)
+        assert path[0] not in mate and path[-1] not in mate
+        assert len(path) == len(set(path))
+        for i, e in enumerate(path_edges):
+            assert (e in matching) == (i % 2 == 1)
+
+        step += 1
+        print(f"\nAugmenting path {step}: " + " -> ".join(path))
+        print("  Remove:", ", ".join(
+            edge_id[e] for e in path_edges if e in matching) or "(none)")
+        print("  Add:", ", ".join(
+            edge_id[e] for e in path_edges if e not in matching))
+
+        old_size = len(matching)
+        matching.symmetric_difference_update(path_edges)
+        mates_of(matching)
+        assert len(matching) == old_size + 1
+        print_matching("Matching after augmentation", matching)
+
+    print("\nOptimality certificate")
+    print("S =", ", ".join(sorted(S)))
+    for i, C in enumerate(components, 1):
+        print(f"  Component {i} (size {len(C)}): " + ", ".join(C))
+    print("Odd components of G-S:", odd_count)
+    print("Necessary unmatched vertices:", deficiency_bound)
+    print("Upper bound on matching size:", upper_bound)
+
+    assert len(matching) == upper_bound
+    print()
+    print_matching("Maximum matching", matching)
+    print("Unmatched vertices:",
+          ", ".join(v for v in VERTICES if v not in mates_of(matching)))
+
+
+if __name__ == "__main__":
+    main()
+```
+
+**Claimed answer:** The maximum matching has **8 edges**. One witness is
+\[
+\{e4,e27,e11,e17,e24,e25,e37,e32\}.
+\]
+It follows from the initial matching by augmenting along
+\[
+r0c0-r1c0-r0c1-r1c2,
+\qquad
+r0c2-r1c1-r2c1-r2c2.
+\]
+
+**Justification:** Delete
+\[
+S=\{r1c1,r1c3,r2c1,r2c3\}.
+\]
+The remaining graph consists of four triangles and four isolated vertices: eight odd components. At most four can have matching edges to \(S\), so every matching leaves at least four vertices unmatched. Thus its size is at most \((20-4)/2=8\), attained above.

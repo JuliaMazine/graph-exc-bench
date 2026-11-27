@@ -1,0 +1,24 @@
+**Answer:**
+
+The minimum-weight spanning tree (MST) constructed using Prim's algorithm starting at vertex **S** has a total weight of **54**. Below are the steps and selected edges:
+
+1. **Start with S**.  
+2. **Add edge e3 (S-B1, 3)**.  
+3. **Add edge e1 (S-T1, 4)**.  
+4. **Add edge e13 (T1-M1, 2)**.  
+5. **Add edge e10 (B1-B2, 4)**.  
+6. **Add edge e7 (M1-M2, 5)**.  
+7. **Add edge e15 (M2-T2, 3)**.  
+8. **Add edge e11 (B2-B3, 6)**.  
+9. **Add edge e23 (B3-M4, 5)**.  
+10. **Add edge e17 (M4-B4, 4)**.  
+11. **Add edge e25 (M4-Z, 4)**.  
+12. **Add edge e5 (T2-T3, 7)**.  
+13. **Add edge e6 (T3-T4, 3)**.  
+14. **Add edge e22 (M3-T4, 4)**.  
+
+**Total Weight Calculation**:  
+3 + 4 + 2 + 4 + 5 + 3 + 6 + 5 + 4 + 4 + 7 + 3 + 4 = **54**.
+
+**Proof of Optimality**:  
+Prim's algorithm guarantees the minimum total weight when applied correctly. All edges are chosen based on the smallest available weight connecting the MST to non-MST vertices, ensuring no cheaper alternative exists. The selected edges form a tree connecting all 14 vertices with no cycles and minimal total weight.
