@@ -2,6 +2,38 @@
 
 The frozen experiment records task IDs, realized run order, dataset/prompt/configuration hashes, repository revision, model snapshots and settings, and environment versions. For the primary structured-text condition, freeze the exact selected canonical task records, their hashes, `data/structured/manifest.json`, renderer, interpretation legend, and prompts. Record `input_mode: structured`, the source PDF checksum/locator as provenance, and an empty attachment list. Retain the exact JSON/text delivered to the provider; a source path in the locator is not a file upload. Record both requested and actually delivered content when provider wrappers differ.
 
+## Completed compact study release
+
+The [compact exam paper](compact-exam-paper.md) reports completed collection, initial
+AI review and analysis for 47 eligible tasks, six conditions and both tracks. The
+[portable results package](results/compact-exam-v1/README.md) contains all 564 derived
+score rows and the aggregate tables; it is intended to be versioned in Git. Complete
+requests, responses, execution and review evidence remain in the local ignored bundle
+`results/full-exam-compact-v1/`. A clone includes aggregate reproduction material,
+not the complete evidence required for mathematical adjudication.
+
+```bash
+python3 scripts/verify_compact_results.py
+```
+
+The standard-library verifier checks package hashes, denominators and score aggregates,
+and reproduces the six paired task-cluster bootstrap intervals from the exported
+response scores (20,000 draws, seed 20261127). It never executes submitted code or
+claims to verify the underlying mathematical judgments. Those judgments remain
+unblinded AI review with independent human verification pending. Two coloring tasks
+have conditional grades; the package also reports a 45-task sensitivity analysis.
+See the [human review handoff](compact-exam-human-review.md) for outstanding decisions
+and the versioned amendment procedure.
+
+The collection manifest records revision `9233d737c7c0b7075518f47fbf979c0632695373`
+and the original frozen file hashes. In particular, the compact protocol and evaluation
+document are preserved unchanged, including their historical preparation-time wording.
+Current implementation and results are described in the paper. Do not reinterpret
+historical source hashes as hashes of later documentation. The configuration's planned
+subquestion outcome is reported as mean task-normalized rubric credit; criteria are
+not standardized subquestions. No monetary cost estimate or human agreement statistic
+was established.
+
 ## Run artifacts
 
 Artifacts for each scheduled unit are stored under `results/<experiment>/<run_id>/`:

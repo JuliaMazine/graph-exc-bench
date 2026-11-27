@@ -1,13 +1,41 @@
 # Graph Exercise Benchmark
 
-This project studies the correctness and explanation quality of agent-generated solutions to graph theory exercises. Solutions are collected before task-specific correctness assessment and evaluated through post-hoc manual review. Two solution conditions are compared:
+This project studies the correctness and explanation quality of agent-generated solutions to graph theory exercises. Solutions are collected before task-specific correctness assessment and evaluated through documented post-hoc assessment. Two solution tracks are compared:
 
 - **Code:** executable Python solutions with mathematical justification.
 - **No code:** mathematical solutions with explicit constructions and proofs.
 
 The dataset comprises 48 exercises from four Russian exam papers (2024–2025). The revised methodology uses [structured text inputs](data/structured/README.md): Russian statements with explicit graph edges, weights, matrices, tables, and board cells. Sol and Qwen receive the same instance data without PDF/image attachments, so vision is not required. The study measures problem solving over the supplied representations.
 
-There are 47 AI-source-checked inputs and one unresolved floor-plan candidate excluded from collection; independent review is pending. Earlier PDF and verified-text pilot results remain separate from this condition. This branch also includes the next structured-input Qwen calibration runner; earlier pilot artifacts remain in the separate pilot checkout. See [calibration setup](docs/calibration.md).
+## Completed compact exam study
+
+**Collection, initial AI assessment, mathematical double-checks and analysis are complete;
+independent human review is pending.** The study evaluated all 47 eligible exam tasks
+in six settings and both tracks: **564 scheduled responses**, 563 collected, all 564
+assessed. One unresolved floor-plan task was excluded before collection.
+
+Read the [paper-style report](docs/compact-exam-paper.md) for methods, findings,
+uncertainty, examples and limitations. The [results package](docs/results/compact-exam-v1/README.md)
+contains versionable CSV/JSON statistics and a [human review handoff](docs/compact-exam-human-review.md).
+
+| Setting | Strict successes / scheduled | Strict success |
+| --- | ---: | ---: |
+| Qwen plain, thinking on | 6/94 | 6.4% |
+| Qwen checklist, thinking on | 14/94 | 14.9% |
+| Qwen plain, thinking off | 2/94 | 2.1% |
+| SOL plain, high reasoning | 94/94 | 100.0% |
+| SOL plain, medium reasoning | 91/94 | 96.8% |
+| SOL checklist, high reasoning | 93/94 | 98.9% |
+
+Strict success requires a complete correct solution, supporting mathematics, compliance
+and verified output for code. These are **unblinded AI judgments**, with two greedy
+coloring tasks graded conditionally on an interpretation that needs human confirmation.
+The report also shows results with those two tasks omitted: the condition ordering is
+unchanged. Different providers and compute budgets prevent an equal-compute claim.
+
+The [compact protocol](docs/compact-exam-study.md) is preserved verbatim as the frozen
+precollection plan, including its historical future tense. The larger design was not
+collected. Earlier calibration and six-task pilot results remain separate.
 
 ## Structure
 
@@ -19,9 +47,9 @@ There are 47 AI-source-checked inputs and one unresolved floor-plan candidate ex
 | `data/structured/` | Machine-readable instances, text exports, schema, and review provenance |
 | `prompts/` | Shared system prompt and condition-specific instructions |
 | `configs/` | Experiment configuration template |
-| `docs/` | Dataset specification, protocol, evaluation, and analysis |
+| `docs/` | Paper, completed study statistics, review handoff, dataset and methods |
 | `templates/` | Run metadata, score sheet, post-hoc assessment, reference, and report templates |
-| `scripts/` | Extraction, validation, and prompt rendering |
+| `scripts/` | Extraction, collection, validation, prompt rendering and results verification |
 | `tests/` | Source integrity and prompt preparation checks |
 | `results/` | Local experiment artifacts; ignored by Git |
 
@@ -30,6 +58,7 @@ There are 47 AI-source-checked inputs and one unresolved floor-plan candidate ex
 Requires Python 3.10+; PDF extraction additionally requires Poppler.
 
 ```bash
+python3 scripts/verify_compact_results.py
 python3 scripts/validate.py
 python3 scripts/structured_tasks.py validate
 python3 -m unittest discover -s tests -v
@@ -53,6 +82,9 @@ The study examines both task performance and the extent to which explanations su
 
 ## Methodology
 
+- [Completed study paper](docs/compact-exam-paper.md)
+- [Statistics and provenance](docs/results/compact-exam-v1/README.md)
+- [Human review handoff](docs/compact-exam-human-review.md)
 - [Dataset and task review](docs/dataset.md)
 - [Experimental protocol](docs/protocol.md)
 - [Evaluation rubric](docs/evaluation.md)
@@ -60,4 +92,4 @@ The study examines both task performance and the extent to which explanations su
 
 Source attribution and redistribution permissions are recorded in `data/raw/sources.json` and remain unresolved. A repository license has not yet been selected.
 
-Qwen prompt improvement exploration is isolated on `experiment/qwen14b-improvements`; see [the fixed language/checklist experiment](docs/qwen-improvements.md). Its outcomes remain pending until collection and assessment finish.
+Qwen prompt improvement exploration is isolated on `experiment/qwen14b-improvements`; see [the fixed language/checklist experiment](docs/qwen-improvements.md). That earlier pilot exploration is distinct from the completed compact exam study above; its historical plan is retained separately.

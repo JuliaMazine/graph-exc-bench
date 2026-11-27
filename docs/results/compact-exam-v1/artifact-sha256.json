@@ -1,0 +1,12 @@
+{
+  "analysis.json": "4ce91f4d95abe4edc73350bed47802f930eed0f547ae1a0133a44003ac20a10f",
+  "by-family.csv": "5bd2f083f26c57c63bb6f420beb4a62d266dee584b0130388b341592760b5251",
+  "by-source.csv": "2331f132d8711be35755568ae761defec67d2963d58ddd94857c0886f9b49b59",
+  "collection-manifest.json": "5c86fae6df5edec85db2bc450003d9ff8cab5c3446900f3f54f33f9e865f2a86",
+  "condition-summary.csv": "d08a350d2d28e2e6a43acf7e293d8b17784c1539c3f03472da647e1443985d53",
+  "environment.json": "29f1ff4610363e74245e6e5a5eda1903969b3897d3f3dd6c19577d286f89ca15",
+  "paired-contrasts.csv": "c043adc338b399a5c048d241243289dcb45101cb4a4c91bbe2055abf32d7ca26",
+  "per-task.csv": "198a75d62f304a590988bc3da3dfb59a9f540ac9b43af13f3fd92d1ddfe3f002",
+  "response-metrics.csv": "f2466f55e3699ff0ff3686ecb845a06d6022a1f5059a9634cf0e99844a897ecc",
+  "review-audit.json": "8408a4b4d60e0a176ada2b9c114f3b71eddb92b5d0540a4cf8f4e99092a8b368"
+}
