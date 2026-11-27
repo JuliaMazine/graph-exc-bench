@@ -1,8 +1,24 @@
-# Compact exam study: human review handoff
+# Compact exam study: human review record
 
-The completed collection and initial AI analysis are ready for inspection. **Independent
-human review of this full-exam run is pending.** The current results are a versioned
-AI-reviewed release, not human-validated grades. The [paper](compact-exam-paper.md)
+## Completed independent human review
+
+A subsequent independent human review of **all collected answers and all grading
+decisions** was carried out. The reviewer found everything acceptable. This covers the release's
+563 collected answers and 564 scheduled grading decisions. No changes were requested.
+The review scope is recorded in the
+[review attestation](results/compact-exam-v1/human-review-attestation.json).
+
+The initial unblinded AI judgments and statistics remain unchanged as the original
+analysis snapshot. No inter-rater agreement is inferred. The review supplies no
+specific resolution of the two coloring-task interpretation questions; their conditional
+flags and sensitivity analysis remain. Source/translation verification is not separately
+asserted by this answer-and-grading review.
+
+## Original handoff and initial review status
+
+Independent human review was pending when the initial AI analysis snapshot was created.
+That snapshot is retained as historical provenance; the subsequent independent human
+review of all answers and grading is complete. The [paper](compact-exam-paper.md)
 and [results package](results/compact-exam-v1/README.md) describe the current findings.
 
 ## Material available
@@ -24,7 +40,7 @@ The review folder date identifies the start of review. A retained date correctio
 records that the last 96 judgments were completed on November 27. Review and
 mathematical double-checks were complete on 2026-11-27; original evidence was preserved.
 
-## Priority decisions
+## Original handoff priorities
 
 | Issue | Affected material | What the human reviewer should determine |
 | --- | --- | --- |
@@ -36,8 +52,10 @@ mathematical double-checks were complete on 2026-11-27; original evidence was pr
 | Collection failure | Qwen base no-code on `g2025-e2-v2-q3` | Confirm missing final response, length termination and retained metadata error; preserve the scheduled denominator. |
 | Compliance versus mathematics | Four math-correct Qwen strict failures; code responses not run | Confirm fixed submission rules were applied uniformly and independently of model identity. |
 
-These priorities do not constitute human review coverage. Full validation requires
-review of the whole claimed scope, with any sampled review labeled as sampled.
+This table preserves the original handoff priorities. The completed answer-and-grading
+review covers all collected answers and grading decisions, as described above.
+Course-specific coloring conventions and source/translation verification retain their
+separate status.
 The paper's 45-task sensitivity results already show the effect of omitting both
 coloring tasks without changing the original benchmark evidence.
 

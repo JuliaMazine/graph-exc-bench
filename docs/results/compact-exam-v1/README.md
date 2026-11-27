@@ -1,10 +1,13 @@
 # Compact exam study: frozen results, 2026-11-27
 
-**Collection and initial AI analysis complete; independent human review pending.**
+**Collection, initial AI analysis and subsequent independent human review complete.**
+An independent human review of all answers and grading was carried out; no changes were requested.
+See the [review attestation](human-review-attestation.json). The original exports below retain
+their initial AI-review provenance and pending status at the time of analysis.
 The judgments are unblinded AI judgments. Twenty-four units on two coloring tasks
 remain conditional on the documented interpretation; the 45-task sensitivity is
 reported alongside the 47-task result. Read the [paper](../../compact-exam-paper.md)
-and [review handoff](../../compact-exam-human-review.md) before using the numbers.
+and [review record](../../compact-exam-human-review.md) before using the numbers.
 
 The package contains derived results for all 564 scheduled units of
 `full-exam-compact-v1`. The one collection failure remains in the denominator.
@@ -22,6 +25,7 @@ All six conditions have 94 units (47 tasks × two tracks × one repetition).
 | [review-audit.json](review-audit.json) | Mathematical double-check scope, one label amendment and remaining flags |
 | [collection-manifest.json](collection-manifest.json) | Original collection revision and frozen source/preparation hashes |
 | [environment.json](environment.json) | Retained serving evidence, GPU and context; unavailable fields explicit |
+| [human-review-attestation.json](human-review-attestation.json) | Completed subsequent independent human review: scope and provenance |
 | [artifact-sha256.json](artifact-sha256.json) | SHA-256 checksums of the JSON/CSV exports in this package, excluding this checksum file |
 
 The exports are copied from the completed local review's `analysis-20261127/`, plus
@@ -46,5 +50,5 @@ The complete raw bundle remains local and Git-ignored at
 revision evidence under `review-20261126/`. A clone can reproduce aggregate statistics
 from this package but requires that raw bundle for response-level adjudication.
 The collection manifest describes the collection-time files; later documentation
-edits do not rewrite the recorded preparation hashes. Neither this package nor its
-pending human review resolves source redistribution rights or repository licensing.
+edits do not rewrite the recorded preparation hashes. Neither this package nor the completed answer-and-grading review
+resolves source redistribution rights or repository licensing.

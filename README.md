@@ -9,14 +9,16 @@ The dataset comprises 48 exercises from four Russian exam papers (2024–2025). 
 
 ## Completed compact exam study
 
-**Collection, initial AI assessment, mathematical double-checks and analysis are complete;
-independent human review is pending.** The study evaluated all 47 eligible exam tasks
+**Collection, initial AI assessment, mathematical double-checks and analysis are complete.**
+A subsequent independent human review of all answers and grading was carried out;
+no changes were requested. The [review record](docs/compact-exam-human-review.md)
+documents its scope. The study evaluated all 47 eligible exam tasks
 in six settings and both tracks: **564 scheduled responses**, 563 collected, all 564
 assessed. One unresolved floor-plan task was excluded before collection.
 
 Read the [paper-style report](docs/compact-exam-paper.md) for methods, findings,
 uncertainty, examples and limitations. The [results package](docs/results/compact-exam-v1/README.md)
-contains versionable CSV/JSON statistics and a [human review handoff](docs/compact-exam-human-review.md).
+contains versionable CSV/JSON statistics and a [human review record](docs/compact-exam-human-review.md).
 
 | Setting | Strict successes / scheduled | Strict success |
 | --- | ---: | ---: |
@@ -29,7 +31,7 @@ contains versionable CSV/JSON statistics and a [human review handoff](docs/compa
 
 Strict success requires a complete correct solution, supporting mathematics, compliance
 and verified output for code. These are **unblinded AI judgments**, with two greedy
-coloring tasks graded conditionally on an interpretation that needs human confirmation.
+coloring tasks graded conditionally on a course-specific interpretation that remains unresolved.
 The report also shows results with those two tasks omitted: the condition ordering is
 unchanged. Different providers and compute budgets prevent an equal-compute claim.
 
@@ -84,7 +86,7 @@ The study examines both task performance and the extent to which explanations su
 
 - [Completed study paper](docs/compact-exam-paper.md)
 - [Statistics and provenance](docs/results/compact-exam-v1/README.md)
-- [Human review handoff](docs/compact-exam-human-review.md)
+- [Human review record](docs/compact-exam-human-review.md)
 - [Dataset and task review](docs/dataset.md)
 - [Experimental protocol](docs/protocol.md)
 - [Evaluation rubric](docs/evaluation.md)

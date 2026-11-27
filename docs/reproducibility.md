@@ -1,5 +1,10 @@
 # Reproducibility and analysis
 
+A subsequent independent human review of all compact-study answers and grading was
+carried out; no changes were requested. The [review record](compact-exam-human-review.md)
+distinguishes this review from the initial AI analysis snapshot.
+
+
 The frozen experiment records task IDs, realized run order, dataset/prompt/configuration hashes, repository revision, model snapshots and settings, and environment versions. For the primary structured-text condition, freeze the exact selected canonical task records, their hashes, `data/structured/manifest.json`, renderer, interpretation legend, and prompts. Record `input_mode: structured`, the source PDF checksum/locator as provenance, and an empty attachment list. Retain the exact JSON/text delivered to the provider; a source path in the locator is not a file upload. Record both requested and actually delivered content when provider wrappers differ.
 
 ## Completed compact study release
@@ -20,9 +25,9 @@ The standard-library verifier checks package hashes, denominators and score aggr
 and reproduces the six paired task-cluster bootstrap intervals from the exported
 response scores (20,000 draws, seed 20261127). It never executes submitted code or
 claims to verify the underlying mathematical judgments. Those judgments remain
-unblinded AI review with independent human verification pending. Two coloring tasks
+the original unblinded AI assessments, subsequently reviewed by an independent human. Two coloring tasks
 have conditional grades; the package also reports a 45-task sensitivity analysis.
-See the [human review handoff](compact-exam-human-review.md) for outstanding decisions
+See the [human review record](compact-exam-human-review.md) for outstanding decisions
 and the versioned amendment procedure.
 
 The collection manifest records revision `9233d737c7c0b7075518f47fbf979c0632695373`

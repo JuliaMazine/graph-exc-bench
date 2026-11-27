@@ -1,7 +1,10 @@
 # Solving graph theory exam tasks with Qwen3-14B and SOL: a compact settings study
 
 **Results version:** 2026-11-27. **Experiment:** `full-exam-compact-v1`.
-**Status:** completed collection and initial AI assessment, pending independent human review.
+**Status:** collection, initial AI assessment and subsequent independent human review
+of all answers and grading are complete. No grading changes were requested.
+The numerical analysis preserves the initial AI-reviewed snapshot. See the review
+update at the end of this report.
 
 ## Abstract
 
@@ -20,8 +23,8 @@ plus checklist. Qwen's checklist improvement was 8.5 percentage points, with a p
 task bootstrap interval of 3.2–14.9 points. SOL medium had a 23.8% lower median generation
 latency than SOL high, with three fewer strict successes. These are results for the
 tested services and settings: compute budgets differ, there is one generation per
-unit, two coloring-task interpretations remain provisional, and human validation of
-the initial AI judgments is pending.
+unit, and two coloring-task interpretations remain provisional. A subsequent
+independent human review of all answers and grading was carried out without amendments.
 
 ## 1. Questions and scope
 
@@ -146,8 +149,9 @@ Generation latency excludes grading and subsequent program execution.
 Codex performed the initial post-hoc AI review without blinding to model or condition.
 Task-specific references and computational checks were developed during assessment,
 which can introduce anchoring. All 564 scheduled units have recorded judgments,
-including the collection failure. Human review of this full-exam run has not occurred;
-any previous pilot acceptance does not validate these judgments.
+including the collection failure. A subsequent independent human review of all collected
+answers and grading decisions was carried out; no changes were requested. This review
+is separate from the initial AI assessment and earlier pilot acceptance.
 
 The subsequent double-check recomputed reference answers for all 47 tasks, repeated
 43 saved witness-checking scripts and an additional coloring verifier, checked 198
@@ -185,7 +189,7 @@ statistical significance claims. Family and source breakdowns are exploratory.
 | Collected final responses | 563 |
 | Collection failures retained | 1 |
 | Initial AI judgments completed | 564 |
-| Independent human judgments completed for this run | 0 |
+| Subsequent independent human review | All 563 answers and 564 grading decisions |
 | Interpretation-sensitive judgments within the 564 | 24 |
 
 Generation ran from 2026-11-25 10:17:56 UTC to 23:09:13 UTC, spanning about 12 hours
@@ -297,7 +301,8 @@ The four SOL failures illustrate why output and explanation were assessed separa
   finding a perfect matching of size 10 while its written solution asserted maximum 8
   and supplied a false component description.
 
-These cases require priority human adjudication under the all-required-claims rubric.
+These cases illustrate the all-required-claims rubric; the subsequent independent
+human review requested no grading changes.
 Correct numerical output alone would give a different, less demanding outcome.
 
 ### 5.5 Interpretation, development exposure and task families
@@ -337,9 +342,10 @@ the ceiling, so the sample has limited ability to distinguish its high, medium a
 checklist conditions. Correct runnable code was easier to obtain than an entirely
 correct code-plus-explanation response, demonstrating the value of retaining both.
 
-The main limitation is assessment provenance: a single unblinded AI review, with
-post-hoc references and computational double-checks, remains unvalidated by an
-independent human. There is no inter-rater agreement estimate. The two coloring
+Assessment began as a single unblinded AI review, with post-hoc references and
+computational double-checks. A subsequent independent human review of all answers
+and grading was carried out without amendments. No independent pre-adjudication
+ratings were collected, so there is no inter-rater agreement estimate. The two coloring
 interpretations are still conditional, and source transcription and translation need
 independent checking. Such revisions may change exact counts or contrasts.
 
@@ -379,10 +385,8 @@ Complete prompts, requests, responses, programs, execution evidence, references,
 revision history and task-level human review packets remain in the local ignored
 `results/full-exam-compact-v1/` bundle. A fresh clone includes the portable results,
 not those raw artifacts. Reviewers need access to that bundle to adjudicate individual
-responses. The [human review handoff](compact-exam-human-review.md) records the scope,
-priority cases and amendment procedure. Human verification must be recorded with actual
-reviewer identity, dates, coverage and decisions before this release can be described
-as human validated.
+responses. The [human review record](compact-exam-human-review.md) records the completed
+answer-and-grading review, remaining interpretation questions and amendment procedure.
 
 ## 8. Conclusion
 
@@ -391,5 +395,19 @@ strict success and the tested Qwen3-14B settings achieved 2.1–14.9%. A verific
 checklist improved Qwen's observed complete-solution performance; SOL medium reduced
 latency with a small observed accuracy loss. Execution success and numerical correctness
 did not guarantee a fully correct explanation. Collection and the initial analysis
-are complete; independent human verification and resolution of two coloring
-interpretations remain the conditions for a human-validated final release.
+are complete, and a subsequent independent human review of all answers and grading
+was carried out. Two coloring interpretations remain conditional.
+
+## Review update: completed independent human review
+
+After the initial report, an independent human review of all collected answers and all
+grading decisions was carried out. The reviewer found everything acceptable.
+No grading amendments were requested, so all reported counts and paired contrasts remain
+unchanged. This review covers 563 collected answers and 564 scheduled grading
+decisions; it does not supply independent pre-adjudication ratings or an agreement statistic.
+
+The [attestation](results/compact-exam-v1/human-review-attestation.json)
+records the review scope. The initial grader remains Codex (AI), unblinded; the human
+review was subsequent to that assessment and requested no amendments. The two
+coloring-task assumptions and source/translation validation were not separately resolved
+by the answer-and-grading review and remain disclosed.

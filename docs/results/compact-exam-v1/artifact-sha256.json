@@ -8,5 +8,6 @@
   "paired-contrasts.csv": "c043adc338b399a5c048d241243289dcb45101cb4a4c91bbe2055abf32d7ca26",
   "per-task.csv": "198a75d62f304a590988bc3da3dfb59a9f540ac9b43af13f3fd92d1ddfe3f002",
   "response-metrics.csv": "f2466f55e3699ff0ff3686ecb845a06d6022a1f5059a9634cf0e99844a897ecc",
-  "review-audit.json": "8408a4b4d60e0a176ada2b9c114f3b71eddb92b5d0540a4cf8f4e99092a8b368"
+  "review-audit.json": "8408a4b4d60e0a176ada2b9c114f3b71eddb92b5d0540a4cf8f4e99092a8b368",
+  "human-review-attestation.json": "49bfa0dcf1f94e79e9e1cc2898d5bfc2277a67dd9abb87b5a33f9e18b7a305ce"
 }

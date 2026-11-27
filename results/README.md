@@ -2,7 +2,9 @@
 
 The compact exam collection and initial AI review are complete. The tracked
 [paper](../docs/compact-exam-paper.md) and [statistics package](../docs/results/compact-exam-v1/README.md)
-are the presentation entry points. Independent human review remains pending.
+are the presentation entry points. A subsequent independent human
+review of all answers and grading was carried out; see the review record linked below. Original
+AI-analysis files preserve their historical pending-review status.
 
 Full requests, responses, execution logs and review evidence remain Git-ignored under
 `results/full-exam-compact-v1/`. Review decisions and human task packets are under
@@ -14,4 +16,4 @@ These local files are required for response-level adjudication; a fresh clone co
 the portable derived statistics, not the complete raw evidence. Original collection
 artifacts and assessments are retained separately from derived review decisions.
 See [reproducibility](../docs/reproducibility.md) and the
-[human handoff](../docs/compact-exam-human-review.md) for access and revision procedures.
+[human review record](../docs/compact-exam-human-review.md) for access and revision procedures.
