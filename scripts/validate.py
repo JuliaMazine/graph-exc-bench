@@ -35,8 +35,11 @@ def check_task(task, root=ROOT, input_mode=None):
     if task['id'] != expected_id or task['page'] != (task['group'] - 1) // 2 + 1:
         raise ValueError('Inconsistent exercise locator')
     mode = input_mode or task['input_mode']
-    if mode not in ('pdf', 'text'):
+    if mode not in ('pdf', 'text', 'structured'):
         raise ValueError('Unknown input mode')
+    if mode == 'structured':
+        from structured_tasks import check_record, load_task
+        check_record(load_task(task['id'], root), root, require_ready=True)
     if mode == 'text':
         if not task.get('transcription_path'):
             raise ValueError('Text input requires a transcription path')
@@ -78,6 +81,12 @@ def validate(root=ROOT):
         ready += task['status'] == 'ready'
     print(f'Validated {len(sources)} source checksums and {len(inventory)} tasks: '
           f'{ready} ready, {len(inventory) - ready} draft.')
+    if (root / 'data/structured/tasks').is_dir():
+        from structured_tasks import check_exports
+        structured = check_exports(root)
+        checked = sum(r['review']['status'] == 'ai_source_checked' for r in structured)
+        print(f'Structured condition: {checked} AI-source-checked, '
+              f'{len(structured) - checked} unresolved; independent review pending.')
 
 
 if __name__ == '__main__':

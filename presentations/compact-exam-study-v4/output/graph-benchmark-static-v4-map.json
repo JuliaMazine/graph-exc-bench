@@ -1,0 +1,106 @@
+[
+  {
+    "physical_slide": 1,
+    "logical_slide": "01",
+    "title": "Complete-solution correctness",
+    "reveal": 1,
+    "total_reveals": 1,
+    "appendix": false
+  },
+  {
+    "physical_slide": 2,
+    "logical_slide": "02",
+    "title": "Study questions",
+    "reveal": 2,
+    "total_reveals": 2,
+    "appendix": false
+  },
+  {
+    "physical_slide": 3,
+    "logical_slide": "03",
+    "title": "Benchmark and representation",
+    "reveal": 2,
+    "total_reveals": 2,
+    "appendix": false
+  },
+  {
+    "physical_slide": 4,
+    "logical_slide": "04",
+    "title": "Experimental design",
+    "reveal": 2,
+    "total_reveals": 2,
+    "appendix": false
+  },
+  {
+    "physical_slide": 5,
+    "logical_slide": "05",
+    "title": "Checklist intervention",
+    "reveal": 2,
+    "total_reveals": 2,
+    "appendix": false
+  },
+  {
+    "physical_slide": 6,
+    "logical_slide": "06",
+    "title": "Tracks and primary outcome",
+    "reveal": 2,
+    "total_reveals": 2,
+    "appendix": false
+  },
+  {
+    "physical_slide": 7,
+    "logical_slide": "07",
+    "title": "Success and latency",
+    "reveal": 1,
+    "total_reveals": 1,
+    "appendix": false
+  },
+  {
+    "physical_slide": 8,
+    "logical_slide": "08",
+    "title": "Paired effects",
+    "reveal": 1,
+    "total_reveals": 1,
+    "appendix": false
+  },
+  {
+    "physical_slide": 9,
+    "logical_slide": "09",
+    "title": "Code execution and complete success",
+    "reveal": 2,
+    "total_reveals": 2,
+    "appendix": false
+  },
+  {
+    "physical_slide": 10,
+    "logical_slide": "10",
+    "title": "One illustration of the endpoint",
+    "reveal": 2,
+    "total_reveals": 2,
+    "appendix": false
+  },
+  {
+    "physical_slide": 11,
+    "logical_slide": "11",
+    "title": "Sensitivity checks",
+    "reveal": 1,
+    "total_reveals": 1,
+    "appendix": false
+  },
+  {
+    "physical_slide": 12,
+    "logical_slide": "12",
+    "title": "Limits and assessment provenance",
+    "reveal": 2,
+    "total_reveals": 2,
+    "appendix": false
+  },
+  {
+    "physical_slide": 13,
+    "logical_slide": "13",
+    "title": "Main findings",
+    "reveal": 2,
+    "total_reveals": 2,
+    "appendix": false
+  }
+]

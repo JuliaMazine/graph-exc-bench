@@ -1,0 +1,205 @@
+{
+  "translation_review": {
+    "reviewer": "Codex",
+    "reviewer_type": "AI",
+    "status": "ai_translated_and_checked_against_structured_russian",
+    "independent_review": "pending",
+    "contains_solution_hints": false,
+    "reviewed_on": "2026-11-25",
+    "scope": "All 48 statements, including the blocked floor-plan statement. No visual transcription is approved by translating its prose."
+  },
+  "tasks": {
+    "g2024-e1-v1-q1": {
+      "statement_en": "Draw all distinct (nonisomorphic) trees with ten vertices in which every vertex has odd degree.",
+      "original_statement_sha256": "11ea5e6f2f79fc7bea70987e91fe3d30072b2483e664d947aac72ec8016dd2a3"
+    },
+    "g2024-e1-v2-q1": {
+      "statement_en": "Students from the mathematics faculty and the humanities institute took part in the conference “Mathematical Methods in Linguistics”: 12 people in total, with no more mathematicians than humanities students. During the conference some interfaculty acquaintances formed. Two people acquired 6 acquaintances each, five acquired 5 each, one acquired 3, and four acquired one each. How many mathematicians and how many humanities students were there?",
+      "original_statement_sha256": "cbe7c3a8343b01ebd805e37ba98ed8e9440cc983e31ef407e0a78b6318baa135"
+    },
+    "g2024-e1-v3-q1": {
+      "statement_en": "Does there exist a simple connected graph with at most 8 vertices, twice as many edges as vertices, and all vertex degrees equal to 1, 3, or 5, with each of these degrees occurring at least once?",
+      "original_statement_sha256": "ce46ccca655c253bd2b39c7de863404994a0d666bac1759695f977e972b58853"
+    },
+    "g2024-e1-v3-q3": {
+      "statement_en": "There is a complete set of domino tiles with values from 0 (“blank”) to 6. Can all the tiles be arranged in a single line so that the values on adjacent ends match? Can this be done after removing all tiles containing a blank (leaving only values from 1 to 6)?",
+      "original_statement_sha256": "72eafeab60845b12e15636542a09d40115ef3688e13cebe39da960c315acdd9c"
+    },
+    "g2024-e1-v4-q1": {
+      "statement_en": "During practical training, some acquaintances formed within a group of students. Exactly one student became acquainted with three others, exactly one with two others, and at most two students with one other each. The total number of acquaintances is one greater than the number of students. Is it true that the group must contain students who became acquainted with nobody?",
+      "original_statement_sha256": "4d1593e817cd9b42fb6112f15dbba930dd0042798421cb668ea129f1856e4b32"
+    },
+    "g2024-e1-v4-q2": {
+      "statement_en": "On a university campus, 5 dormitories are arranged consecutively along one side of a street, and the university is on the other side. To keep students from repeatedly crossing the street in unauthorized places and to make visits between buildings easier, the rector decides to build underground passages. They must make it possible to get from any building to any other without going outdoors, possibly indirectly, and their number must be as small as possible. Passages may connect only neighboring dormitories to each other, or a dormitory to the university. In how many ways can the passages be built?",
+      "original_statement_sha256": "76467d0768c1088a16c375bb70976b58d3f20277fd873e4a07da806268468f7e"
+    },
+    "g2024-e1-v1-q2": {
+      "statement_en": "A university uses a points-based grading system. A colloquium has 10 questions. A student has learned only question 10, so well that answering it would earn 200 points. The student knows none of the other questions and would earn 0 for them. The teacher permits some questions to be replaced by others with a deduction from the answer score; allowed replacements and penalties are given in the supplied table. Several replacements may be made in succession. The student draws question 1. Use a suitable algorithm to determine whether the student has a chance of earning a positive score.",
+      "original_statement_sha256": "3879d8570baa0fd99e8e0ee4b82e3b0c4ece888ed546b7784a80fa2bfff73f5a"
+    },
+    "g2024-e1-v1-q3": {
+      "statement_en": "Is the supplied graph Hamiltonian? If not, is it true that adding any missing edge makes it Hamiltonian?",
+      "original_statement_sha256": "963e74eac27429391269be9931b5c405ac003bca16de3b2f20b265c7784e3692"
+    },
+    "g2024-e1-v2-q2": {
+      "statement_en": "Using branching, find the number of spanning trees in the supplied graph.",
+      "original_statement_sha256": "dd3e60e3ad3bb5cef1aab7f947ddea3050994aa09a1acd8532ed0e96acd1202f"
+    },
+    "g2024-e1-v2-q3": {
+      "statement_en": "A snowplow serves the streets represented by the supplied graph. At 03:00 it leaves the depot, the marked vertex, and begins clearing snow. It must traverse every street at least once; it may also traverse already cleared streets, but the driver avoids unnecessary traversals. Traversing any street takes 10 minutes, whether or not it has already been cleared. Can it clear all streets by 06:30? If not, how many minutes earlier must it leave the depot to finish by 06:30? Construct a corresponding route using a suitable algorithm.",
+      "original_statement_sha256": "79ae76a24a74e1c514955f0739cade2896d70021670ab19796f04f42b706c35c"
+    },
+    "g2024-e1-v3-q2": {
+      "statement_en": "Construct a minimum-weight spanning tree using Prim's algorithm starting at the marked vertex. Demonstrate the algorithm's steps. There are no edges of weight 1: those labels are sevens.",
+      "original_statement_sha256": "e2b25c658b3d2ec57d4e055c02d0b1176863038b80e1d1d2975f1073c4873a4e"
+    },
+    "g2024-e1-v4-q3": {
+      "statement_en": "Is the supplied graph Hamiltonian? If not, does adding any missing edge make it Hamiltonian?",
+      "original_statement_sha256": "f61ea3a1028d4a489e7bea23b9a876708901d55eceacdd0071a58d4260639f14"
+    },
+    "g2024-e2-v1-q1": {
+      "statement_en": "Construct a vertex coloring of the supplied graph using the minimum number of colors, applying the Connection–Contraction Algorithm.",
+      "original_statement_sha256": "83cac314dc2fac2a96e480dc6eaa18fb1346051748bc5da23b8258030cca782d"
+    },
+    "g2024-e2-v1-q2": {
+      "statement_en": "Find a maximum matching in the supplied graph. If it has no perfect matching, determine which two nonadjacent vertices can be joined by an edge to make a perfect matching possible, or establish that this cannot be done.",
+      "original_statement_sha256": "46ced9d94df140310aec06e540c2c3c2b0ccafa99640b86ce0a69492de1fda31"
+    },
+    "g2024-e2-v1-q3": {
+      "statement_en": "During a summit, six ministers of one state (А1–Е1) must hold bilateral negotiations with five colleagues from another state (А2–Д2); the required meetings are given in the supplied table. Each meeting lasts one hour and occupies one negotiation room. A minister can attend at most one meeting at a time; meetings with no common participants may take place simultaneously in different rooms. What is the minimum number of hours p needed for all meetings? Use a suitable algorithmic approach to construct a p-hour schedule using the minimum possible number of rooms.",
+      "original_statement_sha256": "e578ff5834c9284677e05246264fbccc3df5e3325e134ae4a6b81fa46c3f6059"
+    },
+    "g2024-e2-v2-q1": {
+      "statement_en": "Construct an edge coloring of the supplied graph with the minimum number of colors such that the numbers of edges of any two colors differ by at most one. What is the minimum number of edges that must be deleted to change the graph's class, from Delta-edge-colorable to (Delta + 1)-edge-colorable or conversely? Justify the answer.",
+      "original_statement_sha256": "794d2e01171e01083ae8f52ee33fd4443280ae29cb9d5a16614a52dfee2953cc"
+    },
+    "g2024-e2-v2-q2": {
+      "statement_en": "A teacher assigns reports to seven students. There are seven topics, each of which must be assigned to exactly one student. Each student has favorite topics listed in the supplied table and is happy if assigned one of them, and unhappy otherwise. How should topics be assigned to maximize the number of happy students? How should they be assigned to minimize that number?",
+      "original_statement_sha256": "a76c920d4cdf2c959a196316520eed0510ad3e650285375701bfc31f88c98234"
+    },
+    "g2024-e2-v2-q3": {
+      "statement_en": "There are 10 objects, some of which are similar to others, as specified in the supplied table. Place the objects into boxes so that every pair of objects in a box is similar. What is the minimum number of boxes? Is it true that removing some one object allows all remaining objects to be placed in fewer boxes?",
+      "original_statement_sha256": "f8b81d3eb9efb1b898eca0c6152cc3d7b78e9c08ec5ef1e101ff44e08cfef2b8"
+    },
+    "g2024-e2-v3-q1": {
+      "statement_en": "Is it true that the approximate Greedy Independent Set Coloring algorithm can color the vertices of the supplied graph with 5 colors?",
+      "original_statement_sha256": "e529cbf2a2982cc3e0a486896a97a9f94ff739c8f9d61432ef92ae6685ee0a28"
+    },
+    "g2024-e2-v3-q2": {
+      "statement_en": "A school has vacancies for teachers of mathematics (М), physics (Ф), chemistry (Х), biology (Б), Russian language (Р), literature (Л), social studies (О), and history (И). Eight applicants responded, each able to teach one of the subjects listed for them in the supplied table. What is the maximum number of vacancies that can be filled? One person may not be assigned to several subjects. If not all vacancies can be filled, show why more teachers cannot be assigned.",
+      "original_statement_sha256": "4d69cf0cd030223e007a752ff407b3f8c043e4116d1e30abcb005589969cb981"
+    },
+    "g2024-e2-v3-q3": {
+      "statement_en": "Find the minimum number of time periods p needed for a feasible schedule, and the minimum number of rooms rho among schedules with p periods, for the supplied CTP instance with m = 4 and n = 5. Construct a shortest schedule using rho rooms.",
+      "original_statement_sha256": "bde1ff56255057c1d74da5d3233569557f5987baf320b54734907ecfa8f2794a"
+    },
+    "g2024-e2-v4-q1": {
+      "statement_en": "Using a suitable algorithmic approach, construct a minimum edge coloring of the bipartite graph with the supplied adjacency matrix M.",
+      "original_statement_sha256": "49ba2b08fce38f53073be9a6aab01a939102404f0219abede39904e9dd3630e9"
+    },
+    "g2024-e2-v4-q2": {
+      "statement_en": "Find a maximum matching in the supplied graph by searching for augmenting paths. The initial matching is marked in the supplied data.",
+      "original_statement_sha256": "4599d9cf7e79bb0d61484e2d79c7255a704104df95e1354d51e31fa3e02b36b0"
+    },
+    "g2024-e2-v4-q3": {
+      "statement_en": "A teacher prepares test versions for eight students. Friendships are specified in the supplied table. Friends must receive different versions to reduce collaboration. What is the minimum number of versions required? Can that minimum number be distributed equitably, so that the numbers of students receiving any two versions differ by at most one? Is it also true that if any student is absent through illness, fewer versions suffice for the remaining students?",
+      "original_statement_sha256": "476ff84ee69947319d5951ec16da96f5e120a840155847d61d50a2dc7f914aeb"
+    },
+    "g2025-e1-v1-q1": {
+      "statement_en": "Draw all distinct (nonisomorphic) simple connected graphs on 10 vertices in which the number of edges differs from the number of vertices by 1 and every vertex has degree 1, 3, or 5, with each degree occurring at least once.",
+      "original_statement_sha256": "e87ed3ad8694e40dd0c5fc21b7063e008ca06c931e1e564824faca70c78a0a7c"
+    },
+    "g2025-e1-v1-q2": {
+      "statement_en": "Aladdin found a magic lamp and asked the genie to build a ten-room cottage in Lozhok. Unfortunately he forgot to ask for doors, and must now hire builders to cut them through the walls. Wall sections use different materials and have different door-cutting costs. Determine the minimum cost if Aladdin wants to be able to enter the cottage and get from any room to any other, possibly through other rooms or via the outdoors. The supplied plan data give the cottage layout and door-cutting costs. If no cost is specified for a wall, a door cannot be cut there.",
+      "original_statement_sha256": "d366a39467e915db0f03e46eafd448b1981a4a53a4aa4c06e49e2179e62f13f8"
+    },
+    "g2025-e1-v1-q3": {
+      "statement_en": "Consider the supplied chessboard fragment, with the crossed-out cells removed. Can a knight visit every remaining cell exactly once and return to its starting cell? If not, is there a traversal visiting every cell exactly once that ends at a different cell? Justify the answer.",
+      "original_statement_sha256": "98f32aed08a85375967a6a92110be958b04cb8d1042705f9ad8e1f930110dc11"
+    },
+    "g2025-e1-v2-q1": {
+      "statement_en": "Draw all distinct (nonisomorphic) trees with 8 edges and exactly two vertices of degree 2.",
+      "original_statement_sha256": "5fee890a04c03995e24e28eaa90c36586c73bef4093fb96d8c6d6e6201bb0689"
+    },
+    "g2025-e1-v2-q2": {
+      "statement_en": "On a campus, four dormitories stand consecutively on one side of a street and four university buildings on the opposite side, one opposite each dormitory. Along each side, a sidewalk segment joins every consecutive pair of buildings, and a pedestrian crossing joins each dormitory to its opposite university building. Maintenance workers want to dig up as many sidewalk segments and crossings as possible while keeping every building reachable from every other using the remaining connections. In how many different ways can they do this?",
+      "original_statement_sha256": "f938ac161209348c5b603892c64537cf85a36d8f534b654ff193076d5acdc14c"
+    },
+    "g2025-e1-v2-q3": {
+      "statement_en": "The supplied diagram is a building plan. A guard must enter from outside, pass through every door, and lock each door behind him. Can he do this? If not, what is the minimum number of doors that cannot be locked, and which doors are they? Describe a route through the rooms attaining that bound.",
+      "original_statement_sha256": "5d482e2dbecd8e25cba62530b8003c3a28e03d8b5a4473e71c4796f5feecef10"
+    },
+    "g2025-e1-v3-q1": {
+      "statement_en": "Draw all distinct (nonisomorphic) simple connected graphs in which the number of edges equals the number of vertices, exactly three vertices have degree 1, and all remaining vertices have mutually different degrees. Justify the answer.",
+      "original_statement_sha256": "578c4cd1d2e29f6d673ed836952f73e5b11c4731476024734f6e031587b18e33"
+    },
+    "g2025-e1-v3-q2": {
+      "statement_en": "Dunno encounters a park divided into several sections by fences. Any fence can be broken to gain access. In how many different ways can he damage the minimum necessary number of fences so that every section of the park is reachable from outside?",
+      "original_statement_sha256": "1ce881939250fb730f2958cc4069d2dbcceaceb1dfa1478b2f156f5496ff7c9f"
+    },
+    "g2025-e1-v3-q3": {
+      "statement_en": "A group has twelve people. Friendships are specified in the supplied table. Can they sit around a circular table so that each person sits between two friends?",
+      "original_statement_sha256": "7752ad5933bccb99f56177147b87dec26965b9f4837f03d99493765b53e74c2b"
+    },
+    "g2025-e1-v4-q1": {
+      "statement_en": "Draw all distinct (nonisomorphic) simple connected graphs with 8 vertices in which exactly two vertices have equal degrees and all other vertices have mutually different degrees.",
+      "original_statement_sha256": "d6c042a1939dceb49d658e864637ffc072512b599d56d0bcc87ed5c0fe8d6ba8"
+    },
+    "g2025-e1-v4-q2": {
+      "statement_en": "A student must buy food for ten days at minimum cost. A shop sells products А and Б: one package of А feeds the student for one day, while one package of Б feeds the student for two days, the current day and the next. Daily prices vary as shown in the supplied table. On mornings when no food remains, the student buys exactly one package of either product; products may differ between purchases, but buying two packages in one day is forbidden. What should be bought and on which days to provide food every day at minimum total cost? No food is available on the morning of day 1, and the student must eat on day 10.",
+      "original_statement_sha256": "b26b30ed59b0f6439a83a13116c2acd9a7920bd04e7f1fe81024b03985b121ef"
+    },
+    "g2025-e1-v4-q3": {
+      "statement_en": "Dunno leaves home in the morning intending to reach the park, climb over every fence exactly once, and return home by lunchtime. Can he do this on the supplied park plan? If not, specify the minimum number of fences that must be crossed twice, and draw a corresponding route.",
+      "original_statement_sha256": "9bd686cb60e9a8cba1539d80abb601c5bebc1db1597ab567930e9a31e744afd1"
+    },
+    "g2025-e2-v1-q1": {
+      "statement_en": "Find a maximum matching in the supplied graph. Justify that the matching found really is maximum.",
+      "original_statement_sha256": "5ab1e1833cb32a35b21a1de3d5bb2691b86df16c75f00b8521668467bd49b250"
+    },
+    "g2025-e2-v1-q2": {
+      "statement_en": "Using a suitable algorithmic approach, color the edges of the bipartite graph with the supplied adjacency matrix A using the minimum number of colors.",
+      "original_statement_sha256": "f822036eee717a636b11f963b7f65f8a07fe394e2f500ec9a6a357a96070d6d0"
+    },
+    "g2025-e2-v1-q3": {
+      "statement_en": "A class has nine boys with friendships specified in the supplied table, and some girls. The girls want to give each boy a pair of socks for February 23. The nearby shopping center offers three styles: plain, polka-dot, and striped. Are three styles sufficient to give friends different styles? If not, how many pairs, and of how many styles, must be bought elsewhere? Is it true that if one boy leaves the class before the holiday, the shopping center's assortment may suffice for the remaining eight?",
+      "original_statement_sha256": "3520189a17b7f3c7bc3e0b77d7edc76d2155ee6e96e2305145a0fb95e6349a6f"
+    },
+    "g2025-e2-v2-q1": {
+      "statement_en": "Find a maximum matching in the supplied graph. Demonstrate Hall's theorem for both parts of the graph.",
+      "original_statement_sha256": "897586dde432f559ae74c60c4501022cf893e20e96657cd2ecd3935e913dc824"
+    },
+    "g2025-e2-v2-q2": {
+      "statement_en": "Construct a vertex coloring of the supplied graph with the minimum number of colors, applying the exact Connection–Contraction algorithm.",
+      "original_statement_sha256": "c208fb24de73eab50c7df5127b417705c3fc983f9b3db21d8a266e6cf64b4170"
+    },
+    "g2025-e2-v2-q3": {
+      "statement_en": "Eight people attend an event; existing acquaintances are given in the supplied table. Every pair of strangers must become acquainted by sitting together at a two-person table for 15 minutes. Each previously unacquainted pair must meet exactly once. During each period, a person can meet at most one stranger; disjoint pairs may meet simultaneously. Determine the minimum total time needed for everyone to become acquainted, and give a schedule in which the numbers of pairs meeting in any two periods differ by at most one.",
+      "original_statement_sha256": "dacc466069b1a8d6518b6c24f857de7ed882a8a56d99d3b7b0ed35bcf395b7f7"
+    },
+    "g2025-e2-v3-q1": {
+      "statement_en": "Find a maximum matching in the supplied graph. Justify that the matching found really is maximum.",
+      "original_statement_sha256": "5ab1e1833cb32a35b21a1de3d5bb2691b86df16c75f00b8521668467bd49b250"
+    },
+    "g2025-e2-v3-q2": {
+      "statement_en": "Is it true that the approximate Greedy Independent Set Coloring algorithm can color the vertices of the supplied graph with 5 colors? Justify the answer.",
+      "original_statement_sha256": "2ad86ae1f66dfbf691697d3b4c5cd0c6c34f9abdf1305e759107900c75415be5"
+    },
+    "g2025-e2-v3-q3": {
+      "statement_en": "Find the minimum number of time periods p needed for a feasible schedule, and the minimum number of rooms rho among schedules with p periods, for the supplied CTP instance with n = 5 and m = 5. Use a suitable algorithmic approach to construct a shortest schedule using rho rooms.",
+      "original_statement_sha256": "a1751f77c869158e86dd68c5b68a354e2e7096cdd1c75d08d01d216607253461"
+    },
+    "g2025-e2-v4-q1": {
+      "statement_en": "Seven boys and seven girls must form dance pairs at a New Year celebration. A boy can dance only with a girl he knows, as specified in the supplied table. Baba Yaga wants to select as few pairs as possible while making it impossible to form any additional pair from the remaining participants. Father Frost wants as many pairs as possible. How many pairs can each form? Justify the answer.",
+      "original_statement_sha256": "d95f2ad6114326332e3dd6cc0ab6924f5f35f084ef1f0bfe4efee7cddb170dc8"
+    },
+    "g2025-e2-v4-q2": {
+      "statement_en": "Determine the chromatic index of the supplied graph and justify the answer. Construct an edge coloring with the minimum number of colors in which the sizes of any two color classes differ by at most one.",
+      "original_statement_sha256": "2266d17bf376efc953314e4ff15e1e929880c346d9e1a9607719b37e9fb234b5"
+    },
+    "g2025-e2-v4-q3": {
+      "statement_en": "A university holds consultations in nine subjects for eight student groups. Find the minimum number of time periods p needed for a schedule in which consultations with common attendees do not overlap. Is it true that canceling one consultation allows all the others to take place in p - 1 periods? If so, find such a consultation attended by the minimum number of groups.",
+      "original_statement_sha256": "80ed93c442b5aa43c0010ee4bbe1f1c2cd6ae2bc97a26cb20b368c10a269751f"
+    }
+  }
+}

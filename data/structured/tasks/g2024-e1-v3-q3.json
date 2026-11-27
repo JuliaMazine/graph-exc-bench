@@ -1,0 +1,69 @@
+{
+  "schema_version": "1.0",
+  "id": "g2024-e1-v3-q3",
+  "language": "ru",
+  "source": {
+    "id": "g2024-e1",
+    "path": "data/raw/2024г-2.Графы 1.КР.pdf",
+    "sha256": "ad8dc6ab35bbfd1a432fef247c4c6a52886883c15322a8b3e18eba633a4e1583",
+    "page": 2,
+    "group": 3,
+    "question": 3
+  },
+  "statement_ru": "Имеется полный набор домино с номерами от 0 («пусто») до 6 на костяшках. Можно ли его полностью выложить в линию так, чтобы числа на соседних гранях совпадали? Можно ли так сделать, если убрать все кости с «пусто» (оставить только значения от 1 до 6)?",
+  "objects": [
+    {
+      "kind": "domino_set",
+      "id": "dominoes",
+      "values": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "include_doubles": true,
+      "one_tile_per_unordered_pair": true,
+      "illustrative_chain": [
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          4,
+          3
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "second_case_values": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    }
+  ],
+  "review": {
+    "status": "ai_source_checked",
+    "reviewer": "Codex",
+    "reviewer_type": "AI",
+    "reviewed_on": "2026-11-18",
+    "independent_review": "pending",
+    "method": "Statement and visual data checked against rendered source PDF; curator labels added to unlabelled vertices and regions."
+  }
+}

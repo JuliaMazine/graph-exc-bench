@@ -2,7 +2,9 @@
 
 Task-specific reference notes developed during post-hoc assessment. Stored in the private reference collection, separately from agent inputs.
 
+- Frozen structured record path/digest, manifest digest, and input condition:
 - Source PDF digest and verified page/group/question locator:
+- Transcription defects, ambiguities, or dataset-version exclusions:
 - Created/updated on, responses already seen, and revision history:
 - Interpretation and graph representation:
 - Subquestions and fixed partial-credit denominator:

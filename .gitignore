@@ -20,3 +20,6 @@ references/
 private/
 configs/local*.json
 *.log
+
+# Live calibration report; canonical run artifacts remain under results/
+/docs/calibration-collection-report.md

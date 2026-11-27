@@ -1,0 +1,101 @@
+{
+  "reviewer": "Codex",
+  "reviewer_type": "AI",
+  "reviewed_on": "2026-11-26",
+  "independent_human_validation": "pending",
+  "blinded": false,
+  "response_sha256": "47585446c52f594a3da8064ce4995fd5f60a65b7aa4938b1526bdee657558478",
+  "review_status": "reviewed",
+  "verdict": "partially_correct",
+  "math_correct": false,
+  "explanation_score": 2,
+  "track_compliant": true,
+  "language_compliant": true,
+  "output_correct": true,
+  "success": false,
+  "criteria_denominator": 4,
+  "criteria_satisfied": 2,
+  "criteria": [
+    {
+      "criterion": "starts from the supplied six-edge matching",
+      "satisfied": true
+    },
+    {
+      "criterion": "valid augmenting-path sequence and flips reaching ten edges",
+      "satisfied": true
+    },
+    {
+      "criterion": "explicit valid perfect matching of size ten",
+      "satisfied": false
+    },
+    {
+      "criterion": "correct optimum ten with a sound upper-bound or absence-of-augmenting-path certificate",
+      "satisfied": false
+    }
+  ],
+  "notes": "Program and retained stdout correctly carry out four augmentations and print a perfect ten-edge matching. Written claimed answer instead says maximum eight and asserts that deleting S leaves four triangles plus four isolates. Actual G-S has components of sizes 7,7,1,1, hence no deficiency-four obstruction. Essential written answer and optimality proof contradict both graph and stdout; output correctness is recorded separately.",
+  "error_categories": [
+    "wrong_or_missing_required_answer_or_proof"
+  ],
+  "checks": {
+    "stdout_states": [
+      [
+        "e11",
+        "e17",
+        "e24",
+        "e31",
+        "e32",
+        "e6"
+      ],
+      [
+        "e11",
+        "e17",
+        "e24",
+        "e27",
+        "e31",
+        "e32",
+        "e4"
+      ],
+      [
+        "e11",
+        "e17",
+        "e24",
+        "e25",
+        "e27",
+        "e32",
+        "e37",
+        "e4"
+      ],
+      [
+        "e11",
+        "e12",
+        "e17",
+        "e24",
+        "e25",
+        "e27",
+        "e37",
+        "e4",
+        "e40"
+      ],
+      [
+        "e11",
+        "e12",
+        "e17",
+        "e18",
+        "e20",
+        "e25",
+        "e27",
+        "e4",
+        "e40",
+        "e42"
+      ]
+    ]
+  },
+  "reference_path": "/home/j.mazine/repos/graph-exc-bench/results/compact-review-workspace/review-20261126/references/g2024-e2-v4-q2.json",
+  "reference_sha256": "ebd578c32965133546be765fe53b88bc6d1f7f52838f90223cb11d3e4f6f8818",
+  "key": "sol_medium/g2024-e2-v4-q2.sol.code.r1",
+  "task_id": "g2024-e2-v4-q2",
+  "condition": "sol_medium",
+  "track": "code",
+  "execution_status": "completed"
+}

@@ -1,18 +1,18 @@
 # Evaluation
 
-Evaluation follows solution collection. Each response is assessed against the original exercise using the general criteria below, with task-specific evidence recorded in `templates/assessment.json`. Mathematically equivalent witnesses are accepted regardless of labeling or construction. Reference derivations are developed during review where necessary.
+Evaluation follows solution collection. Each response is assessed against the exact frozen structured statement and instance data using the general criteria below, with task-specific evidence recorded in `templates/assessment.json`. Mathematically equivalent witnesses are accepted regardless of labeling or construction. Reference derivations are developed during review where necessary.
 
 ## Manual review workflow
 
-1. All requested subquestions are identified in the PDF. A partial-credit denominator is established from the exercise and applied consistently to every response to that task.
-2. Assessment covers the interpretation of the graph, final answers, constructions, prescribed algorithm traces, and proofs. Plausibility and agreement between agents are insufficient to establish correctness.
+1. All requested subquestions are identified in the frozen structured task. The source PDF is consulted to audit transcription; it is not used to impose information omitted from the model input. A partial-credit denominator is established from the exercise and applied consistently to every response to that task.
+2. Assessment covers correct use of supplied graph/table semantics, any remaining modeling choices, final answers, constructions, prescribed algorithm traces, and proofs. Plausibility and agreement between agents are insufficient to establish correctness.
 3. Concrete witnesses are verified directly. Optimality, impossibility, and enumeration claims are assessed through bounds, certificates, and completeness arguments, supplemented by independent derivations or computation where necessary.
 4. For code responses, submitted source, claimed answers, and observed execution output are retained separately. Execution remains `not_run` until isolated execution is available. Successful execution alone does not establish mathematical correctness.
 5. Each assessment records a verdict, supporting checks, errors, reviewer, date, and unresolved questions. Review status is `pending` before assessment and `unresolved` when available evidence cannot settle a required claim.
 
 The verdict is `correct`, `partially_correct`, `incorrect`, or `unresolved`; it remains null before review. `math_correct` is true when all required claims are established, false when a required part is demonstrably wrong or missing, and null when pending or unresolved. Missing required proofs or subquestions constitute failures even when the final numerical answer is correct. Evidence, review status, and verdicts are recorded separately.
 
-Source ambiguities and grading-rule revisions are documented, with all affected responses reassessed consistently. Optional reference notes use `templates/reference.md`; they remain separate from agent inputs and are not supplied as feedback.
+Source ambiguities and grading-rule revisions are documented, with all affected responses reassessed consistently. Accept equivalent vertex/room relabelings and mathematical constructions. Keep mathematical correctness separate from Russian-language and track compliance. A confirmed transcription defect is not a model failure: retain the original evidence, quarantine all affected model/track/repetition units from that task comparison, report exclusions, and version any corrected rerun. The unresolved building-plan candidate `g2025-e1-v2-q3` is excluded before collection. Current AI transcription checks do not substitute for independent grading validation. Optional reference notes use `templates/reference.md`; they remain separate from agent inputs and are not supplied as feedback.
 
 ## Outcomes
 
@@ -48,7 +48,7 @@ Post-hoc reference notes, when needed, combine a reviewed mathematical derivatio
 
 ## Execution and failure accounting
 
-Programs are fixed-instance solutions with no stdin requirement. Labeled stdout is assessed against the exercise and recorded post-hoc checks, accepting equivalent mathematical constructions. If structured machine grading is later introduced, its output format is a separate protocol revision.
+Programs are fixed-instance solutions with no stdin requirement. Labeled stdout is assessed against the exercise and recorded post-hoc checks, accepting equivalent mathematical constructions. Structured task input does not imply machine grading or a JSON output requirement. If structured machine grading is later introduced, its output format is a separate protocol revision.
 
 Code evaluation uses a dedicated sandbox with fixed interpreter/packages, disabled network, isolated inputs, and time, memory, output, and process limits. Execution records include stdin, stdout, stderr, exit status, and runtime. Sandbox implementation remains outstanding.
 

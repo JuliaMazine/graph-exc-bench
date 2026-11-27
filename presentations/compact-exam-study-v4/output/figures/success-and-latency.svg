@@ -1,0 +1,370 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="864pt" height="252pt" viewBox="0 0 864 252" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-11-27T20:26:52.877363</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 252 
+L 864 252 
+L 864 0 
+L 0 0 
+z
+" style="fill: #f5f1e9"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 220.32 211.68 
+L 533.177143 211.68 
+L 533.177143 5.04 
+L 220.32 5.04 
+z
+" style="fill: #f5f1e9"/>
+   </g>
+   <g id="matplotlib.axis_1">
+    <g id="xtick_1">
+     <g id="line2d_1">
+      <path d="M 220.32 211.68 
+L 220.32 5.04 
+" clip-path="url(#p0bfed65112)" style="fill: none; stroke: #d8d2c7; stroke-width: 0.6; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_2"/>
+     <g id="text_1">
+      <text style="font-size: 12px; font-family: 'Liberation Sans'; text-anchor: middle; fill: #706e68" x="220.32" y="223.916328" transform="rotate(-0 220.32 223.916328)">0</text>
+     </g>
+    </g>
+    <g id="xtick_2">
+     <g id="line2d_3">
+      <path d="M 283.396037 211.68 
+L 283.396037 5.04 
+" clip-path="url(#p0bfed65112)" style="fill: none; stroke: #d8d2c7; stroke-width: 0.6; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_4"/>
+     <g id="text_2">
+      <text style="font-size: 12px; font-family: 'Liberation Sans'; text-anchor: middle; fill: #706e68" x="283.396037" y="223.916328" transform="rotate(-0 283.396037 223.916328)">25</text>
+     </g>
+    </g>
+    <g id="xtick_3">
+     <g id="line2d_5">
+      <path d="M 346.472074 211.68 
+L 346.472074 5.04 
+" clip-path="url(#p0bfed65112)" style="fill: none; stroke: #d8d2c7; stroke-width: 0.6; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_6"/>
+     <g id="text_3">
+      <text style="font-size: 12px; font-family: 'Liberation Sans'; text-anchor: middle; fill: #706e68" x="346.472074" y="223.916328" transform="rotate(-0 346.472074 223.916328)">50</text>
+     </g>
+    </g>
+    <g id="xtick_4">
+     <g id="line2d_7">
+      <path d="M 409.548111 211.68 
+L 409.548111 5.04 
+" clip-path="url(#p0bfed65112)" style="fill: none; stroke: #d8d2c7; stroke-width: 0.6; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_8"/>
+     <g id="text_4">
+      <text style="font-size: 12px; font-family: 'Liberation Sans'; text-anchor: middle; fill: #706e68" x="409.548111" y="223.916328" transform="rotate(-0 409.548111 223.916328)">75</text>
+     </g>
+    </g>
+    <g id="xtick_5">
+     <g id="line2d_9">
+      <path d="M 472.624147 211.68 
+L 472.624147 5.04 
+" clip-path="url(#p0bfed65112)" style="fill: none; stroke: #d8d2c7; stroke-width: 0.6; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_10"/>
+     <g id="text_5">
+      <text style="font-size: 12px; font-family: 'Liberation Sans'; text-anchor: middle; fill: #706e68" x="472.624147" y="223.916328" transform="rotate(-0 472.624147 223.916328)">100</text>
+     </g>
+    </g>
+    <g id="text_6">
+     <text style="font-size: 12px; font-family: 'Liberation Sans'; text-anchor: middle; fill: #202020" x="376.748571" y="239.178047" transform="rotate(-0 376.748571 239.178047)">Strict success (%)</text>
+    </g>
+   </g>
+   <g id="matplotlib.axis_2">
+    <g id="ytick_1">
+     <g id="line2d_11"/>
+     <g id="text_7">
+      <text style="font-size: 12px; font-family: 'Liberation Sans'; text-anchor: end; fill: #202020" x="216.82" y="28.563941" transform="rotate(-0 216.82 28.563941)">Qwen plain / thinking</text>
+     </g>
+    </g>
+    <g id="ytick_2">
+     <g id="line2d_12"/>
+     <g id="text_8">
+      <text style="font-size: 12px; font-family: 'Liberation Sans'; text-anchor: end; fill: #202020" x="216.82" y="62.22963" transform="rotate(-0 216.82 62.22963)">Qwen checklist / thinking</text>
+     </g>
+    </g>
+    <g id="ytick_3">
+     <g id="line2d_13"/>
+     <g id="text_9">
+      <text style="font-size: 12px; font-family: 'Liberation Sans'; text-anchor: end; fill: #202020" x="216.82" y="95.895319" transform="rotate(-0 216.82 95.895319)">Qwen plain / direct</text>
+     </g>
+    </g>
+    <g id="ytick_4">
+     <g id="line2d_14"/>
+     <g id="text_10">
+      <text style="font-size: 12px; font-family: 'Liberation Sans'; text-anchor: end; fill: #202020" x="216.82" y="129.561009" transform="rotate(-0 216.82 129.561009)">SOL plain / high</text>
+     </g>
+    </g>
+    <g id="ytick_5">
+     <g id="line2d_15"/>
+     <g id="text_11">
+      <text style="font-size: 12px; font-family: 'Liberation Sans'; text-anchor: end; fill: #202020" x="216.82" y="163.226698" transform="rotate(-0 216.82 163.226698)">SOL plain / medium</text>
+     </g>
+    </g>
+    <g id="ytick_6">
+     <g id="line2d_16"/>
+     <g id="text_12">
+      <text style="font-size: 12px; font-family: 'Liberation Sans'; text-anchor: end; fill: #202020" x="216.82" y="196.892387" transform="rotate(-0 216.82 196.892387)">SOL checklist / high</text>
+     </g>
+    </g>
+   </g>
+   <g id="patch_3">
+    <path d="M 220.32 14.432727 
+L 236.42452 14.432727 
+L 236.42452 33.958827 
+L 220.32 33.958827 
+z
+" clip-path="url(#p0bfed65112)" style="fill: #b6a66c"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 220.32 48.098416 
+L 257.897213 48.098416 
+L 257.897213 67.624516 
+L 220.32 67.624516 
+z
+" clip-path="url(#p0bfed65112)" style="fill: #b6a66c"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 220.32 81.764106 
+L 225.688173 81.764106 
+L 225.688173 101.290205 
+L 220.32 101.290205 
+z
+" clip-path="url(#p0bfed65112)" style="fill: #b6a66c"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 220.32 115.429795 
+L 472.624147 115.429795 
+L 472.624147 134.955894 
+L 220.32 134.955894 
+z
+" clip-path="url(#p0bfed65112)" style="fill: #68665f"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 220.32 149.095484 
+L 464.571887 149.095484 
+L 464.571887 168.621584 
+L 220.32 168.621584 
+z
+" clip-path="url(#p0bfed65112)" style="fill: #68665f"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 220.32 182.761173 
+L 469.940061 182.761173 
+L 469.940061 202.287273 
+L 220.32 202.287273 
+z
+" clip-path="url(#p0bfed65112)" style="fill: #68665f"/>
+   </g>
+   <g id="text_13">
+    <text style="font-size: 12px; font-family: 'Liberation Sans'; text-anchor: start; fill: #202020" x="239.45217" y="27.301246" transform="rotate(-0 239.45217 27.301246)">6/94</text>
+   </g>
+   <g id="text_14">
+    <text style="font-size: 12px; font-family: 'Liberation Sans'; text-anchor: start; fill: #202020" x="260.924863" y="60.966935" transform="rotate(-0 260.924863 60.966935)">14/94</text>
+   </g>
+   <g id="text_15">
+    <text style="font-size: 12px; font-family: 'Liberation Sans'; text-anchor: start; fill: #202020" x="228.715823" y="94.632624" transform="rotate(-0 228.715823 94.632624)">2/94</text>
+   </g>
+   <g id="text_16">
+    <text style="font-size: 12px; font-family: 'Liberation Sans'; text-anchor: start; fill: #202020" x="475.651797" y="128.298313" transform="rotate(-0 475.651797 128.298313)">94/94</text>
+   </g>
+   <g id="text_17">
+    <text style="font-size: 12px; font-family: 'Liberation Sans'; text-anchor: start; fill: #202020" x="467.599537" y="161.964002" transform="rotate(-0 467.599537 161.964002)">91/94</text>
+   </g>
+   <g id="text_18">
+    <text style="font-size: 12px; font-family: 'Liberation Sans'; text-anchor: start; fill: #202020" x="472.967711" y="195.629692" transform="rotate(-0 472.967711 195.629692)">93/94</text>
+   </g>
+  </g>
+  <g id="axes_2">
+   <g id="patch_9">
+    <path d="M 600.754286 211.68 
+L 851.04 211.68 
+L 851.04 5.04 
+L 600.754286 5.04 
+z
+" style="fill: #f5f1e9"/>
+   </g>
+   <g id="matplotlib.axis_3">
+    <g id="xtick_6">
+     <g id="line2d_17">
+      <path d="M 600.754286 211.68 
+L 600.754286 5.04 
+" clip-path="url(#p0b88f5070a)" style="fill: none; stroke: #d8d2c7; stroke-width: 0.6; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_18"/>
+     <g id="text_19">
+      <text style="font-size: 12px; font-family: 'Liberation Sans'; text-anchor: middle; fill: #706e68" x="600.754286" y="223.916328" transform="rotate(-0 600.754286 223.916328)">0</text>
+     </g>
+    </g>
+    <g id="xtick_7">
+     <g id="line2d_19">
+      <path d="M 661.799582 211.68 
+L 661.799582 5.04 
+" clip-path="url(#p0b88f5070a)" style="fill: none; stroke: #d8d2c7; stroke-width: 0.6; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_20"/>
+     <g id="text_20">
+      <text style="font-size: 12px; font-family: 'Liberation Sans'; text-anchor: middle; fill: #706e68" x="661.799582" y="223.916328" transform="rotate(-0 661.799582 223.916328)">40</text>
+     </g>
+    </g>
+    <g id="xtick_8">
+     <g id="line2d_21">
+      <path d="M 722.844878 211.68 
+L 722.844878 5.04 
+" clip-path="url(#p0b88f5070a)" style="fill: none; stroke: #d8d2c7; stroke-width: 0.6; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_22"/>
+     <g id="text_21">
+      <text style="font-size: 12px; font-family: 'Liberation Sans'; text-anchor: middle; fill: #706e68" x="722.844878" y="223.916328" transform="rotate(-0 722.844878 223.916328)">80</text>
+     </g>
+    </g>
+    <g id="xtick_9">
+     <g id="line2d_23">
+      <path d="M 783.890174 211.68 
+L 783.890174 5.04 
+" clip-path="url(#p0b88f5070a)" style="fill: none; stroke: #d8d2c7; stroke-width: 0.6; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_24"/>
+     <g id="text_22">
+      <text style="font-size: 12px; font-family: 'Liberation Sans'; text-anchor: middle; fill: #706e68" x="783.890174" y="223.916328" transform="rotate(-0 783.890174 223.916328)">120</text>
+     </g>
+    </g>
+    <g id="xtick_10">
+     <g id="line2d_25">
+      <path d="M 844.93547 211.68 
+L 844.93547 5.04 
+" clip-path="url(#p0b88f5070a)" style="fill: none; stroke: #d8d2c7; stroke-width: 0.6; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_26"/>
+     <g id="text_23">
+      <text style="font-size: 12px; font-family: 'Liberation Sans'; text-anchor: middle; fill: #706e68" x="844.93547" y="223.916328" transform="rotate(-0 844.93547 223.916328)">160</text>
+     </g>
+    </g>
+    <g id="text_24">
+     <text style="font-size: 12px; font-family: 'Liberation Sans'; text-anchor: middle; fill: #202020" x="725.897143" y="239.178047" transform="rotate(-0 725.897143 239.178047)">Median generation latency (s)</text>
+    </g>
+   </g>
+   <g id="matplotlib.axis_4">
+    <g id="ytick_7">
+     <g id="line2d_27"/>
+    </g>
+    <g id="ytick_8">
+     <g id="line2d_28"/>
+    </g>
+    <g id="ytick_9">
+     <g id="line2d_29"/>
+    </g>
+    <g id="ytick_10">
+     <g id="line2d_30"/>
+    </g>
+    <g id="ytick_11">
+     <g id="line2d_31"/>
+    </g>
+    <g id="ytick_12">
+     <g id="line2d_32"/>
+    </g>
+   </g>
+   <g id="patch_10">
+    <path d="M 600.754286 14.432727 
+L 802.843379 14.432727 
+L 802.843379 33.958827 
+L 600.754286 33.958827 
+z
+" clip-path="url(#p0b88f5070a)" style="fill: #b6a66c"/>
+   </g>
+   <g id="patch_11">
+    <path d="M 600.754286 48.098416 
+L 793.150043 48.098416 
+L 793.150043 67.624516 
+L 600.754286 67.624516 
+z
+" clip-path="url(#p0b88f5070a)" style="fill: #b6a66c"/>
+   </g>
+   <g id="patch_12">
+    <path d="M 600.754286 81.764106 
+L 634.284137 81.764106 
+L 634.284137 101.290205 
+L 600.754286 101.290205 
+z
+" clip-path="url(#p0b88f5070a)" style="fill: #b6a66c"/>
+   </g>
+   <g id="patch_13">
+    <path d="M 600.754286 115.429795 
+L 680.650353 115.429795 
+L 680.650353 134.955894 
+L 600.754286 134.955894 
+z
+" clip-path="url(#p0b88f5070a)" style="fill: #68665f"/>
+   </g>
+   <g id="patch_14">
+    <path d="M 600.754286 149.095484 
+L 661.62815 149.095484 
+L 661.62815 168.621584 
+L 600.754286 168.621584 
+z
+" clip-path="url(#p0b88f5070a)" style="fill: #68665f"/>
+   </g>
+   <g id="patch_15">
+    <path d="M 600.754286 182.761173 
+L 678.962775 182.761173 
+L 678.962775 202.287273 
+L 600.754286 202.287273 
+z
+" clip-path="url(#p0b88f5070a)" style="fill: #68665f"/>
+   </g>
+   <g id="text_25">
+    <text style="font-size: 12px; font-family: 'Liberation Sans'; text-anchor: start; fill: #202020" x="805.895644" y="27.301246" transform="rotate(-0 805.895644 27.301246)">132.4</text>
+   </g>
+   <g id="text_26">
+    <text style="font-size: 12px; font-family: 'Liberation Sans'; text-anchor: start; fill: #202020" x="796.202308" y="60.966935" transform="rotate(-0 796.202308 60.966935)">126.1</text>
+   </g>
+   <g id="text_27">
+    <text style="font-size: 12px; font-family: 'Liberation Sans'; text-anchor: start; fill: #202020" x="637.336402" y="94.632624" transform="rotate(-0 637.336402 94.632624)">22.0</text>
+   </g>
+   <g id="text_28">
+    <text style="font-size: 12px; font-family: 'Liberation Sans'; text-anchor: start; fill: #202020" x="683.702618" y="128.298313" transform="rotate(-0 683.702618 128.298313)">52.4</text>
+   </g>
+   <g id="text_29">
+    <text style="font-size: 12px; font-family: 'Liberation Sans'; text-anchor: start; fill: #202020" x="664.680415" y="161.964002" transform="rotate(-0 664.680415 161.964002)">39.9</text>
+   </g>
+   <g id="text_30">
+    <text style="font-size: 12px; font-family: 'Liberation Sans'; text-anchor: start; fill: #202020" x="682.015039" y="195.629692" transform="rotate(-0 682.015039 195.629692)">51.2</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p0bfed65112">
+   <rect x="220.32" y="5.04" width="312.857143" height="206.64"/>
+  </clipPath>
+  <clipPath id="p0b88f5070a">
+   <rect x="600.754286" y="5.04" width="250.285714" height="206.64"/>
+  </clipPath>
+ </defs>
+</svg>

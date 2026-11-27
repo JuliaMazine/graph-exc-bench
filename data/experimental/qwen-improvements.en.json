@@ -1,0 +1,35 @@
+{
+  "translation_review": {
+    "reviewer": "Codex",
+    "reviewer_type": "AI",
+    "status": "ai_checked_against_structured_russian",
+    "independent_review": "pending",
+    "contains_solution_hints": false
+  },
+  "tasks": {
+    "g2024-e1-v1-q1": {
+      "statement_en": "Draw all distinct (nonisomorphic) trees with ten vertices in which every vertex has odd degree.",
+      "original_statement_sha256": "11ea5e6f2f79fc7bea70987e91fe3d30072b2483e664d947aac72ec8016dd2a3"
+    },
+    "g2024-e1-v2-q1": {
+      "statement_en": "Students from the mathematics faculty and the humanities institute took part in the conference “Mathematical Methods in Linguistics”: 12 people in total, with no more mathematicians than humanities students. During the conference some interfaculty acquaintances formed. Two people acquired 6 acquaintances each, five acquired 5 each, one acquired 3, and four acquired one each. How many mathematicians and how many humanities students were there?",
+      "original_statement_sha256": "cbe7c3a8343b01ebd805e37ba98ed8e9440cc983e31ef407e0a78b6318baa135"
+    },
+    "g2024-e1-v3-q1": {
+      "statement_en": "Does there exist a simple connected graph with at most 8 vertices, twice as many edges as vertices, and all vertex degrees equal to 1, 3, or 5, with each of these degrees occurring at least once?",
+      "original_statement_sha256": "ce46ccca655c253bd2b39c7de863404994a0d666bac1759695f977e972b58853"
+    },
+    "g2024-e1-v3-q3": {
+      "statement_en": "There is a complete set of domino tiles with values from 0 (“blank”) to 6. Can all the tiles be arranged in a single line so that the values on adjacent ends match? Can this be done after removing all tiles containing a blank (leaving only values from 1 to 6)?",
+      "original_statement_sha256": "72eafeab60845b12e15636542a09d40115ef3688e13cebe39da960c315acdd9c"
+    },
+    "g2024-e1-v4-q1": {
+      "statement_en": "During practical training, some acquaintances formed within a group of students. Exactly one student became acquainted with three others, exactly one with two others, and at most two students with one other each. The total number of acquaintances is one greater than the number of students. Is it true that the group must contain students who became acquainted with nobody?",
+      "original_statement_sha256": "4d1593e817cd9b42fb6112f15dbba930dd0042798421cb668ea129f1856e4b32"
+    },
+    "g2024-e1-v4-q2": {
+      "statement_en": "On a university campus, 5 dormitories are arranged consecutively along one side of a street, and the university is on the other side. To keep students from repeatedly crossing the street in unauthorized places and to make visits between buildings easier, the rector decides to build underground passages. They must make it possible to get from any building to any other without going outdoors, possibly indirectly, and their number must be as small as possible. Passages may connect only neighboring dormitories to each other, or a dormitory to the university. In how many ways can the passages be built?",
+      "original_statement_sha256": "76467d0768c1088a16c375bb70976b58d3f20277fd873e4a07da806268468f7e"
+    }
+  }
+}

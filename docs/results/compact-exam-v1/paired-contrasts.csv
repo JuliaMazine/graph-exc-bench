@@ -1,0 +1,7 @@
+name,baseline,condition,n_tasks,n_paired_units,strict_difference_pp,paired_gains,paired_losses,paired_ties,task_bootstrap_percentile_95_pp
+Qwen checklist,qwen_base,qwen_check,47,94,8.51063829787234,10,2,82,"[3.1914893617021276, 14.893617021276595]"
+SOL checklist,sol_base,sol_check,47,94,-1.0638297872340425,0,1,93,"[-3.1914893617021267, 0.0]"
+Qwen thinking,qwen_direct,qwen_base,47,94,4.25531914893617,4,0,90,"[1.0638297872340423, 8.51063829787234]"
+"Model, plain prompt",qwen_base,sol_base,47,94,93.61702127659575,88,0,6,"[88.29787234042553, 97.87234042553192]"
+"Model, checklist",qwen_check,sol_check,47,94,84.04255319148936,79,0,15,"[75.53191489361703, 91.48936170212767]"
+SOL reasoning effort,sol_medium,sol_base,47,94,3.1914893617021276,3,0,91,"[0.0, 7.446808510638303]"

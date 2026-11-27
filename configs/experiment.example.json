@@ -1,8 +1,8 @@
 {
-  "schema_version": 3,
+  "schema_version": 4,
   "experiment_id": "REPLACE_BEFORE_COLLECTION",
   "status": "draft",
-  "research_question": "How well do agents solve graph exercises in code and no-code tracks, and how checkable are their explanations under post-hoc manual review?",
+  "research_question": "How well do Sol and local Qwen solve the same structured-text graph exercises in code and no-code tracks, and how checkable are their explanations under post-hoc review?",
   "dataset_commit": null,
   "prompt_commit": null,
   "models": [
@@ -22,7 +22,7 @@
   "agent_tools": [],
   "internet_access": false,
   "language": "ru",
-  "modality": "pdf",
+  "modality": "text",
   "pilot_task_ids": [],
   "main_task_ids": [],
   "split_unit": "source_document_and_shared_graph_family",
@@ -77,14 +77,7 @@
   },
   "graders": [],
   "frozen_at": null,
-  "notes": "Selected PDF locators are verified before collection. Agent responses are retained before post-hoc manual assessment; task-specific reference checks are developed during review where necessary. Transcription is an optional separate input condition.",
-  "pdf_delivery": {
-    "scope": "full_source_pdf",
-    "target": "one exercise identified by page, group, and question",
-    "provider_processing": null,
-    "file_api_or_rendering_version": null,
-    "record_page_resolution_if_rendered": true
-  },
+  "notes": "Draft settings only; freeze selected tasks and operational settings before collection. Structured statements and objects are identical across models and tracks; PDFs are source provenance only, with no attachments. Current pool: 47 AI-source-checked records, independent review pending. Exclude the unresolved building plan before scheduling. Keep earlier PDF/prose-text pilots separate. Calibrate settings on development tasks only. Transcription defects require documented exclusions and versioned corrected reruns.",
   "code_output": "Self-contained Python script with embedded instance data; no stdin; readable results on stdout.",
   "evaluation": {
     "workflow": "agent_first_post_hoc_manual_review",
@@ -96,5 +89,22 @@
       "unresolved"
     ],
     "report_review_coverage": true
+  },
+  "input_mode": "structured",
+  "structured_delivery": {
+    "scope": "one_selected_exercise",
+    "task_directory": "data/structured/tasks",
+    "model_input_export": "data/structured/model-inputs.jsonl",
+    "manifest_path": "data/structured/manifest.json",
+    "manifest_sha256": null,
+    "required_review_status": "ai_source_checked",
+    "independent_transcription_review": "pending",
+    "excluded_task_ids": [
+      "g2025-e1-v2-q3"
+    ],
+    "attachments": [],
+    "renderer": "scripts/render_prompt.py",
+    "include_shared_interpretation_legend": true,
+    "retain_exact_rendered_and_provider_requests": true
   }
 }

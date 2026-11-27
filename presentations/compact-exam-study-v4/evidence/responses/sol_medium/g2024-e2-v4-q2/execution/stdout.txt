@@ -1,0 +1,84 @@
+Initial matching: 6 edges
+  e6: r0c1 -- r1c0
+  e11: r0c3 -- r1c4
+  e31: r1c1 -- r2c1
+  e32: r1c3 -- r2c3
+  e17: r2c0 -- r3c1
+  e24: r2c4 -- r3c3
+
+Augmenting path 1: r0c0 -> r1c0 -> r0c1 -> r1c2
+  Remove: e6
+  Add: e4, e27
+Matching after augmentation: 7 edges
+  e4: r0c0 -- r1c0
+  e27: r0c1 -- r1c2
+  e11: r0c3 -- r1c4
+  e31: r1c1 -- r2c1
+  e32: r1c3 -- r2c3
+  e17: r2c0 -- r3c1
+  e24: r2c4 -- r3c3
+
+Augmenting path 2: r0c2 -> r1c1 -> r2c1 -> r2c2
+  Remove: e31
+  Add: e25, e37
+Matching after augmentation: 8 edges
+  e4: r0c0 -- r1c0
+  e27: r0c1 -- r1c2
+  e25: r0c2 -- r1c1
+  e11: r0c3 -- r1c4
+  e32: r1c3 -- r2c3
+  e17: r2c0 -- r3c1
+  e37: r2c1 -- r2c2
+  e24: r2c4 -- r3c3
+
+Augmenting path 3: r0c4 -> r1c3 -> r2c3 -> r3c2
+  Remove: e32
+  Add: e12, e40
+Matching after augmentation: 9 edges
+  e4: r0c0 -- r1c0
+  e27: r0c1 -- r1c2
+  e25: r0c2 -- r1c1
+  e11: r0c3 -- r1c4
+  e12: r0c4 -- r1c3
+  e17: r2c0 -- r3c1
+  e37: r2c1 -- r2c2
+  e40: r2c3 -- r3c2
+  e24: r2c4 -- r3c3
+
+Augmenting path 4: r3c0 -> r2c1 -> r2c2 -> r3c3 -> r2c4 -> r3c4
+  Remove: e37, e24
+  Add: e18, e42, e20
+Matching after augmentation: 10 edges
+  e4: r0c0 -- r1c0
+  e27: r0c1 -- r1c2
+  e25: r0c2 -- r1c1
+  e11: r0c3 -- r1c4
+  e12: r0c4 -- r1c3
+  e17: r2c0 -- r3c1
+  e18: r2c1 -- r3c0
+  e42: r2c2 -- r3c3
+  e40: r2c3 -- r3c2
+  e20: r2c4 -- r3c4
+
+Optimality certificate
+S = r1c1, r1c3, r2c1, r2c3
+  Component 1 (size 7): r0c0, r0c1, r0c3, r0c4, r1c0, r1c2, r1c4
+  Component 2 (size 1): r0c2
+  Component 3 (size 7): r2c0, r2c2, r2c4, r3c0, r3c1, r3c3, r3c4
+  Component 4 (size 1): r3c2
+Odd components of G-S: 4
+Necessary unmatched vertices: 0
+Upper bound on matching size: 10
+
+Maximum matching: 10 edges
+  e4: r0c0 -- r1c0
+  e27: r0c1 -- r1c2
+  e25: r0c2 -- r1c1
+  e11: r0c3 -- r1c4
+  e12: r0c4 -- r1c3
+  e17: r2c0 -- r3c1
+  e18: r2c1 -- r3c0
+  e42: r2c2 -- r3c3
+  e40: r2c3 -- r3c2
+  e20: r2c4 -- r3c4
+Unmatched vertices: 

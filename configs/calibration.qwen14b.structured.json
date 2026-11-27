@@ -1,0 +1,159 @@
+{
+  "schema_version": 4,
+  "experiment_id": "qwen14b-structured-calibration-v2",
+  "status": "pilot",
+  "research_question": "Compare fixed thinking/direct Qwen configurations using identical structured-text development instances, measuring final-answer availability, correctness, latency, and GPU placement.",
+  "dataset_commit": null,
+  "prompt_commit": null,
+  "models": [
+    {
+      "id": "thinking",
+      "provider": "ollama",
+      "model_snapshot": "qwen3:14b",
+      "expected_digest_prefix": "bdbd181c33f2ed1b31c972991882db3cf4d192569092138a7d29e973cd9debe8",
+      "think": true,
+      "temperature": 0.6,
+      "top_p": 0.95,
+      "top_k": 20,
+      "num_ctx": 32768,
+      "seed": 20261118,
+      "seed_support": true,
+      "max_output_tokens": 24576
+    },
+    {
+      "id": "direct",
+      "provider": "ollama",
+      "model_snapshot": "qwen3:14b",
+      "expected_digest_prefix": "bdbd181c33f2ed1b31c972991882db3cf4d192569092138a7d29e973cd9debe8",
+      "think": false,
+      "temperature": 0.6,
+      "top_p": 0.95,
+      "top_k": 20,
+      "num_ctx": 16384,
+      "seed": 20261118,
+      "seed_support": true,
+      "max_output_tokens": 8192
+    }
+  ],
+  "tracks": [
+    "code",
+    "no_code"
+  ],
+  "agent_tools": [],
+  "internet_access": false,
+  "language": "ru",
+  "modality": "text",
+  "pilot_task_ids": [
+    "g2024-e1-v1-q1",
+    "g2024-e1-v2-q1",
+    "g2024-e1-v3-q1",
+    "g2024-e1-v3-q3",
+    "g2024-e1-v4-q1",
+    "g2024-e1-v4-q2"
+  ],
+  "main_task_ids": [],
+  "split_unit": "source_document_and_shared_graph_family",
+  "repetitions": 2,
+  "order_seed": 20261118,
+  "realized_order_file": null,
+  "fresh_session_per_unit": true,
+  "generation_limits": {
+    "max_output_tokens": 24576,
+    "timeout_seconds": 1800,
+    "reasoning_token_accounting": "The runner resolves the condition-specific max_output_tokens frozen in each model entry. Ollama eval_count includes thinking plus final output. These configurations are not equal-compute."
+  },
+  "retry_policy": {
+    "max_retries": 2,
+    "only": [
+      "transport_error",
+      "provider_unavailable"
+    ],
+    "retain_all_attempts": true,
+    "solution_repair_attempts": 0
+  },
+  "code_environment": {
+    "python_version": "3.12.3",
+    "packages": "standard_library_only",
+    "sandbox_implementation": "scripts/assess_code.py",
+    "network": false,
+    "timeout_seconds": 15,
+    "memory_mib": 512,
+    "max_output_bytes": 1048576,
+    "process_limit": 32,
+    "cpu_seconds": 10
+  },
+  "primary_outcome": "complete_final_response_per_scheduled_unit",
+  "secondary_outcomes": [
+    "math_correct",
+    "strict_success",
+    "truncation",
+    "track_compliant",
+    "latency",
+    "token_usage",
+    "gpu_placement"
+  ],
+  "analysis": {
+    "paired_on": [
+      "task_id",
+      "track",
+      "repetition"
+    ],
+    "aggregation": "average repetitions within task and track before comparing settings",
+    "uncertainty": "paired cluster bootstrap by task or shared family",
+    "bootstrap_resamples": 10000,
+    "bootstrap_seed": 20261021,
+    "comparison": "thinking versus direct; same repetition seed paired across conditions"
+  },
+  "graders": [],
+  "frozen_at": null,
+  "notes": "Separate calibration on the same six development exercises. Each condition is scheduled for every task, track, and repetition. No adaptive fallbacks, answer selection, prior answers, or correctness feedback. Only local Ollama is called. Models in this file identify two settings of the same pinned checkpoint, not different weights. This is a new structured-input condition, not a continuation of old prose-text results. Use the same six development tasks and retain both repetitions; the no-diagram tasks remain specified by prose and the domino illustration is encoded explicitly. All inputs use the new structured renderer and common legend, with zero attachments. Future diagram-heavy evaluation uses separate held-out task selection and frozen settings. Version 2 changes only GPU readiness policy: allow measured desktop graphics activity up to 50% aggregate utilization, while blocking any foreign compute PID and retaining the 15000 MiB free-VRAM requirement. Record graphics load as a runtime confound. No generation was performed under prepared version 1.",
+  "code_output": "Self-contained Python script with embedded instance data; no stdin; readable results on stdout.",
+  "evaluation": {
+    "workflow": "agent_first_post_hoc_manual_review",
+    "reference_required_before_collection": false,
+    "assessment_template": "templates/assessment.json",
+    "review_statuses": [
+      "pending",
+      "reviewed",
+      "unresolved"
+    ],
+    "report_review_coverage": true
+  },
+  "collection": {
+    "ollama_url": "http://127.0.0.1:11434",
+    "codex_binary": "codex",
+    "default_limit": 48,
+    "runner": "scripts/calibrate_qwen.py",
+    "seed_policy": "repetition_seeds[repetition-1], identical across paired conditions",
+    "order_policy": "randomized task/repetition blocks; randomized track and condition order within each block",
+    "fallbacks": false,
+    "gpu_telemetry_seconds": 10,
+    "max_session_hours": 12,
+    "gpu_guard": {
+      "gpu_index": 0,
+      "minimum_free_mib": 15000,
+      "maximum_utilization_percent": 50,
+      "idle_seconds": 30,
+      "poll_seconds": 15,
+      "block_foreign_compute_processes": true
+    }
+  },
+  "experiment_kind": "configuration_calibration",
+  "repetition_seeds": [
+    20261118,
+    20261119
+  ],
+  "input_mode": "structured",
+  "structured_delivery": {
+    "scope": "one_selected_exercise",
+    "manifest_path": "data/structured/manifest.json",
+    "task_directory": "data/structured/tasks",
+    "required_review_status": "ai_source_checked",
+    "excluded_task_ids": [
+      "g2025-e1-v2-q3"
+    ],
+    "attachments": [],
+    "include_shared_interpretation_legend": true,
+    "independent_transcription_review": "pending"
+  }
+}

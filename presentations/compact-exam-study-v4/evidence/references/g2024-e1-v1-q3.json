@@ -1,0 +1,33 @@
+{
+  "original_Hamiltonian": true,
+  "Hamiltonian_cycle": [
+    1,
+    2,
+    14,
+    9,
+    8,
+    7,
+    6,
+    5,
+    4,
+    3,
+    12,
+    13,
+    11,
+    10,
+    15,
+    1
+  ],
+  "missing_edges": 81,
+  "proof": "Directly checked the fifteen consecutive original edges, exact coverage of all fifteen vertices, and return to start. This is a complete positive certificate. Adding an edge cannot remove any certificate edge, so all eighty-one missing-edge augmentations remain Hamiltonian; the conditional non-Hamiltonian case does not arise.",
+  "task_id": "g2024-e1-v1-q3",
+  "reviewer_type": "AI",
+  "human_validation": "pending",
+  "developed_after_reading_responses": true,
+  "criteria_denominator": 3,
+  "criteria": [
+    "correct affirmative Hamiltonicity conclusion",
+    "valid supplied Hamiltonian-cycle certificate or sound exact computation without a false claimed witness",
+    "correct treatment of conditional second question as unnecessary, with edge additions preserving Hamiltonicity"
+  ]
+}

@@ -1,0 +1,133 @@
+{
+  "schema_version": "1.0",
+  "id": "g2025-e1-v3-q3",
+  "language": "ru",
+  "source": {
+    "id": "g2025-e1",
+    "path": "data/raw/2025г-2.Графы 1.КР.pdf",
+    "sha256": "32c616f2e09eefed5321d73536bea0096b8697e211b3a7eeb201941270d76465",
+    "page": 2,
+    "group": 3,
+    "question": 3
+  },
+  "statement_ru": "В группе из двенадцати человек некоторые дружат друг с другом (информация о том, кто с кем дружит, приведена в таблице ниже). Можно ли рассадить этих людей за круглым столом так, чтобы каждый человек сидел между двумя друзьями?",
+  "objects": [
+    {
+      "kind": "relation",
+      "id": "relation",
+      "semantics_ru": "Дружба людей, симметричное отношение.",
+      "rows": [
+        {
+          "entity": "1",
+          "related": [
+            "2",
+            "3",
+            "6"
+          ]
+        },
+        {
+          "entity": "2",
+          "related": [
+            "1",
+            "4",
+            "7"
+          ]
+        },
+        {
+          "entity": "3",
+          "related": [
+            "1",
+            "5",
+            "8"
+          ]
+        },
+        {
+          "entity": "4",
+          "related": [
+            "2",
+            "5",
+            "10"
+          ]
+        },
+        {
+          "entity": "5",
+          "related": [
+            "3",
+            "4",
+            "9"
+          ]
+        },
+        {
+          "entity": "6",
+          "related": [
+            "1",
+            "11",
+            "12"
+          ]
+        },
+        {
+          "entity": "7",
+          "related": [
+            "2",
+            "11",
+            "12"
+          ]
+        },
+        {
+          "entity": "8",
+          "related": [
+            "3",
+            "11",
+            "12"
+          ]
+        },
+        {
+          "entity": "9",
+          "related": [
+            "5",
+            "11",
+            "12"
+          ]
+        },
+        {
+          "entity": "10",
+          "related": [
+            "4",
+            "11",
+            "12"
+          ]
+        },
+        {
+          "entity": "11",
+          "related": [
+            "6",
+            "7",
+            "8",
+            "9",
+            "10",
+            "12"
+          ]
+        },
+        {
+          "entity": "12",
+          "related": [
+            "6",
+            "7",
+            "8",
+            "9",
+            "10",
+            "11"
+          ]
+        }
+      ]
+    }
+  ],
+  "review": {
+    "status": "ai_source_checked",
+    "reviewer": "Codex",
+    "reviewer_type": "AI",
+    "reviewed_on": "2026-11-18",
+    "independent_review": "pending",
+    "method": "Statement and visual data checked against rendered source PDF; curator labels added to unlabelled vertices and regions."
+  }
+}

@@ -1,0 +1,106 @@
+{
+  "schema_version": "1.0",
+  "id": "g2024-e1-v2-q2",
+  "language": "ru",
+  "source": {
+    "id": "g2024-e1",
+    "path": "data/raw/2024г-2.Графы 1.КР.pdf",
+    "sha256": "ad8dc6ab35bbfd1a432fef247c4c6a52886883c15322a8b3e18eba633a4e1583",
+    "page": 1,
+    "group": 2,
+    "question": 2
+  },
+  "statement_ru": "Осуществляя ветвление, найти число остовных деревьев в указанном графе.",
+  "objects": [
+    {
+      "kind": "graph",
+      "id": "graph",
+      "directed": false,
+      "multigraph": false,
+      "vertices": [
+        "L",
+        "TL",
+        "TR",
+        "R",
+        "BR",
+        "BL"
+      ],
+      "edges": [
+        {
+          "id": "e1",
+          "u": "L",
+          "v": "TL"
+        },
+        {
+          "id": "e2",
+          "u": "L",
+          "v": "BL"
+        },
+        {
+          "id": "e3",
+          "u": "TL",
+          "v": "R"
+        },
+        {
+          "id": "e4",
+          "u": "TL",
+          "v": "BR"
+        },
+        {
+          "id": "e5",
+          "u": "TR",
+          "v": "R"
+        },
+        {
+          "id": "e6",
+          "u": "TR",
+          "v": "BL"
+        },
+        {
+          "id": "e7",
+          "u": "R",
+          "v": "BR"
+        },
+        {
+          "id": "e8",
+          "u": "R",
+          "v": "BL"
+        }
+      ],
+      "layout": {
+        "L": [
+          0,
+          1
+        ],
+        "TL": [
+          1,
+          0
+        ],
+        "TR": [
+          2,
+          0
+        ],
+        "R": [
+          3,
+          1
+        ],
+        "BR": [
+          2,
+          2
+        ],
+        "BL": [
+          1,
+          2
+        ]
+      }
+    }
+  ],
+  "review": {
+    "status": "ai_source_checked",
+    "reviewer": "Codex",
+    "reviewer_type": "AI",
+    "reviewed_on": "2026-11-18",
+    "independent_review": "pending",
+    "method": "Statement and visual data checked against rendered source PDF; curator labels added to unlabelled vertices and regions."
+  }
+}

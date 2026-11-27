@@ -1,0 +1,71 @@
+{
+  "schema_version": 3,
+  "experiment_id": "full-exam-compact-v1-qwen_base",
+  "run_id": "g2025-e2-v2-q3.thinking.no_code.r1",
+  "task_id": "g2025-e2-v2-q3",
+  "track": "no_code",
+  "repetition": 1,
+  "scheduled_order": 411,
+  "collection_status": "failed",
+  "attempt_ids": [
+    "01"
+  ],
+  "started_at_utc": "2026-11-25T19:33:52.613549+00:00",
+  "ended_at_utc": "2026-11-25T19:39:08.448330+00:00",
+  "repo_commit": "9233d737c7c0b7075518f47fbf979c0632695373",
+  "config_sha256": "0948d663a0c6233275a90054525e0d9d06d00d5d49eb42241dd15da72ee39ced",
+  "rendered_request_sha256": "9585a439b07786b6c96f18fc62cc8c8844f80aa2e87ee57f5571fb248b3d883c",
+  "actual_request_sha256": null,
+  "attachments": [],
+  "provider": "ollama",
+  "model_requested": "qwen3:14b",
+  "model_actual": "qwen3:14b",
+  "settings_requested": {
+    "id": "thinking",
+    "provider": "ollama",
+    "model_snapshot": "qwen3:14b",
+    "expected_digest_prefix": "bdbd181c33f2ed1b31c972991882db3cf4d192569092138a7d29e973cd9debe8",
+    "think": true,
+    "temperature": 0.6,
+    "top_p": 0.95,
+    "top_k": 20,
+    "num_ctx": 32768,
+    "seed": 20261127,
+    "seed_support": true,
+    "max_output_tokens": 16384,
+    "label": "qwen_base"
+  },
+  "settings_actual": {
+    "model_digest": "bdbd181c33f2ed1b31c972991882db3cf4d192569092138a7d29e973cd9debe8"
+  },
+  "tools_allowed": [],
+  "tool_calls_observed": [],
+  "finish_reason": "length",
+  "input_tokens": 828,
+  "output_tokens": 16384,
+  "reasoning_tokens": null,
+  "latency_seconds": 315.8342102399911,
+  "cost_amount": null,
+  "cost_currency": null,
+  "execution_status": "not_run",
+  "environment": {},
+  "protocol_deviations": [],
+  "input_mode": "structured",
+  "target_locator": {
+    "page": 1,
+    "group": 2,
+    "question": 3
+  },
+  "structured_input": {
+    "record_path": "data/structured/tasks/g2025-e2-v2-q3.json",
+    "record_sha256": "9ab7f363a0d8b5becbac35591b0903d8d137ffbe26197a679aa8ddb0ef804ce8",
+    "manifest_sha256": "58f314ef40a7e1136ae2432ae46a978e61dd2dc851521a84f3388132380a8774",
+    "source_pdf_sha256": "510729c6e1766a0eb5a31bf997baeeed9c364b220b9d574e5fa4d9890cd16860",
+    "review_status": "ai_source_checked",
+    "independent_review_status": "pending"
+  },
+  "last_error": {
+    "kind": "preflight_error",
+    "message": "'only'"
+  }
+}

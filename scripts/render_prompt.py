@@ -13,7 +13,7 @@ def render(task, track, preview=False, root=ROOT, input_mode=None):
         raise ValueError('Unknown track')
     mode = input_mode or task['input_mode']
     check_task(task, root, input_mode=mode)
-    if task['status'] != 'ready' and not preview:
+    if task['status'] != 'ready' and mode != 'structured' and not preview:
         raise ValueError('Task is not ready; review it first or use --preview for preparation only')
     system = (root / 'prompts/system.md').read_text(encoding='utf-8')
     template = (root / f'prompts/{track}.md').read_text(encoding='utf-8')
@@ -28,6 +28,10 @@ def render(task, track, preview=False, root=ROOT, input_mode=None):
     if mode == 'pdf':
         statement = target + '\nRead the statement, tables, matrices, and diagrams directly from the attached PDF.'
         paths = [source['path']]
+    elif mode == 'structured':
+        from structured_tasks import load_task, render_statement
+        statement = target + '\n\n' + render_statement(load_task(task['id'], root))
+        paths = []
     else:
         statement = target + '\n\n' + local_file(task['transcription_path'], root).read_text(encoding='utf-8')
         paths = []
@@ -51,7 +55,7 @@ def main():
     parser.add_argument('task_id')
     parser.add_argument('--track', required=True, choices=['code', 'no_code'])
     parser.add_argument('--preview', action='store_true')
-    parser.add_argument('--input-mode', choices=['pdf', 'text'], default=None)
+    parser.add_argument('--input-mode', choices=['pdf', 'text', 'structured'], default=None)
     parser.add_argument('--output', type=Path, required=True)
     args = parser.parse_args()
     inventory = json.loads((ROOT / 'data/tasks/index.json').read_text())

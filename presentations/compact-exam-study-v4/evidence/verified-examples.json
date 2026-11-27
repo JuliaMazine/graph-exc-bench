@@ -1,0 +1,350 @@
+{
+  "hamiltonian": {
+    "task_id": "g2024-e1-v1-q3",
+    "plain_cycle": [
+      "1",
+      "2",
+      "11",
+      "13",
+      "5",
+      "4",
+      "3",
+      "12",
+      "14",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10",
+      "15",
+      "1"
+    ],
+    "checklist_cycle": [
+      "1",
+      "12",
+      "3",
+      "4",
+      "5",
+      "13",
+      "8",
+      "9",
+      "10",
+      "11",
+      "2",
+      "14",
+      "6",
+      "7",
+      "15",
+      "1"
+    ],
+    "plain_invalid_edges": [
+      [
+        "12",
+        "14"
+      ]
+    ],
+    "checklist_verified_edges": 15,
+    "actual_e24": [
+      "12",
+      "13"
+    ]
+  },
+  "prim": {
+    "task_id": "g2024-e1-v3-q2",
+    "plain_weight": 57,
+    "plain_first_nonedge": [
+      "B2",
+      "M2",
+      3
+    ],
+    "checklist_trace": [
+      {
+        "edge": "e3",
+        "u": "S",
+        "v": "B1",
+        "weight": 3,
+        "total": 3
+      },
+      {
+        "edge": "e1",
+        "u": "S",
+        "v": "T1",
+        "weight": 4,
+        "total": 7
+      },
+      {
+        "edge": "e13",
+        "u": "T1",
+        "v": "M1",
+        "weight": 2,
+        "total": 9
+      },
+      {
+        "edge": "e10",
+        "u": "B1",
+        "v": "B2",
+        "weight": 4,
+        "total": 13
+      },
+      {
+        "edge": "e7",
+        "u": "M1",
+        "v": "M2",
+        "weight": 5,
+        "total": 18
+      },
+      {
+        "edge": "e15",
+        "u": "M2",
+        "v": "T2",
+        "weight": 3,
+        "total": 21
+      },
+      {
+        "edge": "e11",
+        "u": "B2",
+        "v": "B3",
+        "weight": 6,
+        "total": 27
+      },
+      {
+        "edge": "e23",
+        "u": "B3",
+        "v": "M4",
+        "weight": 5,
+        "total": 32
+      },
+      {
+        "edge": "e17",
+        "u": "M4",
+        "v": "B4",
+        "weight": 4,
+        "total": 36
+      },
+      {
+        "edge": "e25",
+        "u": "M4",
+        "v": "Z",
+        "weight": 4,
+        "total": 40
+      },
+      {
+        "edge": "e5",
+        "u": "T2",
+        "v": "T3",
+        "weight": 7,
+        "total": 47
+      },
+      {
+        "edge": "e6",
+        "u": "T3",
+        "v": "T4",
+        "weight": 3,
+        "total": 50
+      },
+      {
+        "edge": "e22",
+        "u": "M3",
+        "v": "T4",
+        "weight": 4,
+        "total": 54
+      }
+    ],
+    "verified_weight": 54
+  },
+  "matching": {
+    "task_id": "g2024-e2-v4-q2",
+    "retained_augmenting_paths": [
+      [
+        "r0c0",
+        "r1c0",
+        "r0c1",
+        "r1c2"
+      ],
+      [
+        "r0c2",
+        "r1c1",
+        "r2c1",
+        "r2c2"
+      ],
+      [
+        "r0c4",
+        "r1c3",
+        "r2c3",
+        "r3c2"
+      ],
+      [
+        "r3c0",
+        "r2c1",
+        "r2c2",
+        "r3c3",
+        "r2c4",
+        "r3c4"
+      ]
+    ],
+    "state_edge_ids": [
+      [
+        "e6",
+        "e11",
+        "e17",
+        "e24",
+        "e31",
+        "e32"
+      ],
+      [
+        "e4",
+        "e11",
+        "e17",
+        "e24",
+        "e27",
+        "e31",
+        "e32"
+      ],
+      [
+        "e4",
+        "e11",
+        "e17",
+        "e24",
+        "e25",
+        "e27",
+        "e32",
+        "e37"
+      ],
+      [
+        "e4",
+        "e11",
+        "e12",
+        "e17",
+        "e24",
+        "e25",
+        "e27",
+        "e37",
+        "e40"
+      ],
+      [
+        "e4",
+        "e11",
+        "e12",
+        "e17",
+        "e18",
+        "e20",
+        "e25",
+        "e27",
+        "e40",
+        "e42"
+      ]
+    ],
+    "state_sizes": [
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "deleted_vertices": [
+      "r1c1",
+      "r1c3",
+      "r2c1",
+      "r2c3"
+    ],
+    "actual_components": [
+      [
+        "r0c0",
+        "r0c1",
+        "r0c3",
+        "r0c4",
+        "r1c0",
+        "r1c2",
+        "r1c4"
+      ],
+      [
+        "r0c2"
+      ],
+      [
+        "r2c0",
+        "r2c2",
+        "r2c4",
+        "r3c0",
+        "r3c1",
+        "r3c3",
+        "r3c4"
+      ],
+      [
+        "r3c2"
+      ]
+    ],
+    "actual_component_sizes": [
+      1,
+      1,
+      7,
+      7
+    ],
+    "verified_perfect_matching_size": 10,
+    "written_claimed_maximum": 8
+  },
+  "greedy_coloring": {
+    "task_id": "g2024-e2-v3-q1",
+    "minimum_degree_attainable_color_counts": [
+      3,
+      4,
+      5
+    ],
+    "runs": {
+      "3": [
+        [
+          "TL",
+          "TR",
+          "BL",
+          "BR"
+        ],
+        [
+          "ML",
+          "MC",
+          "MR"
+        ],
+        [
+          "TC",
+          "BC"
+        ]
+      ],
+      "5": [
+        [
+          "TL",
+          "MC",
+          "BR"
+        ],
+        [
+          "TR",
+          "ML"
+        ],
+        [
+          "TC",
+          "BL"
+        ],
+        [
+          "MR"
+        ],
+        [
+          "BC"
+        ]
+      ]
+    }
+  },
+  "extraction": {
+    "two_python_blocks": 30,
+    "three_python_blocks": 2,
+    "total_not_run": 32
+  },
+  "collection": {
+    "length_terminations": {
+      "qwen_base": 2,
+      "qwen_direct": 2
+    },
+    "failed_final_provider_summary": {
+      "done_reason": "length",
+      "eval_count": 16384,
+      "final_content_characters": 0
+    }
+  },
+  "scope": "Checks of selected retained examples and complete extraction-error accounting; no new model generation, no program execution, no changes to grades."
+}

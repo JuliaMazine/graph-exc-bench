@@ -1,27 +1,46 @@
 # Dataset
 
-The collection contains four two-page Russian exam papers, each with four exercise groups and three questions per group. Each numbered question, including its subquestions, is one task.
+The collection contains 48 exercises from four two-page Russian exam papers (2024–2025), each with four groups and three numbered questions per group. Each question, including all subquestions, is one task. IDs follow `g<year>-e<exam>-v<group>-q<question>`. Groups 1–2 occur on page 1 and groups 3–4 on page 2; question numbering restarts within each group.
 
-IDs follow `g<year>-e<exam>-v<group>-q<question>`. Groups are counted in document order: groups 1–2 occur on page 1 and groups 3–4 on page 2. On each page, question numbering restarts at 1 in the second group.
+## Primary input: structured text
 
-## PDF input (primary condition)
+[`data/structured/`](../data/structured/README.md) is the canonical input collection for the revised experiment. Each JSON record contains the complete Russian statement, typed instance objects, source PDF checksum and locator, and transcription-review provenance. Graph edges and weights, marked vertices and given matchings, relation tables, matrices, prices, and board cells are explicit. Tasks specified entirely by prose have an empty `objects` list.
 
-Each request includes the complete source PDF and identifies one target by page, group position, and question number. Both tracks receive identical PDF bytes and the same locator. Statements and graph diagrams are read directly by the agent.
+Both models and both solution tracks receive identical instance data using `--input-mode structured`. The renderer adds a common interpretation legend and the task locator; there are no PDF or image attachments. References, topic labels, review metadata, and neighboring exercises are not included. The study evaluates mathematical reasoning over these supplied representations and does not require visual input from Qwen.
 
-`data/raw/sources.json` records source paths, SHA-256 digests, page counts, and provenance. `data/tasks/*.json` records source IDs, locators, and review status; `index.json` lists task IDs.
+| Artifact | Use |
+| --- | --- |
+| `data/structured/tasks/<task_id>.json` | Canonical statement, objects, source locator/checksum, and review record |
+| `data/structured/model-inputs.jsonl` | Model-safe instance export for the 47 checked tasks; add shared instructions/legend when making requests |
+| `data/structured/tasks.jsonl` | Full 48-task curator inventory, including the unresolved candidate; not a model-input batch |
+| `data/structured/text/<task_id>.ru.md` | Human-readable exports of statement and structured objects |
+| `data/structured/manifest.json` | Record hashes and review counts |
+| `data/structured/task.schema.json` | Interchange schema; semantic validation is also performed by the Python validator |
 
-Collection readiness is based on verification that the task locator identifies the intended exercise. The task record includes `locator_verified`, reviewer, and date, with `status: ready` indicating completion of this check. The optional `reference_verified` field records reference validation separately and does not affect collection readiness. Transcription is optional in PDF mode. Mathematical assessment follows retention of the agent responses. Draft requests can be rendered with `--preview` for preparation and pilot setup.
+## Review and eligibility
 
-The complete PDF exposes neighboring exercises as context. Delivery scope is held constant across tracks and models. Pilot/main splits, when used, are grouped by source document for full-PDF input. Additional shared graph/template families across documents should be grouped where necessary. Cropped-page or individual-exercise delivery would be a separate input condition.
+Forty-seven records have `review.status: ai_source_checked`. The building door plan `g2025-e1-v2-q3` remains `needs_review` because some small door gaps are unresolved. It is excluded from the model-safe batch and rejected by the structured prompt renderer, including previews. Its candidate transcription is retained for curation.
 
-## Optional transcription condition
-
-Existing `*.ru.md` files and `data/extracted/` are unreviewed preparation artifacts. They are not read or attached in PDF mode. They may be retained as curator notes or used to develop a separate verified-text condition.
+All current transcription review is attributed to Codex with `reviewer_type: AI`; independent review is pending. An AI source check is not human validation. Eligibility for this input condition comes from the structured record, separately from the old PDF/text readiness flags in `data/tasks/`. Correctness references are not required before collection and remain separate from model inputs.
 
 ```bash
-python3 scripts/extract_sources.py
+python3 scripts/structured_tasks.py validate
+python3 scripts/render_prompt.py g2024-e1-v3-q2 \
+  --track no_code --input-mode structured --output /tmp/structured-request.json
 ```
 
-Extraction requires Poppler. Encoding repair is heuristic; diagrams and visual annotations are absent and matrices may be reordered. Text-mode collection requires a complete source-checked transcription, including all graph data, with `transcription_verified: true` and the draft marker removed. Text input is selected with `--input-mode text`, and both tracks receive the same transcription. No task-specific JSON I/O contract is required in either mode.
+Validation checks inventory, PDF checksums/locators, graph consistency and initial matchings, matrix/table dimensions, board coordinates, and export consistency. An optional Poppler/Pillow check compares all 247 edges in eight dense drawings to rendered source pixels. Neither check proves the entire transcription is correct. After edits, run `python3 scripts/structured_tasks.py build` to regenerate derived exports, then validate and freeze a new dataset version.
 
-Topic and diagram labels are provisional curation metadata. References remain separate from agent inputs.
+## Representation and sampling
+
+Vertex and room labels added by the curator identify objects without supplying solutions. `layout` coordinates preserve correspondence to drawings and do not imply distances, weights, or adjacency. Undirected edges are listed once; distinct edge IDs preserve distinct physical objects. Matrix rows/columns and relation semantics follow the source. Room plans use explicit room/door graphs; park plans retain physical fences and junctions, so movement between regions still requires modeling.
+
+Transcription can simplify graph interpretation and some modeling steps. The same representation and common legend must be used for every model and track. Results describe this structured-text condition. Do not pool them with full-PDF or earlier verified-text results as if only the model had changed.
+
+Task subsets and exclusions are frozen before collection. Split pilot/calibration and main tasks by source document and shared graph/template family where feasible, even though only the selected exercise is delivered. Record the family audit, remaining overlap, and any limitations on claims of generalization. Provisional topic/diagram labels alone do not establish family independence.
+
+## Source archive and other input modes
+
+`data/raw/sources.json` records source paths, digests, page counts, and provenance; the PDFs remain the curator's source of truth. `data/tasks/index.json` supplies the shared task inventory. Original `data/tasks/*.json`, `data/tasks/*.ru.md`, and `data/extracted/` remain unchanged preparation artifacts on this branch. The old `.ru.md` files are unreviewed extractions, distinct from the new `data/structured/text/` exports.
+
+The existing `pdf` mode attaches the full source PDF and uses original locator-readiness flags. The existing `text` mode requires a separately verified prose transcription and `transcription_verified: true`. Neither mode is the revised primary condition. Full-PDF input exposes neighboring exercises and measures document/diagram interpretation, so any future use requires a separately reported design and provider delivery details. Poppler is needed to regenerate PDF extractions, not to consume structured inputs.

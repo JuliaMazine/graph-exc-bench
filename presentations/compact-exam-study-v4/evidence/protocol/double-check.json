@@ -1,0 +1,40 @@
+{
+  "completed_at_utc": "2026-11-27T08:07:28.616947+00:00",
+  "reviewer": "Codex",
+  "reviewer_type": "AI",
+  "blinded": false,
+  "human_verification": "pending",
+  "scheduled_judgments": 564,
+  "independently_rechecked_reference_tasks": 47,
+  "repeated_original_witness_scripts_passed": 43,
+  "additional_GIS_verifier_passed": true,
+  "independently_rechecked_concrete_certificates": 198,
+  "judgments_with_concrete_second_pass_certificate_checks": 115,
+  "successful_code_contract_and_AST_checks": 148,
+  "reference_answer_changes": 0,
+  "mathematical_correctness_changes": 0,
+  "strict_success_changes": 0,
+  "verdict_label_corrections": [
+    {
+      "key": "qwen_base/g2025-e1-v1-q1.thinking.no_code.r1",
+      "field": "verdict",
+      "old": "incorrect",
+      "new": "partially_correct",
+      "prior_sha256": "6d23dcfffcfb88c1278fa1134777a64328ce4d381bc5155db146d651c81e8f79",
+      "new_sha256": "0606b01a2dc443d056a547504879c4dad2a88e4908b4e8fab1f61fba0d1651bd"
+    }
+  ],
+  "original_collection_evidence_unchanged": true,
+  "remaining_interpretation_flags": {
+    "tasks": [
+      "g2024-e2-v3-q1",
+      "g2025-e2-v3-q2"
+    ],
+    "units": 24,
+    "assumption": "Exactly five nonempty greedy color classes; course-specific independent-set selection convention still needs confirmation.",
+    "sensitivity_result": "Both graphs admit a five-round run and a run with fewer colors; exact-five and at-most-five readings can change grading of responses that only exhibit three or four colors. Do not treat these provisional scores as unconditional final comparisons."
+  },
+  "strict_written_claim_policy": "Retained output can be correct while math_correct is false if the separately required final claim or certificate is wrong. Four SOL failures were reread and retained under this policy.",
+  "re_read_scope": "Targeted rereading of borderline positive and negative judgments, all four SOL mathematical failures, and ambiguity-sensitive greedy responses. This was not a second full reading of all 564 responses.",
+  "original_judgment_snapshots_preserved": true
+}

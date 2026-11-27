@@ -1,5 +1,5 @@
 {
-  "schema_version": 2,
+  "schema_version": 3,
   "experiment_id": null,
   "run_id": null,
   "task_id": null,
@@ -32,7 +32,14 @@
   "execution_status": "not_run",
   "environment": {},
   "protocol_deviations": [],
-  "input_mode": null,
+  "input_mode": "structured",
   "target_locator": null,
-  "pdf_processing": {}
+  "structured_input": {
+    "record_path": null,
+    "record_sha256": null,
+    "manifest_sha256": null,
+    "source_pdf_sha256": null,
+    "review_status": null,
+    "independent_review_status": null
+  }
 }

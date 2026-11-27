@@ -1,0 +1,34 @@
+{
+  "ollama_version": {
+    "version": "0.13.0"
+  },
+  "loaded_model": {
+    "name": "qwen3:14b",
+    "model": "qwen3:14b",
+    "size": 14901083264,
+    "digest": "bdbd181c33f2ed1b31c972991882db3cf4d192569092138a7d29e973cd9debe8",
+    "details": {
+      "parent_model": "",
+      "format": "gguf",
+      "family": "qwen3",
+      "families": [
+        "qwen3"
+      ],
+      "parameter_size": "14.8B",
+      "quantization_level": "Q4_K_M"
+    },
+    "expires_at": "2026-11-26T05:51:19.412262114+07:00",
+    "size_vram": 14901083264,
+    "context_length": 32768
+  },
+  "gpu": {
+    "name": "NVIDIA GeForce RTX 4070 Ti SUPER",
+    "total_mib": 16376
+  },
+  "evidence": "Retained collection GPU preflight; CPU model and installed RAM not attested in this export.",
+  "cpu_model": null,
+  "installed_ram": null,
+  "sol_model": "Requested gpt-6.1-sol; actual snapshot not attested",
+  "collection_commit": "9233d737c7c0b7075518f47fbf979c0632695373",
+  "human_verification": "pending"
+}
