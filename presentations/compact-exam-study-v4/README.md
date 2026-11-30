@@ -18,3 +18,11 @@ Install `requirements.txt`, then run `python3 build_presentation.py`. Export the
 ## Narrative revision
 
 Removed the detailed Prim input and three graph audits from the main sequence. Added explicit study questions, accessible definitions of the two tracks and strict success, and a separate scope slide. The single main example uses the immediately visible contradiction between a verified 10-edge program output and an 8-edge written claim. It illustrates the metric, not the prevalence of an error type. All findings and denominators remain unchanged. Cream, black and pale-yellow styling and progressive reveals are retained.
+
+## Licensing
+
+The presentation builders and checking scripts are under [MIT](../../LICENSE).
+Original slide content, figures and speaker notes are under
+[CC BY 4.0](../../LICENSE-CC-BY-4.0). Embedded third-party task statements and diagrams,
+source reproductions, and raw model-response evidence are excluded from these grants.
+See [LICENSING.md](../../LICENSING.md) for scope and attribution.

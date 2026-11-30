@@ -50,5 +50,7 @@ The complete raw bundle remains local and Git-ignored at
 revision evidence under `review-20261126/`. A clone can reproduce aggregate statistics
 from this package but requires that raw bundle for response-level adjudication.
 The collection manifest describes the collection-time files; later documentation
-edits do not rewrite the recorded preparation hashes. Neither this package nor the completed answer-and-grading review
-resolves source redistribution rights or repository licensing.
+edits do not rewrite the recorded preparation hashes. Original project results tables and research contributions are licensed under
+[CC BY 4.0](../../../LICENSE-CC-BY-4.0); see [licensing scope](../../../LICENSING.md).
+Neither this package nor the completed answer-and-grading review resolves third-party
+source redistribution rights.
