@@ -92,6 +92,15 @@ The study examines both task performance and the extent to which explanations su
 - [Evaluation rubric](docs/evaluation.md)
 - [Reproducibility and analysis](docs/reproducibility.md)
 
-Source attribution and redistribution permissions are recorded in `data/raw/sources.json` and remain unresolved. A repository license has not yet been selected.
+## License
+
+Original project software is licensed under [MIT](LICENSE). Original research materials,
+including the paper, slides, documentation and results tables, are licensed under
+[CC BY 4.0](LICENSE-CC-BY-4.0), to the extent the contributors hold the relevant rights.
+
+Original exam PDFs, copied or translated task content, structured source reproductions,
+raw model responses and other third-party materials are excluded from these grants.
+Exam redistribution permissions remain unconfirmed in [data/raw/sources.json](data/raw/sources.json).
+See [LICENSING.md](LICENSING.md) for scope, exclusions and attribution.
 
 Qwen prompt improvement exploration is isolated on `experiment/qwen14b-improvements`; see [the fixed language/checklist experiment](docs/qwen-improvements.md). That earlier pilot exploration is distinct from the completed compact exam study above; its historical plan is retained separately.

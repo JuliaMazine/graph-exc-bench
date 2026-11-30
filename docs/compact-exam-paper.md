@@ -382,6 +382,12 @@ not those raw artifacts. Reviewers need access to that bundle to adjudicate indi
 responses. The [human review record](compact-exam-human-review.md) records the completed
 answer-and-grading review, remaining interpretation questions and amendment procedure.
 
+Original project research contributions, including this report and results tables,
+are licensed under [CC BY 4.0](../LICENSE-CC-BY-4.0); project software is under
+[MIT](../LICENSE). Source exercises, their reproductions, raw model-response evidence
+and other third-party materials are excluded. See [LICENSING.md](../LICENSING.md)
+for scope and attribution. These licenses do not resolve source redistribution rights.
+
 ## 8. Conclusion
 
 On the eligible supplied exam benchmark, the tested SOL settings achieved 96.8–100%

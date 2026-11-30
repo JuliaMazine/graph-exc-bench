@@ -44,3 +44,12 @@ Task subsets and exclusions are frozen before collection. Split pilot/calibratio
 `data/raw/sources.json` records source paths, digests, page counts, and provenance; the PDFs remain the curator's source of truth. `data/tasks/index.json` supplies the shared task inventory. Original `data/tasks/*.json`, `data/tasks/*.ru.md`, and `data/extracted/` remain unchanged preparation artifacts on this branch. The old `.ru.md` files are unreviewed extractions, distinct from the new `data/structured/text/` exports.
 
 The existing `pdf` mode attaches the full source PDF and uses original locator-readiness flags. The existing `text` mode requires a separately verified prose transcription and `transcription_verified: true`. Neither mode is the revised primary condition. Full-PDF input exposes neighboring exercises and measures document/diagram interpretation, so any future use requires a separately reported design and provider delivery details. Poppler is needed to regenerate PDF extractions, not to consume structured inputs.
+
+## Licensing
+
+Original project software is under [MIT](../LICENSE); original research annotations,
+results and compilation contributions are under [CC BY 4.0](../LICENSE-CC-BY-4.0),
+to the extent the contributors hold the relevant rights. Source exam PDFs, copied or
+translated task statements, diagrams and structured source reproductions are excluded.
+The [source manifest](../data/raw/sources.json) retains their unconfirmed redistribution
+status. See [LICENSING.md](../LICENSING.md) for the complete scope and attribution.
