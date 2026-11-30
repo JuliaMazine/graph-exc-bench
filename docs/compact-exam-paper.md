@@ -1,11 +1,5 @@
 # Solving graph theory exam tasks with Qwen3-14B and SOL: a compact settings study
 
-**Results version:** 2026-11-27. **Experiment:** `full-exam-compact-v1`.
-**Status:** collection, initial AI assessment and subsequent independent human review
-of all answers and grading are complete. No grading changes were requested.
-The numerical analysis preserves the initial AI-reviewed snapshot. See the review
-update at the end of this report.
-
 ## Abstract
 
 We evaluated two model services on the full eligible portion of a supplied graph theory
