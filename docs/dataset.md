@@ -2,6 +2,16 @@
 
 The collection contains 48 exercises from four two-page Russian exam papers (2024–2025), each with four groups and three numbered questions per group. Each question, including all subquestions, is one task. IDs follow `g<year>-e<exam>-v<group>-q<question>`. Groups 1–2 occur on page 1 and groups 3–4 on page 2; question numbering restarts within each group.
 
+## Source provenance
+
+The exam materials were provided by an instructor who teaches discrete mathematics at
+Novosibirsk State University (NSU). The provider is identified by role rather than name.
+This identifies the source of the copies; it does not establish that the provider
+authored the questions or was acting on behalf of the university. Authorship and
+redistribution permission remain unconfirmed in [data/raw/sources.json](../data/raw/sources.json).
+The project licenses exclude the source exams and their reproductions; see
+[LICENSING.md](../LICENSING.md).
+
 ## Primary input: structured text
 
 [`data/structured/`](../data/structured/README.md) is the canonical input collection for the revised experiment. Each JSON record contains the complete Russian statement, typed instance objects, source PDF checksum and locator, and transcription-review provenance. Graph edges and weights, marked vertices and given matchings, relation tables, matrices, prices, and board cells are explicit. Tasks specified entirely by prose have an empty `objects` list.

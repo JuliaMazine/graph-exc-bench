@@ -37,6 +37,10 @@ This report describes the completed dataset rather than promising future collect
 
 ## 2. Dataset and representation
 
+The exam materials were provided by an instructor who teaches discrete mathematics at
+Novosibirsk State University (NSU). This describes the source of the copies; the
+provider is not identified as the author of the questions.
+
 The target benchmark contains 48 exercises from four 2024–2025 exam papers. The
 floor-plan task `g2025-e1-v2-q3` was excluded before collection because its door data
 remain unresolved. The remaining 47 tasks cover enumeration and existence, weighted
@@ -49,8 +53,10 @@ edges, weights, matrices, tables or board cells as appropriate. They received no
 or images. Results measure reasoning over these representations and do not measure
 diagram reading. Structured transcription and translation were AI checked; independent
 source verification remains pending. Source locations and checksums are retained in
-the dataset and frozen manifests. Attribution and redistribution permissions remain
-unresolved, and no repository license has been selected.
+the dataset and frozen manifests. Source authorship and redistribution permissions
+remain unconfirmed. Project software is licensed under [MIT](../LICENSE), and original
+research materials under [CC BY 4.0](../LICENSE-CC-BY-4.0); source exams and their
+reproductions are excluded as described in [LICENSING.md](../LICENSING.md).
 
 Six tasks had already been used for prompt and setting development. They were rerun
 with fresh answers and are marked in [per-task.csv](results/compact-exam-v1/per-task.csv).

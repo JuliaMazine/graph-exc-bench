@@ -8,7 +8,12 @@
     "language": "ru",
     "author": null,
     "origin_url": null,
-    "redistribution_permission": "unconfirmed"
+    "redistribution_permission": "unconfirmed",
+    "provided_by": {
+      "role": "instructor",
+      "subject": "discrete mathematics",
+      "institution": "Novosibirsk State University (NSU)"
+    }
   },
   {
     "id": "g2024-e2",
@@ -19,7 +24,12 @@
     "language": "ru",
     "author": null,
     "origin_url": null,
-    "redistribution_permission": "unconfirmed"
+    "redistribution_permission": "unconfirmed",
+    "provided_by": {
+      "role": "instructor",
+      "subject": "discrete mathematics",
+      "institution": "Novosibirsk State University (NSU)"
+    }
   },
   {
     "id": "g2025-e1",
@@ -30,7 +40,12 @@
     "language": "ru",
     "author": null,
     "origin_url": null,
-    "redistribution_permission": "unconfirmed"
+    "redistribution_permission": "unconfirmed",
+    "provided_by": {
+      "role": "instructor",
+      "subject": "discrete mathematics",
+      "institution": "Novosibirsk State University (NSU)"
+    }
   },
   {
     "id": "g2025-e2",
@@ -41,6 +56,11 @@
     "language": "ru",
     "author": null,
     "origin_url": null,
-    "redistribution_permission": "unconfirmed"
+    "redistribution_permission": "unconfirmed",
+    "provided_by": {
+      "role": "instructor",
+      "subject": "discrete mathematics",
+      "institution": "Novosibirsk State University (NSU)"
+    }
   }
 ]

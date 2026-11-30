@@ -7,6 +7,11 @@ This project studies the correctness and explanation quality of agent-generated 
 
 The dataset comprises 48 exercises from four Russian exam papers (2024–2025). The revised methodology uses [structured text inputs](data/structured/README.md): Russian statements with explicit graph edges, weights, matrices, tables, and board cells. Sol and Qwen receive the same instance data without PDF/image attachments, so vision is not required. The study measures problem solving over the supplied representations.
 
+The exam materials were provided by an instructor who teaches discrete mathematics at
+Novosibirsk State University (NSU). This records how the copies were obtained; source
+authorship and redistribution permission remain unconfirmed. See the
+[source records](data/raw/sources.json) and [dataset notes](docs/dataset.md).
+
 ## Completed compact exam study
 
 **Collection, initial AI assessment, mathematical double-checks and analysis are complete.**
